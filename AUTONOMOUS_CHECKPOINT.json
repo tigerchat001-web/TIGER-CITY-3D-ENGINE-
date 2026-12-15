@@ -10,13 +10,13 @@
     "max_attempts": 2,
     "retry_only_failed_jobs": true
   },
-  "next_milestone": "TIGER Aviation A0 catalogue and aircraft manufacturing foundation",
+  "next_milestone": "TIGER Aviation A0 verification and A1 aircraft asset audit",
   "next_actions": [
-    "Run Godot 4.4.1 aviation catalogue and manufacturing regression tests in GitHub Actions.",
-    "Fix any parser, type, runtime or test failures before marking A0 verified.",
-    "Audit airport catalogue placement and existing airport/transport assets before designing runway, taxiway and apron integration.",
-    "Source and license unique passenger, cargo and military aircraft GLB assets; validate imports and visual previews before enabling aircraft.",
-    "Implement airport infrastructure and aircraft route/flight operations as separate tested modules; preserve existing city save compatibility."
+    "Obtain a fresh Godot 4.4.1 GitHub Actions run for PR #2 and inspect the aviation test step and full repository validation.",
+    "If CI does not trigger, inspect repository Actions settings and workflow event permissions; do not mark A0 verified without a successful run.",
+    "Fix all aviation parser, type, runtime and regression failures, rerunning only failed checks where supported.",
+    "Audit and source licensed unique aircraft GLB assets, then import, instantiate and visually verify each model before enabling it.",
+    "Continue with runway/taxiway/apron infrastructure and aircraft flight operations as separately tested milestones."
   ],
   "human_approval_required_for": [
     "Merging into main",
@@ -38,9 +38,11 @@
     "Latest PR #15 implementation SHA fc52206: selection/inspection, operation ring, 3-level building upgrades, capacity/jobs and tax-base scaling, demand and land-value indicators, indicative service proximity overlays. CI passed on immediately prior code/documentation SHA db948e6 (run 46252184810); Godot validation for latest source SHA is pending (run 46252226063).",
     "2026-12-15: Started TIGER AVIATION & AEROSPACE INDUSTRY on feature/tiger-aviation-foundation from main. Repository audit found airport construction catalogue entries and existing maritime navigation patterns, but no dedicated aircraft flight service or aircraft GLB catalogue wired into gameplay.",
     "A0 implementation adds a nine-entry data-driven aircraft catalogue with unique planned model paths and runtime availability checks, plus deterministic material-based aircraft factory production with save/load state and regression tests.",
-    "Aircraft model paths are planned only; no aircraft GLB, runway system, flight simulation, airport UI, or gameplay integration is claimed complete. Do not merge without successful CI and visual/model evidence."
+    "Aircraft model paths are planned only; no aircraft GLB, runway system, flight simulation, airport UI, or gameplay integration is claimed complete. Do not merge without successful CI and visual/model evidence.",
+    "Latest aviation source implementation commit: 75b05839c09b18b0e5ee7048e41209bfca932359. A GitHub Actions run 49624027851 (run #22) was observed but cancelled before job details were available; this does not verify the new code.",
+    "Latest commit status/workflow lookup has no successful result. A0 remains verification_pending; no merge to main and no aircraft model or flight gameplay integration is claimed."
   ],
-  "pending_verification_sha": "fc52206bda17eb2e9cba0d33e0695511f4bc0265",
+  "pending_verification_sha": "75b05839c09b18b0e5ee7048e41209bfca932359",
   "last_verification_sha": "6323f7ffdd8eaba9f883d57bccdd0d644d9f38a8",
   "last_run_attempt": 1,
   "last_successful_verification": "2026-11-29T08:13:08.815Z",
@@ -57,5 +59,5 @@
   },
   "last_observed_at": "2026-11-29T07:30:08Z",
   "failed_jobs": [],
-  "last_implementation_sha": "fc52206bda17eb2e9cba0d33e0695511f4bc0265"
+  "last_implementation_sha": "75b05839c09b18b0e5ee7048e41209bfca932359"
 }
