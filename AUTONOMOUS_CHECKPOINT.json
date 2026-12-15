@@ -1,26 +1,22 @@
 {
   "schema_version": 1,
-  "branch": "feature/simcity-building-control-center",
+  "branch": "feature/tiger-aviation-foundation",
   "status": "verification_pending",
   "last_verified_sha": "b7a903aa4909ace7c5384c4b170a2ed9c1021a06",
   "last_verification_run_id": 46241225197,
   "last_verification_conclusion": "success",
-  "pending_run_ids": [
-    46252226063
-  ],
+  "pending_run_ids": [],
   "retry_policy": {
     "max_attempts": 2,
     "retry_only_failed_jobs": true
   },
-  "next_milestone": "career-progression-and-building-relocation",
+  "next_milestone": "TIGER Aviation A0 catalogue and aircraft manufacturing foundation",
   "next_actions": [
-    "Wait for Godot gameplay validation run 46252226063 on commit fc52206bda17eb2e9cba0d33e0695511f4bc0265; inspect logs and fix any parser/runtime failures.",
-    "Add regression tests for district capacity, tax base, demand bounds, level-up persistence and legacy saves.",
-    "Verify tap selection, operation-area marker, level 1→2→3 appearance, selected-building capacity, and demolition refund.",
-    "Implement safe building relocation preserving type, level and save data; reject locked/unowned/occupied/invalid destination plots.",
-    "Implement a fresh career-mode start with a small starter parcel and locked surrounding land; unlock new plots and building families through Tigress missions/player levels, without breaking existing saves or creative mode.",
-    "Replace approximate service proximity maps with connected network/service coverage overlays.",
-    "Do not merge PR #15 to main without explicit user approval."
+    "Run Godot 4.4.1 aviation catalogue and manufacturing regression tests in GitHub Actions.",
+    "Fix any parser, type, runtime or test failures before marking A0 verified.",
+    "Audit airport catalogue placement and existing airport/transport assets before designing runway, taxiway and apron integration.",
+    "Source and license unique passenger, cargo and military aircraft GLB assets; validate imports and visual previews before enabling aircraft.",
+    "Implement airport infrastructure and aircraft route/flight operations as separate tested modules; preserve existing city save compatibility."
   ],
   "human_approval_required_for": [
     "Merging into main",
@@ -39,7 +35,10 @@
     "Rail operations implementation is in progress on autonomous/production-roadmap at 665e0be5a7196039f70917f144d5d7c79fbcf9c4; CI verification pending. Switch route selection exists as an integration API but buildable player-operated switch controls are not yet implemented.",
     "PR #15 adds a SimCity-inspired live City Control Center, adjustable 5–20% tax policy, revenue scaling, resident happiness tax pressure and backward-compatible tax-rate persistence. PR #15 is open; CI/Godot validation runs 46251181688 and 46251181683 are in progress. No merge, APK export or physical-device QA is claimed.",
     "PR #15 now also contains tap-to-inspect buildings, operation-area ring, level 1–3 upgrades, level-scaled footprint/capacity/tax output, district demand and average land value, plus indicative proximity overlays for power/water/health/transit. Validation is pending; proximity maps are not full connected-network simulation.",
-    "Latest PR #15 implementation SHA fc52206: selection/inspection, operation ring, 3-level building upgrades, capacity/jobs and tax-base scaling, demand and land-value indicators, indicative service proximity overlays. CI passed on immediately prior code/documentation SHA db948e6 (run 46252184810); Godot validation for latest source SHA is pending (run 46252226063)."
+    "Latest PR #15 implementation SHA fc52206: selection/inspection, operation ring, 3-level building upgrades, capacity/jobs and tax-base scaling, demand and land-value indicators, indicative service proximity overlays. CI passed on immediately prior code/documentation SHA db948e6 (run 46252184810); Godot validation for latest source SHA is pending (run 46252226063).",
+    "2026-12-15: Started TIGER AVIATION & AEROSPACE INDUSTRY on feature/tiger-aviation-foundation from main. Repository audit found airport construction catalogue entries and existing maritime navigation patterns, but no dedicated aircraft flight service or aircraft GLB catalogue wired into gameplay.",
+    "A0 implementation adds a nine-entry data-driven aircraft catalogue with unique planned model paths and runtime availability checks, plus deterministic material-based aircraft factory production with save/load state and regression tests.",
+    "Aircraft model paths are planned only; no aircraft GLB, runway system, flight simulation, airport UI, or gameplay integration is claimed complete. Do not merge without successful CI and visual/model evidence."
   ],
   "pending_verification_sha": "fc52206bda17eb2e9cba0d33e0695511f4bc0265",
   "last_verification_sha": "6323f7ffdd8eaba9f883d57bccdd0d644d9f38a8",
