@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - 'autonomous/**'
+      - 'feature/**'
     paths:
       - 'scripts/**'
       - 'tests/**'
