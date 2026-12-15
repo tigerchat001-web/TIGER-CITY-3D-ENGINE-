@@ -88,9 +88,15 @@ func load_state(data: Dictionary) -> bool:
 		var order: Dictionary = data.orders[order_id]
 		if not order.has("aircraft_kind") or not order.has("quantity") or not order.has("work_total") or not order.has("work_done") or not order.has("status"):
 			return false
-		if AviationCatalog.get_entry(str(order.aircraft_kind)).is_empty() or int(order.quantity) <= 0:
+		var order_entry := AviationCatalog.get_entry(str(order.aircraft_kind))
+		if order_entry.is_empty() or str(order_entry.factory) != candidate_type or int(order.quantity) <= 0:
+			return false
+		if not ["producing", "complete"].has(str(order.status)):
 			return false
 		if float(order.work_done) < 0.0 or float(order.work_total) <= 0.0 or float(order.work_done) > float(order.work_total):
+			return false
+	for aircraft_kind in data.aircraft_inventory:
+		if AviationCatalog.get_entry(str(aircraft_kind)).is_empty() or int(data.aircraft_inventory[aircraft_kind]) < 0:
 			return false
 	factory_type = candidate_type
 	factory_capacity = candidate_capacity
