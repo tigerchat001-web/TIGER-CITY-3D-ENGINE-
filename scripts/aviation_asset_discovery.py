@@ -64,9 +64,17 @@ def sketchfab(q):
  return []
 def github(q,aid):
  headers={"Accept":"application/vnd.github+json"}
- if GH:headers["Authorization"]="Bearer "+GH
+ if GH:headers["Authorization"]="token "+GH
  u="https://api.github.com/search/repositories?q="+urllib.parse.quote(q+" 3D model")+"&sort=stars&per_page=5"
- repos=json.loads(get(u,headers)).get("items",[])
+ try:
+  raw=get(u,headers)
+ except Exception as e:
+  # A rejected Actions token must not block public-repository discovery.
+  if "401" not in str(e): raise
+  print("GitHub token rejected (401); retrying public API without authentication.")
+  headers.pop("Authorization",None)
+  raw=get(u,headers)
+ repos=json.loads(raw).get("items",[])
  allowed={"CC0-1.0","CC-BY-4.0","CC-BY-SA-4.0","MIT","Apache-2.0","BSD-3-Clause","BSD-2-Clause","0BSD"}
  for repo in repos:
   lic=(repo.get("license") or {}).get("spdx_id")
