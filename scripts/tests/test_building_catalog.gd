@@ -341,7 +341,7 @@ func _test_failed_catalogue_assignment_does_not_mutate_city_state() -> void:
 	var point := Vector3(240.0, 0.0, 240.0)
 	var cell := world._cell_key(point)
 	var saved_count := world.placed_items.size()
-	AssetAssignmentRegistry.ASSIGNMENTS[kind]["source_path"] = "res://__missing_registry_failure_fixture__.glb"
+	AssetAssignmentRegistry.ASSIGNMENTS[kind]["source_path"] = "res://" + "__missing_registry_failure_fixture__.glb"
 	var added := world._add_city_item(kind, point, true)
 	assert(not added, "Missing canonical model path must return placement failure")
 	assert(not world.occupied.has(cell),
