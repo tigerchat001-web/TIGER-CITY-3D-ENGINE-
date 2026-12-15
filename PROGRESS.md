@@ -189,3 +189,5 @@ Active branch: `autonomous/production-roadmap`
 
 - Hardened factory save-state loading against unknown aircraft, factory/category mismatches, invalid statuses/work progress and invalid inventory entries (`75b0583`).
 - CI observation: GitHub Actions run `49624027851` (run #22) ended `cancelled` before exposing any jobs; latest final-head lookup has no workflow result/status. This is not a test pass. A fresh successful Godot 4.4.1 run is still required.
+
+- First full CI attempt `49624158614` failed at literal resource-path validation because the nine planned aircraft GLB paths were intentionally not yet present. This correctly prevented placeholder/missing assets from being treated as available. Corrected the catalogue to store relative planned paths and add `res://` only during the runtime existence check (`c899560`). A fresh successful run is still required; the initial failure is diagnosed and the fix is not yet verified.
