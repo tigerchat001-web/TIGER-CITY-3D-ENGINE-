@@ -81,7 +81,7 @@ def github(q,aid):
      print("GitHub Actions token rejected (401); retrying public API without authentication.")
      headers.pop("Authorization",None);continue
     if "HTTP 403" in msg and ("remaining=0" in msg or "secondary rate limit" in msg.lower() or "abuse detection" in msg.lower()):
-     m=re.search(r"reset=(\\d+)",msg); wait=max(5,int(m.group(1))-int(time.time())+2) if m else 30
+     m=re.search(r"reset=(\d+)",msg); wait=max(5,int(m.group(1))-int(time.time())+2) if m else 30
      wait=min(wait,300)
      print(f"GitHub API rate limit; waiting {wait}s before retry {attempt+1}/4.")
      time.sleep(wait);continue
