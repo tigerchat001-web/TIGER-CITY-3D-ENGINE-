@@ -7,6 +7,12 @@ on:
     paths:
       - 'scripts/aviation_asset_harvester.py'
       - '.github/workflows/aviation-asset-harvest.yml'
+  pull_request:
+    branches:
+      - 'feature/tiger-aviation-foundation'
+    paths:
+      - 'scripts/aviation_asset_harvester.py'
+      - '.github/workflows/aviation-asset-harvest.yml'
   workflow_dispatch:
 
 permissions:
