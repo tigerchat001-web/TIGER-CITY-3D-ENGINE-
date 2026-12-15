@@ -1,5 +1,11 @@
 name: TIGER Aviation asset discovery and download
 on:
+  push:
+    branches:
+      - feature/aviation-asset-acquisition
+    paths:
+      - '.github/workflows/aviation-asset-discovery.yml'
+      - 'scripts/aviation_asset_discovery.py'
   workflow_dispatch:
     inputs:
       search_sketchfab:
