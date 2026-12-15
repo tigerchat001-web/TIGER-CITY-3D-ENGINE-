@@ -65,22 +65,23 @@ def sketchfab(q):
 def github(q,aid):
  headers={"Accept":"application/vnd.github+json"}
  if GH:headers["Authorization"]="token "+GH
+ def github_get(url):
+  try:
+   return get(url,headers)
+  except Exception as e:
+   # A rejected Actions token must not block public-repository discovery.
+   if "401" not in str(e) or "Authorization" not in headers: raise
+   print("GitHub token rejected (401); retrying public API without authentication.")
+   headers.pop("Authorization",None)
+   return get(url,headers)
  u="https://api.github.com/search/repositories?q="+urllib.parse.quote(q+" 3D model")+"&sort=stars&per_page=5"
- try:
-  raw=get(u,headers)
- except Exception as e:
-  # A rejected Actions token must not block public-repository discovery.
-  if "401" not in str(e): raise
-  print("GitHub token rejected (401); retrying public API without authentication.")
-  headers.pop("Authorization",None)
-  raw=get(u,headers)
- repos=json.loads(raw).get("items",[])
+ repos=json.loads(github_get(u)).get("items",[])
  allowed={"CC0-1.0","CC-BY-4.0","CC-BY-SA-4.0","MIT","Apache-2.0","BSD-3-Clause","BSD-2-Clause","0BSD"}
  for repo in repos:
   lic=(repo.get("license") or {}).get("spdx_id")
   if lic not in allowed:continue
   branch=repo.get("default_branch","main")
-  tree=json.loads(get(f"https://api.github.com/repos/{repo['full_name']}/git/trees/{branch}?recursive=1",headers)).get("tree",[])
+  tree=json.loads(github_get(f"https://api.github.com/repos/{repo['full_name']}/git/trees/{branch}?recursive=1")).get("tree",[])
   for node in tree:
    if node.get("type")!="blob" or not node.get("path","").lower().endswith(".glb"):continue
    url=f"https://raw.githubusercontent.com/{repo['full_name']}/{branch}/"+urllib.parse.quote(node["path"])
