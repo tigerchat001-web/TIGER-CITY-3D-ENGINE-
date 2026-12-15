@@ -35,7 +35,7 @@ permissions:
 
 concurrency:
   # PR events and source-branch pushes share one key; newer commits supersede stale runs.
-  group: tiger-city-game-validation-${{ github.head_ref || github.ref_name }}
+  group: tiger-city-game-validation-${{ github.head_ref || github.ref_name }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
