@@ -333,7 +333,8 @@ func _test_failed_catalogue_assignment_does_not_mutate_city_state() -> void:
 	# Simulate a stale/missing GLB path and ensure _add_city_item() fails closed.
 	# Restore the registry entry immediately after the one controlled failure.
 	var kind := "residential_midrise"
-	var original_path := str(AssetAssignmentRegistry.ASSIGNMENTS[kind].get("source_path", ""))
+	var assignment_override := AssetAssignmentRegistry.get_assignment(kind)
+	var original_path := str(assignment_override.get("source_path", ""))
 	assert(not original_path.is_empty(), "Failure-injection fixture must start with a registered GLB path")
 	var world := MainScene.new()
 	world.city_items = Node3D.new()
@@ -341,14 +342,15 @@ func _test_failed_catalogue_assignment_does_not_mutate_city_state() -> void:
 	var point := Vector3(240.0, 0.0, 240.0)
 	var cell := world._cell_key(point)
 	var saved_count := world.placed_items.size()
-	AssetAssignmentRegistry.ASSIGNMENTS[kind]["source_path"] = "res://" + "__missing_registry_failure_fixture__.glb"
-	var added := world._add_city_item(kind, point, true)
+	# Inject a missing resource through the per-call test seam. The canonical
+	# const registry remains immutable and cannot leak altered state to later tests.
+	assignment_override["source_path"] = "res://" + "__missing_registry_failure_fixture__.glb"
+	var added := world._add_city_item(kind, point, true, {kind: assignment_override})
 	assert(not added, "Missing canonical model path must return placement failure")
 	assert(not world.occupied.has(cell),
 		"Failed canonical placement must not mark its grid cell occupied")
 	assert(world.placed_items.size() == saved_count,
 		"Failed canonical placement must not append a saved city item")
-	AssetAssignmentRegistry.ASSIGNMENTS[kind]["source_path"] = original_path
 	world.free()
 
 
