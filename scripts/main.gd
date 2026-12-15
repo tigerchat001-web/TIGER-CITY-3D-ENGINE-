@@ -3652,7 +3652,7 @@ func _has_assignment_source(node: Node, expected_path: String) -> bool:
 func _build_catalogue_placement_building(root: Node3D, kind: String, item_level: int, assignment_overrides: Dictionary = {}) -> bool:
 	if not BuildingCatalog.is_building(kind):
 		return false
-	var assignment := AssetAssignmentRegistry.get_assignment(kind)
+	var assignment := AssetAssignmentRegistry.get_assignment(kind, assignment_overrides)
 	if assignment.is_empty():
 		push_error("Cannot place catalogue item without a canonical assignment: " + kind)
 		return false
@@ -3700,7 +3700,7 @@ func _add_catalogue_thumbnail_identity(root: Node3D, kind: String) -> void:
 
 func _build_catalogue_building(root: Node3D, kind: String, floors: int, paint: Color, style: String, assignment_overrides: Dictionary = {}) -> bool:
 	# The canonical registry drives both catalogue preview and world placement.
-	var assignment := AssetAssignmentRegistry.get_assignment(kind)
+	var assignment := AssetAssignmentRegistry.get_assignment(kind, assignment_overrides)
 	if assignment.is_empty():
 		push_error("Cannot build catalogue visual without registry assignment: " + kind)
 		return false
