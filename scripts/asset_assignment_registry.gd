@@ -542,7 +542,14 @@ const ASSIGNMENTS := {
   }
 }
 
-static func get_assignment(kind: String) -> Dictionary:
+static func get_assignment(kind: String, assignment_overrides: Dictionary = {}) -> Dictionary:
+	# Optional per-call overrides provide deterministic failure injection in tests
+	# without mutating the immutable production registry.
+	if assignment_overrides.has(kind):
+		var override_value: Variant = assignment_overrides[kind]
+		if override_value is Dictionary:
+			return override_value.duplicate(true)
+		return {}
 	if not ASSIGNMENTS.has(kind):
 		return {}
 	return ASSIGNMENTS[kind].duplicate(true)
