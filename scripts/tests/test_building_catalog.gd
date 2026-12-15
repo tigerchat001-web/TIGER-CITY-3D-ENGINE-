@@ -220,7 +220,7 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 	assert(placement_start >= 0 and placement_end > placement_start,
 		"Could not inspect the world-placement dispatch function")
 	var placement_source := main_source.substr(placement_start, placement_end - placement_start)
-	assert(placement_source.contains("_build_catalogue_placement_building(root, kind, item_level)"),
+	assert(placement_source.contains("_build_catalogue_placement_building(root, kind, item_level, assignment_overrides)"),
 		"World placement must route catalogue entries through the canonical assignment dispatcher")
 	assert(not placement_source.contains("_build_progression_building(root, kind)"),
 		"World placement must not bypass the canonical assignment dispatcher")
@@ -244,7 +244,7 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 		"Failed catalogue assignment must abort before occupancy or save-state mutation")
 	var placement_lines := placement_source.split("\n")
 	for placement_index in range(placement_lines.size()):
-		if placement_lines[placement_index].contains("_build_catalogue_placement_building(root, kind, item_level)"):
+		if placement_lines[placement_index].contains("_build_catalogue_placement_building(root, kind, item_level, assignment_overrides)"):
 			assert(placement_lines[placement_index].strip_edges().begins_with("if not _build_catalogue_placement_building"),
 				"Every catalogue placement call must check failure and abort before occupancy/save recording")
 	var dispatch_branch_label := ""
@@ -255,7 +255,7 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 				for catalogue_entry in BuildingCatalog.CATALOG:
 					var catalogue_kind := str(catalogue_entry.get("kind", ""))
 					if dispatch_branch_label.contains("\"" + catalogue_kind + "\""):
-						assert(dispatch_branch_body.contains("_build_catalogue_placement_building(root, kind, item_level)"),
+						assert(dispatch_branch_body.contains("_build_catalogue_placement_building(root, kind, item_level, assignment_overrides)"),
 							"Explicit placement branch bypasses canonical registry for catalogue kind: " + catalogue_kind)
 			dispatch_branch_label = dispatch_line
 			dispatch_branch_body = ""
@@ -265,7 +265,7 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 		for catalogue_entry in BuildingCatalog.CATALOG:
 			var catalogue_kind := str(catalogue_entry.get("kind", ""))
 			if dispatch_branch_label.contains("\"" + catalogue_kind + "\""):
-				assert(dispatch_branch_body.contains("_build_catalogue_placement_building(root, kind, item_level)"),
+				assert(dispatch_branch_body.contains("_build_catalogue_placement_building(root, kind, item_level, assignment_overrides)"),
 					"Final explicit placement branch bypasses canonical registry for catalogue kind: " + catalogue_kind)
 	var selected_preview_start := main_source.find("func _show_asset_preview(")
 	var selected_preview_end := main_source.find("\nfunc ", selected_preview_start + 10)
