@@ -43,7 +43,14 @@ ASSETS=[
 ("HUM-005","Airport Security Officer","airport security officer 3d character"),("HUM-006","Air Traffic Controller","air traffic controller 3d character")]
 def get(url,headers={}):
  h={"User-Agent":"TIGER-CITY-AssetBot/1.0"};h.update(headers)
- with urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=40) as r:return r.read()
+ try:
+  with urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=40) as r:return r.read()
+ except urllib.error.HTTPError as e:
+  body=e.read().decode("utf-8","replace")[:1200]
+  reset=e.headers.get("X-RateLimit-Reset","")
+  remaining=e.headers.get("X-RateLimit-Remaining","")
+  retry=e.headers.get("Retry-After","")
+  raise RuntimeError(f"HTTP {e.code}; remaining={remaining}; reset={reset}; retry_after={retry}; body={body}") from e
 def slug(s):return re.sub(r"[^A-Za-z0-9_.-]+","_",s)[:70]
 def save(url,path,headers={}):
  b=get(url,headers)
@@ -64,16 +71,22 @@ def sketchfab(q):
  return []
 def github(q,aid):
  headers={"Accept":"application/vnd.github+json"}
- if GH:headers["Authorization"]="token "+GH
+ if GH:headers["Authorization"]="Bearer "+GH
  def github_get(url):
-  try:
-   return get(url,headers)
-  except Exception as e:
-   # A rejected Actions token must not block public-repository discovery.
-   if "401" not in str(e) or "Authorization" not in headers: raise
-   print("GitHub token rejected (401); retrying public API without authentication.")
-   headers.pop("Authorization",None)
-   return get(url,headers)
+  for attempt in range(4):
+   try:return get(url,headers)
+   except Exception as e:
+    msg=str(e)
+    if "HTTP 401" in msg and "Authorization" in headers:
+     print("GitHub Actions token rejected (401); retrying public API without authentication.")
+     headers.pop("Authorization",None);continue
+    if "HTTP 403" in msg and ("remaining=0" in msg or "secondary rate limit" in msg.lower() or "abuse detection" in msg.lower()):
+     m=re.search(r"reset=(\\d+)",msg); wait=max(5,int(m.group(1))-int(time.time())+2) if m else 30
+     wait=min(wait,300)
+     print(f"GitHub API rate limit; waiting {wait}s before retry {attempt+1}/4.")
+     time.sleep(wait);continue
+    raise
+  raise RuntimeError("GitHub API retry limit reached")
  u="https://api.github.com/search/repositories?q="+urllib.parse.quote(q+" 3D model")+"&sort=stars&per_page=5"
  repos=json.loads(github_get(u)).get("items",[])
  allowed={"CC0-1.0","CC-BY-4.0","CC-BY-SA-4.0","MIT","Apache-2.0","BSD-3-Clause","BSD-2-Clause","0BSD"}
@@ -93,6 +106,14 @@ def github(q,aid):
    except Exception as e:print("candidate skipped",str(e)[:160])
  return []
 manifest={"generated_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"required":len(ASSETS),"assets":[],"notes":"Candidates are not game-ready until license, uniqueness, geometry, Godot import and visual QA pass."}
+print("Sketchfab token:", "CONFIGURED" if TOKEN else "NOT_CONFIGURED (add repository secret SKETCHFAB_API_TOKEN)")
+print("GitHub Actions token:", "AVAILABLE" if GH else "MISSING")
+if GH:
+ try:
+  rl=json.loads(get("https://api.github.com/rate_limit",{"Authorization":"Bearer "+GH,"Accept":"application/vnd.github+json"}))
+  print("GitHub API core quota:",rl.get("resources",{}).get("core",{}))
+  print("GitHub API search quota:",rl.get("resources",{}).get("search",{}))
+ except Exception as e:print("GitHub token diagnostic:",str(e)[:500])
 for i,(aid,name,q) in enumerate(ASSETS,1):
  print(f"{i}/{len(ASSETS)} {aid} {name}",flush=True);c=[]
  try:c=sketchfab(q)
