@@ -39,10 +39,10 @@ jobs:
           python-version: '3.12'
       - name: Search sources and download candidates
         env:
-          GITHUB_TOKEN: \${{ github.token }}
-          SKETCHFAB_API_TOKEN: \${{ secrets.SKETCHFAB_API_TOKEN }}
-          SEARCH_SKETCHFAB: \${{ inputs.search_sketchfab }}
-          SEARCH_GITHUB: \${{ inputs.search_github }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          SEARCH_SKETCHFAB: ${{ inputs.search_sketchfab }}
+          SEARCH_GITHUB: ${{ inputs.search_github }}
         run: python scripts/aviation_asset_discovery.py
       - name: Validate GLB signatures and SHA-256
         run: |
