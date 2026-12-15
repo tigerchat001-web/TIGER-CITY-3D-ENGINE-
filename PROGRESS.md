@@ -186,3 +186,6 @@ Active branch: `autonomous/production-roadmap`
 - Commits: `88c16d3` catalogue; `c18f44d` manufacturing simulation; `dea1cfb` regression tests; `19f0384` architecture; `67ffda2` CI wiring.
 - **Verification pending:** Godot 4.4.1 CI has not yet completed on the final branch head. No aircraft GLBs, flight routes, runway/taxiway, airport UI, or runtime gameplay integration are claimed complete.
 - Next: execute CI, inspect every step/log, repair failures and rerun; only then continue to aircraft asset sourcing and airport infrastructure.
+
+- Hardened factory save-state loading against unknown aircraft, factory/category mismatches, invalid statuses/work progress and invalid inventory entries (`75b0583`).
+- CI observation: GitHub Actions run `49624027851` (run #22) ended `cancelled` before exposing any jobs; latest final-head lookup has no workflow result/status. This is not a test pass. A fresh successful Godot 4.4.1 run is still required.
