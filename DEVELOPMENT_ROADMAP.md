@@ -156,3 +156,14 @@ Deliver a stable, polished Android-first 3D city builder with deep construction,
 - Added demand indicators for residential/commercial/industrial and average land-value calculation affected by road access, parks, utility/service scores and nearby industrial buildings.
 - Added plot map modes for power, water, health and transit proximity. The current overlay is a distance-based planning aid and is not a claim of fully simulated service-network reach.
 - Pending validation. Next: real network-connected service coverage, safe building relocation, and career progression that starts with a small empty/locked land parcel and unlocks new plots/building families through Tigress tasks.
+
+
+## TIGER AVIATION & AEROSPACE INDUSTRY — A0 implementation in progress (2026-12-15)
+- Approved hybrid architecture: curated passenger/cargo/military aircraft catalogue first; modular Aircraft Designer after core airport, flight and manufacturing systems.
+- Repository audit found regional/international airport construction catalogue entries and a tested maritime navigation service, but no dedicated aircraft flight service or aircraft GLB catalogue integrated into gameplay.
+- Added `scripts/aviation_catalog.gd` with nine aircraft definitions across passenger, cargo and military classes. Each entry has a distinct planned model path; runtime availability is based on actual ResourceLoader existence.
+- Added `scripts/aviation_industry.gd` for factory class validation, metal/electronics/engine stock, production orders, deterministic work progression, completed aircraft inventory and save/load serialization.
+- Added `scripts/tests/test_aviation_industry.gd` and wired it into `game-validation.yml`.
+- Added `docs/TIGER_AVIATION_INDUSTRY.md` defining boundaries, phases and strict model/flight/Android acceptance gates.
+- **Verification pending:** run the Godot 4.4.1 workflow on this feature branch. No aircraft GLBs, runway/taxiway infrastructure, flight simulation, airport UI or gameplay integration are claimed complete.
+- Next: pass A0 regression CI, then audit/source licensed aircraft assets and implement airport infrastructure as the next vertical slice.
