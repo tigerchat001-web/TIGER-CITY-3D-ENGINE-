@@ -54,7 +54,11 @@ func _capture_catalogue_thumbnails() -> void:
 		await RenderingServer.frame_post_draw
 		for index in range(start, finish):
 			var card := cards[index]
-			var viewport := (card.get_node("BuildingThumbnail/BuildingThumbnailViewport") as SubViewport)
+			var frame := card.get_node_or_null("BuildingThumbnail") as SubViewportContainer
+			var viewport := frame.get_node_or_null("BuildingThumbnailViewport") as SubViewport if is_instance_valid(frame) else null
+			if viewport == null:
+				_fail("Missing thumbnail viewport while collecting diagnostics for " + str(card.name))
+				return
 			var thumbnail := viewport.get_texture().get_image()
 			if thumbnail == null or thumbnail.is_empty():
 				_fail("Empty rendered image for " + str(card.name))
