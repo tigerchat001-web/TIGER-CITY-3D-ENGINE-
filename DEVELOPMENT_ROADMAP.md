@@ -167,3 +167,6 @@ Deliver a stable, polished Android-first 3D city builder with deep construction,
 - Added `docs/TIGER_AVIATION_INDUSTRY.md` defining boundaries, phases and strict model/flight/Android acceptance gates.
 - **Verification pending:** run the Godot 4.4.1 workflow on this feature branch. No aircraft GLBs, runway/taxiway infrastructure, flight simulation, airport UI or gameplay integration are claimed complete.
 - Next: pass A0 regression CI, then audit/source licensed aircraft assets and implement airport infrastructure as the next vertical slice.
+
+- Additional hardening: factory save loading now rejects unknown aircraft, factory/category mismatches, invalid order statuses, invalid work progress and negative/unknown inventory entries.
+- CI observation: workflow run `49624027851` (run #22) was created for this feature branch but ended `cancelled`; it produced no job records, so no aviation test result is available. Subsequent final-head checks currently show no completed workflow run/status. Treat verification as pending, not passed.
