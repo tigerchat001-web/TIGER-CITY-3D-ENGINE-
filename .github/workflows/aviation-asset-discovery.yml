@@ -6,6 +6,13 @@ on:
     paths:
       - '.github/workflows/aviation-asset-discovery.yml'
       - 'scripts/aviation_asset_discovery.py'
+  pull_request:
+    branches:
+      - feature/tiger-aviation-foundation
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/aviation-asset-discovery.yml'
+      - 'scripts/aviation_asset_discovery.py'
   workflow_dispatch:
     inputs:
       search_sketchfab:
