@@ -145,6 +145,17 @@ jobs:
           fi
           grep -q 'RAIL_TIMETABLE_TESTS_PASSED' "$log_file" || { echo "Rail timetable regression did not report success."; exit 1; }
 
+      - name: Run aviation catalogue and aircraft manufacturing regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_aviation_industry.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|Assertion failed' "$log_file"; then
+            echo "Godot reported an error during aviation industry validation."
+            exit 1
+          fi
+          grep -q 'AVIATION_INDUSTRY_TESTS_PASSED' "$log_file" || { echo "Aviation industry regression did not report success."; exit 1; }
+
       - name: Run ship navigation, berth cargo and voyage persistence tests
         run: |
           set -euo pipefail
