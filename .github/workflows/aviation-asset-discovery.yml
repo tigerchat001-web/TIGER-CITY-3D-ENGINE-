@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
       - name: Search sources and download candidates
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: \${{ github.token }}
           SKETCHFAB_API_TOKEN: \${{ secrets.SKETCHFAB_API_TOKEN }}
           SEARCH_SKETCHFAB: \${{ inputs.search_sketchfab }}
           SEARCH_GITHUB: \${{ inputs.search_github }}
