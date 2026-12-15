@@ -2639,7 +2639,7 @@ func _required_level(kind: String) -> int:
 func _cell_key(point: Vector3) -> String:
 	return str(roundi(point.x / GRID)) + ":" + str(roundi(point.z / GRID))
 
-func _add_city_item(kind: String, point: Vector3, record: bool) -> bool:
+func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overrides: Dictionary = {}) -> bool:
 	var root := Node3D.new()
 	# Canal tiles need stable, unique names: Godot silently replaces duplicate
 	# sibling names with generated @Node3D@ names, hiding them from canal audits
@@ -2670,7 +2670,7 @@ func _add_city_item(kind: String, point: Vector3, record: bool) -> bool:
 		"canal":
 			_build_canal(root)
 		"harbor":
-			if not _build_catalogue_placement_building(root, kind, item_level):
+			if not _build_catalogue_placement_building(root, kind, item_level, assignment_overrides):
 				root.queue_free()
 				return false
 		"bridge":
@@ -3572,9 +3572,9 @@ func _build_harbor(root: Node3D) -> void:
 	root.add_child(basin)
 	# The berth is kept clear: the live navigation-controlled cargo vessel docks here.
 
-func _build_progression_building(root: Node3D, kind: String, level_override: int = 1, add_identity_marker: bool = true) -> bool:
+func _build_progression_building(root: Node3D, kind: String, level_override: int = 1, add_identity_marker: bool = true, assignment_overrides: Dictionary = {}) -> bool:
 	var profile: Dictionary = BuildingCatalog.profile(kind)
-	var assignment := AssetAssignmentRegistry.get_assignment(kind)
+	var assignment := AssetAssignmentRegistry.get_assignment(kind, assignment_overrides)
 	if profile.is_empty() or assignment.is_empty():
 		push_error("Catalogue asset assignment missing for kind: " + kind)
 		return false
@@ -3609,7 +3609,7 @@ func _build_progression_building(root: Node3D, kind: String, level_override: int
 			_build_maritime_building(root, kind, floors, paint)
 			built = _has_renderable_mesh(root)
 		"glb", "scene", "procedural_fallback":
-			built = _build_catalogue_building(root, kind, floors, paint, style)
+			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
 		_:
 			push_error("Unsupported catalogue builder for %s: %s" % [kind, builder])
 			return false
@@ -3649,7 +3649,7 @@ func _has_assignment_source(node: Node, expected_path: String) -> bool:
 	return false
 
 
-func _build_catalogue_placement_building(root: Node3D, kind: String, item_level: int) -> bool:
+func _build_catalogue_placement_building(root: Node3D, kind: String, item_level: int, assignment_overrides: Dictionary = {}) -> bool:
 	if not BuildingCatalog.is_building(kind):
 		return false
 	var assignment := AssetAssignmentRegistry.get_assignment(kind)
@@ -3664,7 +3664,7 @@ func _build_catalogue_placement_building(root: Node3D, kind: String, item_level:
 			return false
 	# The catalogue identity marker is a thumbnail-only aid. Never add it to
 	# the live city object; both paths still instantiate the same registered source.
-	if not _build_progression_building(root, kind, item_level, false):
+	if not _build_progression_building(root, kind, item_level, false, assignment_overrides):
 		push_error("Placement rejected because canonical assignment did not create a valid visual: " + kind)
 		return false
 	# Preserve the original node metadata for scene-backed assets and R/C/I upgrades.
@@ -3698,7 +3698,7 @@ func _add_catalogue_thumbnail_identity(root: Node3D, kind: String) -> void:
 	root.add_child(marker)
 
 
-func _build_catalogue_building(root: Node3D, kind: String, floors: int, paint: Color, style: String) -> bool:
+func _build_catalogue_building(root: Node3D, kind: String, floors: int, paint: Color, style: String, assignment_overrides: Dictionary = {}) -> bool:
 	# The canonical registry drives both catalogue preview and world placement.
 	var assignment := AssetAssignmentRegistry.get_assignment(kind)
 	if assignment.is_empty():
