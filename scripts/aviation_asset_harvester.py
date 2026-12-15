@@ -97,8 +97,8 @@ ASSETS = [
 ("HUM-006","Air Traffic Controller","character","air traffic controller character"),
 ]
 
-def get(url, **kw):
-    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, **kw)
+def get(url, headers=None, **kw):
+    r = requests.get(url, headers=headers or HEADERS, timeout=TIMEOUT, **kw)
     r.raise_for_status()
     return r
 
