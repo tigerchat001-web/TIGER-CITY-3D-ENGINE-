@@ -18,12 +18,12 @@ for a in m.get("assets",[]):
     lp.write_text(json.dumps({"id":aid,"status":"PROJECT_AUTHORED","downloaded_from_external_source":False,
         "source":"tools/generate_aviation_assets.py","license":"NO-THIRD-PARTY-ASSET",
         "license_text":"Original low-poly mesh generated within this repository; not a third-party asset.",
-        "model_sha256":sha,"bytes":model.stat().st_size if model.is_file() else 0},indent=2)+"\\n")
+        "model_sha256":sha,"bytes":model.stat().st_size if model.is_file() else 0},indent=2)+"\n")
     pp=ROOT/preview_rel; pp.parent.mkdir(parents=True,exist_ok=True)
     pp.write_text(json.dumps({"id":aid,"model":a["path"],"thumbnail":a.get("thumbnail"),
-        "preview_type":"geometry-derived-thumbnail; project-authored-model; visual-review-required"},indent=2)+"\\n")
+        "preview_type":"geometry-derived-thumbnail; project-authored-model; visual-review-required"},indent=2)+"\n")
 m.update({"actual_downloaded_count":0,"project_authored_count":len(m.get("assets",[])),
           "missing_external_downloads":len(m.get("assets",[])),
           "source_note":"Current GLBs are generated low-poly project-authored meshes. They are not external production-quality downloads."})
-(CAT/"manifest.json").write_text(json.dumps(m,indent=2)+"\\n")
+(CAT/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
 print("Normalized provenance for",len(m.get("assets",[])),"assets; external downloads=0.")
