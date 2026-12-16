@@ -31,7 +31,7 @@ def parse_glb(path: Path):
             raise ValueError("truncated GLB chunk")
         chunk = raw[offset:offset+size]
         if kind == 0x4E4F534A:
-            doc = json.loads(chunk.rstrip(b" \\0\\r\\n"))
+            doc = json.loads(chunk.rstrip(b" \0\r\n"))
         offset += size
     if doc is None:
         raise ValueError("missing glTF JSON chunk")
