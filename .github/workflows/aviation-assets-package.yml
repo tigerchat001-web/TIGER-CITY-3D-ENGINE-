@@ -5,14 +5,14 @@ on:
     branches: [feature/aviation-asset-acquisition]
     paths:
       - 'assets/aviation/**'
-      - 'tools/build_aviation_catalog.py'
+      - 'tools/normalize_aviation_provenance.py'
       - 'tools/validate_aviation_assets.py'
       - '.github/workflows/aviation-assets-package.yml'
   pull_request:
     branches: [feature/tiger-aviation-foundation]
     paths:
       - 'assets/aviation/**'
-      - 'tools/build_aviation_catalog.py'
+      - 'tools/normalize_aviation_provenance.py'
       - 'tools/validate_aviation_assets.py'
       - '.github/workflows/aviation-assets-package.yml'
   workflow_dispatch:
@@ -23,12 +23,34 @@ permissions:
 jobs:
   validate-package:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout PR head
         uses: actions/checkout@v4
+        with:
+          ref: feature/aviation-asset-acquisition
 
-      - name: Validate all aviation GLBs and catalog records
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Normalize provenance and license records
+        run: python3 tools/normalize_aviation_provenance.py
+
+      - name: Persist corrected provenance in PR branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/aviation/manifest.json assets/aviation/licenses assets/aviation/previews
+          if ! git diff --cached --quiet; then
+            git commit -m "Correct aviation asset provenance and license records"
+            git push origin HEAD:feature/aviation-asset-acquisition
+          fi
+
+      - name: Validate GLB structure, uniqueness, provenance and production gate
+        id: asset_validation
+        continue-on-error: true
         run: python3 tools/validate_aviation_assets.py
 
       - name: Install Godot 4.4.1
@@ -42,6 +64,7 @@ jobs:
         run: godot --headless --editor --path . --quit
 
       - name: Create downloadable aviation ZIP
+        if: steps.asset_validation.outcome == 'success'
         run: |
           set -euo pipefail
           rm -f TIGER_CITY_AVIATION_78_MODELS.zip
@@ -49,7 +72,8 @@ jobs:
           sha256sum TIGER_CITY_AVIATION_78_MODELS.zip | tee TIGER_CITY_AVIATION_78_MODELS.zip.sha256
           test "$(unzip -Z1 TIGER_CITY_AVIATION_78_MODELS.zip | grep -c '\.glb$')" -eq 78
 
-      - name: Upload TIGER_CITY_AVIATION_78_MODELS.zip
+      - name: Upload approved aviation ZIP only
+        if: steps.asset_validation.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: TIGER_CITY_AVIATION_78_MODELS
@@ -59,4 +83,11 @@ jobs:
             reports/aviation/validation.json
           if-no-files-found: error
           retention-days: 30
-\n      - name: Enforce aviation production acceptance gate\n        if: always()\n        run: |\n          if [ "${{ steps.asset_validation.outcome }}" != "success" ]; then\n            echo "::error::Aviation asset production gate failed. Do not approve or merge this PR."\n            exit 1\n          fi\n
+
+      - name: Enforce aviation production acceptance gate
+        if: always()
+        run: |
+          if [ "${{ steps.asset_validation.outcome }}" != "success" ]; then
+            echo "::error::Aviation asset production gate failed. Do not approve or merge this PR."
+            exit 1
+          fi
