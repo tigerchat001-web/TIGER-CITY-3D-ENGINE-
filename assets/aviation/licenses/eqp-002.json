@@ -1,9 +1,7 @@
 {
   "id": "EQP-002",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
-  "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
-  "model_sha256": "ec4cd2834c0949e8cc4127ef21e24d1a5ba037896bccaa211758afbad8245b36"
+  "license": "CC0-1.0",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/3fd9cb8cbe26d973954d60194075ef648824f78042dcdea50e29a240f6f06606",
+  "sha256": "ff2f52c99fb24e89fef6cd30decb756490f0db561a07f3bfb3d4c7f180db9d1b",
+  "bytes": 2546844
 }

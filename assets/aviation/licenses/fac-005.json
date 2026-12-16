@@ -1,9 +1,7 @@
 {
   "id": "FAC-005",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
-  "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
-  "model_sha256": "6249fa001bc6841be30173504c3961ab44ba0dea1e73e89d85a53031892c8500"
+  "license": "CC0-1.0",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/5d7d4c43737be0d0ca0b69c96d61e5c18edfcd457e83d5f9f2a71e4f7b3ef5dd",
+  "sha256": "0b9b17380cfc1484588c48b13c199d5c6c1f208854cba50c62889cc38b8e8ebc",
+  "bytes": 2665696
 }

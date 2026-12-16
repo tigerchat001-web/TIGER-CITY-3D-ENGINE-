@@ -1,9 +1,7 @@
 {
   "id": "MIL-002",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
-  "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
-  "model_sha256": "6274e801fadd69ca88edd635470180e109fc2f6a0efb159034d5d86d6b22e19b"
+  "license": "CC0-1.0",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/0724d3cdefcfc97c3684dc0e549aee580a204f1054633ff777399eb6cf44ec0c",
+  "sha256": "cd528ca89e5ca387311c3c130f999f25321cf47eae56d9d5362ea591e9b882bd",
+  "bytes": 1235548
 }

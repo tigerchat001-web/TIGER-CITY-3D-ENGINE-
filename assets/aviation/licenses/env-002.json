@@ -1,9 +1,7 @@
 {
   "id": "ENV-002",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
-  "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
-  "model_sha256": "12947e5da0772d1168b3920cac91f1e07c0f82936c08a3855f823a74037889eb"
+  "license": "CC0-1.0",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/4042ec26f848587245aa179dcede111121003b8b59aa631f40737b044267cb0c",
+  "sha256": "9df6c51d1ebc0310b08172bb2bdf25ea5bc3167679986a9947204b0c9112fe8e",
+  "bytes": 1293156
 }

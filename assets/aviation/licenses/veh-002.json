@@ -1,9 +1,7 @@
 {
   "id": "VEH-002",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
-  "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
-  "model_sha256": "079b2788dfbe50f937cde5f480e25f66bb64abe44f32fe62c9f5af6ab9986b9e"
+  "license": "CC0-1.0",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/464e2e98300af91bded1fc59a05bb6f23cbc92ea9ceb9bd4e5f98e0a0a94771a",
+  "sha256": "0daa8759dee1cdfd392566d1100826844427fa8b260767088d850fb403f521db",
+  "bytes": 2051724
 }

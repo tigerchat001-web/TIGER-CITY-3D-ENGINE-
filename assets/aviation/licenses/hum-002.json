@@ -1,9 +1,7 @@
 {
   "id": "HUM-002",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
-  "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
-  "model_sha256": "a4a1c5d43d7782ad4c536e7a178662973258debe10bf97d309f9e27825cc6091"
+  "license": "CC0-1.0",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/5463a33368d298e3cab5ef4237d31143291c3943f54d865e35925ce9d4293ea8",
+  "sha256": "d14159c32c2cccf55863cda196871cefff361becd1f4170ab7effc3258402417",
+  "bytes": 2012860
 }

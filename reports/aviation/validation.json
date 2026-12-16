@@ -4,8 +4,8 @@
   "glb_files": 78,
   "unique_ids": 78,
   "unique_sha256": 78,
-  "actual_downloaded_count": 0,
-  "project_authored_count": 78,
-  "missing_external_downloads": 78,
+  "actual_downloaded_count": 78,
+  "project_authored_count": 0,
+  "missing_external_downloads": 0,
   "errors": []
 }
