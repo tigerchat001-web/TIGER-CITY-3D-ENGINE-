@@ -9,14 +9,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "08cc60caafe3d0937f3e12e72c28bcb96dfdb39763ac124bcd4da8adaea11ab9",
-      "bytes": 250472,
+      "sha256": "950c8d3ec046f64beef0205e0ecd085263872a88eada30697f90fa971304665d",
+      "bytes": 250580,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/air-001.png",
       "preview": "assets/aviation/previews/air-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/air-001.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 210,
+        "rgba": [
+          0.4428,
+          0.6314,
+          0.82,
+          1.0
+        ],
+        "category": "AIR"
+      }
     },
     {
       "id": "AIR-002",
@@ -25,14 +35,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "fa1f96261ac9e29d0c7c9ce239fde72f1109029527e1540794e237d581435d2d",
-      "bytes": 174108,
+      "sha256": "d6aa6c8094a45b822b500b6dc22684a14d5895205065083436dbee343ca81a1c",
+      "bytes": 174236,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/air-002.png",
       "preview": "assets/aviation/previews/air-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/air-002.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 227,
+        "rgba": [
+          0.4428,
+          0.5245,
+          0.82,
+          1.0
+        ],
+        "category": "AIR"
+      }
     },
     {
       "id": "AIR-003",
@@ -41,14 +61,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "3d7e235d73f071fee1c93bd751fc537416cac26540152464bd584133f0afc2d8",
-      "bytes": 200652,
+      "sha256": "2ce95d476b3a8df1e6e50f71432a66edb94e02724fa52461dbc6b2d4913034fc",
+      "bytes": 200776,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/air-003.png",
       "preview": "assets/aviation/previews/air-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/air-003.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 244,
+        "rgba": [
+          0.4679,
+          0.4428,
+          0.82,
+          1.0
+        ],
+        "category": "AIR"
+      }
     },
     {
       "id": "AIR-004",
@@ -57,14 +87,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "d91061ecff300c4e8951b571a476d6fcacd4d50dceb8e1d9a80cde7fa86b19f5",
-      "bytes": 221828,
+      "sha256": "a22e2fdd7f49e557a774eb10a5a115ec799f05e1c2eb8af3b868d98881e3fedc",
+      "bytes": 221952,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/air-004.png",
       "preview": "assets/aviation/previews/air-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/air-004.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 261,
+        "rgba": [
+          0.5748,
+          0.4428,
+          0.82,
+          1.0
+        ],
+        "category": "AIR"
+      }
     },
     {
       "id": "AIR-005",
@@ -73,14 +113,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "785045c8467e8db10ba3b89a01a2d3c0184669b977964487a3a57825fa7c4619",
-      "bytes": 239072,
+      "sha256": "80fbed092d513e50551a081bbb0d9d78e1f9f71ed058719111374061defa0b4e",
+      "bytes": 239216,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/air-005.png",
       "preview": "assets/aviation/previews/air-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/air-005.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 278,
+        "rgba": [
+          0.6817,
+          0.4428,
+          0.82,
+          1.0
+        ],
+        "category": "AIR"
+      }
     },
     {
       "id": "CAR-001",
@@ -89,14 +139,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "b3b1089986443bec395c57852c68e1dbf5bf990e28472656d9b9ad6c377931d1",
-      "bytes": 200704,
+      "sha256": "c682438bd845c9912fab47377756d96684097f400c8e523b6514645077cf155d",
+      "bytes": 200828,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/car-001.png",
       "preview": "assets/aviation/previews/car-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/car-001.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 28,
+        "rgba": [
+          0.82,
+          0.5663,
+          0.3444,
+          1.0
+        ],
+        "category": "CAR"
+      }
     },
     {
       "id": "CAR-002",
@@ -105,14 +165,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "5709e70ca87e41798c9b4e3ef7e23ccd1f3e6bf06a1636ede1a9fb8bc0500d99",
-      "bytes": 188348,
+      "sha256": "888be388f022e71d594b0a205b5ebbb8631d20c9666e36382cd3a3690be66a2c",
+      "bytes": 188472,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/car-002.png",
       "preview": "assets/aviation/previews/car-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/car-002.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 45,
+        "rgba": [
+          0.82,
+          0.7011,
+          0.3444,
+          1.0
+        ],
+        "category": "CAR"
+      }
     },
     {
       "id": "CAR-003",
@@ -121,14 +191,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC-BY-4.0",
-      "sha256": "776eb61ae7ae624f2dae9facfa2dc5223b769a3c67c500d3c2d7b1952295b495",
-      "bytes": 224276,
+      "sha256": "8ab76c8d0a53a3968364a66c4a08ed5fea6ceab1fd00b733f0b72369f62d37db",
+      "bytes": 224400,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/car-003.png",
       "preview": "assets/aviation/previews/car-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/car-003.json",
-      "source_url": "https://github.com/amvlab/aircraft-models"
+      "source_url": "https://github.com/amvlab/aircraft-models",
+      "color_scheme": {
+        "hue": 62,
+        "rgba": [
+          0.8041,
+          0.82,
+          0.3444,
+          1.0
+        ],
+        "category": "CAR"
+      }
     },
     {
       "id": "MIL-001",
@@ -137,14 +217,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "4aba02512f9c7acfea9a458e08713b6a67907107af7a642ef51b0717748ad409",
-      "bytes": 1573764,
+      "sha256": "8c6a4f54039aa7c60d79ae207d0187b8171eea35ea24b6fc0776d553cbc45b7a",
+      "bytes": 1573868,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/mil-001.png",
       "preview": "assets/aviation/previews/mil-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/mil-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/de467885e3fe0aa6d8104ffaf3320e2b98f4e52384bda0920c424300a565399c"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/de467885e3fe0aa6d8104ffaf3320e2b98f4e52384bda0920c424300a565399c",
+      "color_scheme": {
+        "hue": 112,
+        "rgba": [
+          0.4931,
+          0.82,
+          0.4428,
+          1.0
+        ],
+        "category": "MIL"
+      }
     },
     {
       "id": "MIL-002",
@@ -153,14 +243,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "cd528ca89e5ca387311c3c130f999f25321cf47eae56d9d5362ea591e9b882bd",
-      "bytes": 1235548,
+      "sha256": "4dfea1cae951604680979d86be454f2cc938f04ea5e330e67977585f196be598",
+      "bytes": 1235652,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/mil-002.png",
       "preview": "assets/aviation/previews/mil-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/mil-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/0724d3cdefcfc97c3684dc0e549aee580a204f1054633ff777399eb6cf44ec0c"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/0724d3cdefcfc97c3684dc0e549aee580a204f1054633ff777399eb6cf44ec0c",
+      "color_scheme": {
+        "hue": 129,
+        "rgba": [
+          0.4428,
+          0.82,
+          0.4994,
+          1.0
+        ],
+        "category": "MIL"
+      }
     },
     {
       "id": "MIL-003",
@@ -169,14 +269,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "6c156897d8deebe45b75ac1475ec43eaa5c2cfa0bd6bce3c045705a562464e9f",
-      "bytes": 1712688,
+      "sha256": "b52709582cea57e0f8671abf5709a6f578859cb15f9502b3ee876dc0eba55ae9",
+      "bytes": 1712792,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/mil-003.png",
       "preview": "assets/aviation/previews/mil-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/mil-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/e373c303f9f6fd60aa2595a9c19c3d51de4c9e86483d4f6156d504f3b20fa9f5"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/e373c303f9f6fd60aa2595a9c19c3d51de4c9e86483d4f6156d504f3b20fa9f5",
+      "color_scheme": {
+        "hue": 146,
+        "rgba": [
+          0.4428,
+          0.82,
+          0.6063,
+          1.0
+        ],
+        "category": "MIL"
+      }
     },
     {
       "id": "MIL-004",
@@ -185,14 +295,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "26df05a1d10799f3b0c01cde93ec0567a9ed5b8c9ed3a7f53f1fb1aae59400e9",
-      "bytes": 1790412,
+      "sha256": "c8086ecbc7e1b910d8f39dcaa97f52b176ed302ab91588a952de6084ccb3d899",
+      "bytes": 1790512,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/mil-004.png",
       "preview": "assets/aviation/previews/mil-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/mil-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/8ad426ef218c6be091f18e8f83ebbedb608d68a12f406c9bb1705ee72db8e629"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/8ad426ef218c6be091f18e8f83ebbedb608d68a12f406c9bb1705ee72db8e629",
+      "color_scheme": {
+        "hue": 163,
+        "rgba": [
+          0.4428,
+          0.82,
+          0.7131,
+          1.0
+        ],
+        "category": "MIL"
+      }
     },
     {
       "id": "FAC-001",
@@ -201,14 +321,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "8bcb44dd5ba367e28e77222d728848f16822bcbc3e522b567a990b783825f131",
-      "bytes": 2225044,
+      "sha256": "3d015e6cd1f01b4b606b39413fc254f07351d542e27c1251342ed660368f0b25",
+      "bytes": 2225144,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-001.png",
       "preview": "assets/aviation/previews/fac-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/cbb016918b7ea0ec611c0370957f2c1f4b887fa1110685be0c4a641d733b695f"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/cbb016918b7ea0ec611c0370957f2c1f4b887fa1110685be0c4a641d733b695f",
+      "color_scheme": {
+        "hue": 38,
+        "rgba": [
+          0.82,
+          0.6817,
+          0.4428,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "FAC-002",
@@ -217,14 +347,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "2879a73a6d2507c72d1ff67276daaa54645ed6b76ba6e026b1b606d9fd2bdf32",
-      "bytes": 2661916,
+      "sha256": "a65c373fd07a7783566ff2e5432ef5beb37c75eacf57b1c0fb9d4c2cad33eb2c",
+      "bytes": 2662016,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-002.png",
       "preview": "assets/aviation/previews/fac-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/6fa192df616f841564f0d19e7c47346f162561f7f17d2f2a16681fa6b75eb2aa"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/6fa192df616f841564f0d19e7c47346f162561f7f17d2f2a16681fa6b75eb2aa",
+      "color_scheme": {
+        "hue": 55,
+        "rgba": [
+          0.82,
+          0.7886,
+          0.4428,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "FAC-003",
@@ -233,14 +373,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "3608d2e100ecab78632a86827f03839de238bc0110b10a7effb026fd8e9ffdfb",
-      "bytes": 1243728,
+      "sha256": "550583ea003fffa1388b8d93518e411fb2067d0c730bd4e93c717ec04e413d8b",
+      "bytes": 1243828,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-003.png",
       "preview": "assets/aviation/previews/fac-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/0d41effe91717f5b10cbac2b76009bf39376928713714ed4b393149495e28321"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/0d41effe91717f5b10cbac2b76009bf39376928713714ed4b393149495e28321",
+      "color_scheme": {
+        "hue": 72,
+        "rgba": [
+          0.7446,
+          0.82,
+          0.4428,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "FAC-004",
@@ -249,14 +399,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "2064acbeed5ee18b04e1448af8c21f63f7b853129c69a44611f3aae084bb4675",
-      "bytes": 1548720,
+      "sha256": "665774faf9155ebc6356de1a08c76fadb3f9a3a30667f39ec9272a881b05b1bc",
+      "bytes": 1548820,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-004.png",
       "preview": "assets/aviation/previews/fac-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/5fc0d393506f50776695b51234e37db648a9aefc781c7dbe1d93a5d0f549e747"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/5fc0d393506f50776695b51234e37db648a9aefc781c7dbe1d93a5d0f549e747",
+      "color_scheme": {
+        "hue": 89,
+        "rgba": [
+          0.6377,
+          0.82,
+          0.4428,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "FAC-005",
@@ -265,14 +425,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "0b9b17380cfc1484588c48b13c199d5c6c1f208854cba50c62889cc38b8e8ebc",
-      "bytes": 2665696,
+      "sha256": "70d485269230c05bf0ba54ed66aaa05825b4074045e5f447512e01975dc63306",
+      "bytes": 2665796,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-005.png",
       "preview": "assets/aviation/previews/fac-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-005.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/5d7d4c43737be0d0ca0b69c96d61e5c18edfcd457e83d5f9f2a71e4f7b3ef5dd"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/5d7d4c43737be0d0ca0b69c96d61e5c18edfcd457e83d5f9f2a71e4f7b3ef5dd",
+      "color_scheme": {
+        "hue": 106,
+        "rgba": [
+          0.5308,
+          0.82,
+          0.4428,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "FAC-006",
@@ -281,14 +451,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "04f18b5907bf765bb114be238d3335ab72d40c9cff93e113fefe96d0b4795def",
-      "bytes": 1519036,
+      "sha256": "d7eeb4a78d972a41aee30db7559dd01fdc215541df231480d5694b89f026aa0d",
+      "bytes": 1519136,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-006.png",
       "preview": "assets/aviation/previews/fac-006.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-006.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/e0e310d93f02eb98c766337e19011bf398a2336c38fbfb9be9be1408e4ce3f0d"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/e0e310d93f02eb98c766337e19011bf398a2336c38fbfb9be9be1408e4ce3f0d",
+      "color_scheme": {
+        "hue": 123,
+        "rgba": [
+          0.4428,
+          0.82,
+          0.4617,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "FAC-007",
@@ -297,14 +477,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "7a574d76debfa613d57a114a6639c92df9532ac1909f859883c0f2e44e572726",
-      "bytes": 2626608,
+      "sha256": "d6e2f0b8b50e36699a574a0cd5a63e406961efb9acb50586052180d3e35d3d14",
+      "bytes": 2626708,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-007.png",
       "preview": "assets/aviation/previews/fac-007.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-007.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/ca0f7a8da5d63a295f1d3431547da6e580c241ed38892275a53bc06888c2c2ff"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/ca0f7a8da5d63a295f1d3431547da6e580c241ed38892275a53bc06888c2c2ff",
+      "color_scheme": {
+        "hue": 140,
+        "rgba": [
+          0.4428,
+          0.82,
+          0.5685,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "FAC-008",
@@ -313,14 +503,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "ecda7066df1d4707e18514d11496b005d6793a8fa76f94e2ebf00c2a437b3c59",
-      "bytes": 2740560,
+      "sha256": "5b5f350730df0406eaabbced6475f4166971d48a7cefbfa9f62ed54fb672135e",
+      "bytes": 2740660,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/fac-008.png",
       "preview": "assets/aviation/previews/fac-008.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/fac-008.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/8dd34df64edd136450ef0d458ef5ff33fbd90f2a031ec4479216daac5601e19f"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/8dd34df64edd136450ef0d458ef5ff33fbd90f2a031ec4479216daac5601e19f",
+      "color_scheme": {
+        "hue": 157,
+        "rgba": [
+          0.4428,
+          0.82,
+          0.6754,
+          1.0
+        ],
+        "category": "FAC"
+      }
     },
     {
       "id": "BLD-001",
@@ -329,14 +529,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "038209ebd464b709d665e76569f89035743979eea4936866eb9be7b54a24effe",
-      "bytes": 2450188,
+      "sha256": "b6a3a79d21a7f259d067ffcf0f9a362335b6094f1650b361bacdffec7d23e9d4",
+      "bytes": 2450288,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-001.png",
       "preview": "assets/aviation/previews/bld-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/3ff748b22f7e8c63afecdd97421bcf81c8d9490cd3100fcbd8b06037a730db85"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/3ff748b22f7e8c63afecdd97421bcf81c8d9490cd3100fcbd8b06037a730db85",
+      "color_scheme": {
+        "hue": 196,
+        "rgba": [
+          0.4428,
+          0.7194,
+          0.82,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-002",
@@ -345,14 +555,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "9e99709547c7ad6e85bd536f006a61df9b90017238814c3aaecfe5d890ad2ad1",
-      "bytes": 1597484,
+      "sha256": "b8093f22b92c10ef65171de9037b8938b89ef74a951882e0ba9a70070b7d00e3",
+      "bytes": 1597584,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-002.png",
       "preview": "assets/aviation/previews/bld-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/7424fc83c6c2f0f10ad9250665c6c1dd2797565d843cf607911b509be5740722"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/7424fc83c6c2f0f10ad9250665c6c1dd2797565d843cf607911b509be5740722",
+      "color_scheme": {
+        "hue": 213,
+        "rgba": [
+          0.4428,
+          0.6125,
+          0.82,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-003",
@@ -361,14 +581,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "9da7233e71d6c9ca26fbbf1c8d126bacda3b770f1e5cd82150c2123080939f4b",
-      "bytes": 2258924,
+      "sha256": "b5ae081096ff979da180d05779a910aa6a44381df39a88a5648b4107055a5a06",
+      "bytes": 2259028,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-003.png",
       "preview": "assets/aviation/previews/bld-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/0b591c5ad23ff2c274e33a32cf256b05baf48bdea615608535035eee92ac0376"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/0b591c5ad23ff2c274e33a32cf256b05baf48bdea615608535035eee92ac0376",
+      "color_scheme": {
+        "hue": 230,
+        "rgba": [
+          0.4428,
+          0.5057,
+          0.82,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-004",
@@ -377,14 +607,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "8264c7de19ba511a50103a883a0e47341d4d5134a4ffe5cc061cbd4ca65c8c01",
-      "bytes": 2151756,
+      "sha256": "5687442e290249eacf0da89c1ab6a0976e1e5cb84986d0d57bd51ca9523e9329",
+      "bytes": 2151860,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-004.png",
       "preview": "assets/aviation/previews/bld-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/c9c9b1b9a43743bdd6a8a2b709f1251912cc5521fe824a6c489f9c107366b5d4"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/c9c9b1b9a43743bdd6a8a2b709f1251912cc5521fe824a6c489f9c107366b5d4",
+      "color_scheme": {
+        "hue": 247,
+        "rgba": [
+          0.4868,
+          0.4428,
+          0.82,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-005",
@@ -393,14 +633,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "320f27a3c95be82391d33e5358259a031c560b6d0bce2b1357d506e0be2be4fa",
-      "bytes": 1846228,
+      "sha256": "7f55a049c7148891fc551b3e5685280212c8b62a98ab9d7cfbdbaffe3ed72e0c",
+      "bytes": 1846332,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-005.png",
       "preview": "assets/aviation/previews/bld-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-005.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/5758747e9c66e777cecc60c71964318cf5b9ecc9ff767faf5d3f3829a212914d"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/5758747e9c66e777cecc60c71964318cf5b9ecc9ff767faf5d3f3829a212914d",
+      "color_scheme": {
+        "hue": 264,
+        "rgba": [
+          0.5937,
+          0.4428,
+          0.82,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-006",
@@ -409,14 +659,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "b65fb5dc6858f885d6ea333fdb802d61a726e4e9fe7ceacebae59c3b75fc365f",
-      "bytes": 1700320,
+      "sha256": "dbabd65770f490a1783959dc98108bbbe38d8fb404db266e6214a72134dcbdde",
+      "bytes": 1700420,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-006.png",
       "preview": "assets/aviation/previews/bld-006.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-006.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/054f57f371d190b0da6fe1f0eb9b9dd20fa3142bdef6bef437cfa4735ddfc829"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/054f57f371d190b0da6fe1f0eb9b9dd20fa3142bdef6bef437cfa4735ddfc829",
+      "color_scheme": {
+        "hue": 281,
+        "rgba": [
+          0.7006,
+          0.4428,
+          0.82,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-007",
@@ -425,14 +685,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "f0e220c40cf3897b417ffecaec22b5f0962a51967fc0b81a67619d69c3a6d160",
-      "bytes": 2088916,
+      "sha256": "d8ad159f61181411afbfe75c752a57e486a1000b62e2af05831069658e0f9ae0",
+      "bytes": 2089016,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-007.png",
       "preview": "assets/aviation/previews/bld-007.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-007.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/9887802eb9f25bf2d2c3587827828c87d8cd8a86029706bc6c23e497468e124a"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/9887802eb9f25bf2d2c3587827828c87d8cd8a86029706bc6c23e497468e124a",
+      "color_scheme": {
+        "hue": 298,
+        "rgba": [
+          0.8074,
+          0.4428,
+          0.82,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-008",
@@ -441,14 +711,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "d33e6a41ae3c1de2f980eb27dea3a7fc094421558de857e0ad6d6e8ea37ad957",
-      "bytes": 1493676,
+      "sha256": "c89081e6c0500ff4fbec01efb832e7b15899e1d02a57f79d8b61df0c7de2ec42",
+      "bytes": 1493776,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-008.png",
       "preview": "assets/aviation/previews/bld-008.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-008.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/59e64a4b53bf0ad5bfaea7edd4521a1a14bf873ff1e0f525767c5385e76b99f4"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/59e64a4b53bf0ad5bfaea7edd4521a1a14bf873ff1e0f525767c5385e76b99f4",
+      "color_scheme": {
+        "hue": 315,
+        "rgba": [
+          0.82,
+          0.4428,
+          0.7257,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-009",
@@ -457,14 +737,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "7ad9d25ce63e5a4be0e9140d7a60403d953d434d7fcfbf34227f381488639085",
-      "bytes": 1898996,
+      "sha256": "2e435ec592ca9589f86757028053b758df89b3560309d8f81b95975ae64b48e7",
+      "bytes": 1899100,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-009.png",
       "preview": "assets/aviation/previews/bld-009.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-009.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/712418084825e138e5f55e29fabe6e858e44bca157f34fa2071f68bffce2e79c"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/712418084825e138e5f55e29fabe6e858e44bca157f34fa2071f68bffce2e79c",
+      "color_scheme": {
+        "hue": 332,
+        "rgba": [
+          0.82,
+          0.4428,
+          0.6188,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-010",
@@ -473,14 +763,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "19d37e9c6597e230924f958d99a1f8aedd330fd50714b948cb7b287b5e44909f",
-      "bytes": 2230860,
+      "sha256": "0c158a35c5bc79d09aa4579aae4617c229b19df9340c299ff4097696c80349e7",
+      "bytes": 2230960,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-010.png",
       "preview": "assets/aviation/previews/bld-010.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-010.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/df5f215fcd9e00cfd9161ead24419529023ba0645f4f6702473ef9dccde74f4a"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/df5f215fcd9e00cfd9161ead24419529023ba0645f4f6702473ef9dccde74f4a",
+      "color_scheme": {
+        "hue": 349,
+        "rgba": [
+          0.82,
+          0.4428,
+          0.512,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-011",
@@ -489,14 +789,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "a921e261cdf239f5ad7229ecae6c03f13385695c082c4863b7cfc235bd8493df",
-      "bytes": 2476328,
+      "sha256": "fd60ee2c932e8ce4e8688aaacd7be0ac6fa646d121b2f77c5af933833ec7137d",
+      "bytes": 2476428,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-011.png",
       "preview": "assets/aviation/previews/bld-011.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-011.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3",
+      "color_scheme": {
+        "hue": 6,
+        "rgba": [
+          0.82,
+          0.4805,
+          0.4428,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "BLD-012",
@@ -505,14 +815,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "c1388f00dd5fe6fb8684bbcce12c080871eeb643a39ca68da391328717c9ca1b",
-      "bytes": 1715140,
+      "sha256": "a2d759c5b8ecff40498bdcc6d0844b9aada1fea8d50aead8dc46fec19c7b1865",
+      "bytes": 1715240,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/bld-012.png",
       "preview": "assets/aviation/previews/bld-012.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/bld-012.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/16350553d8f3066d9b7d73b671bd0aff69f71a165098f9b8c07eafdb40463291"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/16350553d8f3066d9b7d73b671bd0aff69f71a165098f9b8c07eafdb40463291",
+      "color_scheme": {
+        "hue": 23,
+        "rgba": [
+          0.82,
+          0.5874,
+          0.4428,
+          1.0
+        ],
+        "category": "BLD"
+      }
     },
     {
       "id": "RUN-001",
@@ -521,14 +841,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "e1c0d8b7468d19196589ac2090622aa0ecb672eeaf1b61370f4dd7cf8749ea27",
-      "bytes": 1318544,
+      "sha256": "6c1dd005312b96bb24dde4f1a369cea0f423070d188babb471450037bf394da2",
+      "bytes": 1318644,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-001.png",
       "preview": "assets/aviation/previews/run-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/65de1da5f8988748d21c57ae203dc0aba62fe95ba7b0f9079aedc6a464ef39d3"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/65de1da5f8988748d21c57ae203dc0aba62fe95ba7b0f9079aedc6a464ef39d3",
+      "color_scheme": {
+        "hue": 48,
+        "rgba": [
+          0.64,
+          0.5658,
+          0.2688,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-002",
@@ -537,14 +867,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "d85d47517cb8814ac3427b1bcba4c0216bc7c07901f40882b92d2e6f2387e62f",
-      "bytes": 2486112,
+      "sha256": "db1401ed97e0a68920a411db637baf1d4c09a23cec359c427db8a1d452b6a842",
+      "bytes": 2486212,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-002.png",
       "preview": "assets/aviation/previews/run-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/0bbbac1e66e92acd9d9d6702bb08f31fd4cf4bbac4bd690f0c62393db2685fd6"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/0bbbac1e66e92acd9d9d6702bb08f31fd4cf4bbac4bd690f0c62393db2685fd6",
+      "color_scheme": {
+        "hue": 65,
+        "rgba": [
+          0.6091,
+          0.64,
+          0.2688,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-003",
@@ -553,14 +893,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "a716b9cf03852cd05b0f2ef2ae45b7f421049d8cf9f67fec7d3be2306e4837ae",
-      "bytes": 2336112,
+      "sha256": "4d663f1e2ac9af5c346dffb087580fcbce3fd7b3b037b64496199d1843b9a5e0",
+      "bytes": 2336216,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-003.png",
       "preview": "assets/aviation/previews/run-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/ea19c48c4916e995c8663125970b28b9f338df53e1302d6b027bd089447b63fc"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/ea19c48c4916e995c8663125970b28b9f338df53e1302d6b027bd089447b63fc",
+      "color_scheme": {
+        "hue": 82,
+        "rgba": [
+          0.5039,
+          0.64,
+          0.2688,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-004",
@@ -569,14 +919,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "a6ef1bc47667f25f394bdc378b3c31eed5d65d972186afd3f381e8601252bff3",
-      "bytes": 2173652,
+      "sha256": "a3bd6ffff1c2c099989f158d2b0f7698c6f6b96b75d593cbae9e4039e8393760",
+      "bytes": 2173756,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-004.png",
       "preview": "assets/aviation/previews/run-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/27a3e1f5adac29843478b43f678c01813fd584d4f749cbe6cc4a678c0a5ccc92"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/27a3e1f5adac29843478b43f678c01813fd584d4f749cbe6cc4a678c0a5ccc92",
+      "color_scheme": {
+        "hue": 99,
+        "rgba": [
+          0.3987,
+          0.64,
+          0.2688,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-005",
@@ -585,14 +945,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "3e7765e94ee970849c9bd1201a7d9a9ae1899489f33aba839e3e42d8fb47dc59",
-      "bytes": 2490428,
+      "sha256": "fde619a3d134b868fcea05da122765cb6a14e726b21847151214cafae9edc6db",
+      "bytes": 2490528,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-005.png",
       "preview": "assets/aviation/previews/run-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-005.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/1fd0b7855ff2ea1db81a5de860ac0c09c833d51644aeef0960a38bb8940ef667"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/1fd0b7855ff2ea1db81a5de860ac0c09c833d51644aeef0960a38bb8940ef667",
+      "color_scheme": {
+        "hue": 116,
+        "rgba": [
+          0.2935,
+          0.64,
+          0.2688,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-006",
@@ -601,14 +971,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "bb5e1ee2f079251adfe72029dc99f503278c6169d1d479f2eeee4179f1e4f4b9",
-      "bytes": 2576608,
+      "sha256": "d977d5eec684f9735b6421b0dd10a0e284c9d0d6fcc224f1fff4344f23e837fa",
+      "bytes": 2576708,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-006.png",
       "preview": "assets/aviation/previews/run-006.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-006.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/ffaa1b72588a3b9db61e37d2845b7a3053e8752bf73291747a4455f9b02e7a57"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/ffaa1b72588a3b9db61e37d2845b7a3053e8752bf73291747a4455f9b02e7a57",
+      "color_scheme": {
+        "hue": 133,
+        "rgba": [
+          0.2688,
+          0.64,
+          0.3492,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-007",
@@ -617,14 +997,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "353d3cea82d7cf9eeca09bea9cca9fa15806166dc374494fbd1c80f69d1adfe1",
-      "bytes": 1842040,
+      "sha256": "e0914c7eb093994f89617d6a4087e1e168a7b7338e6d07a796cb2a9f4c2f53de",
+      "bytes": 1842140,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-007.png",
       "preview": "assets/aviation/previews/run-007.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-007.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/69ad3a76c1ec0e8fb4a5a985b7cfccc412895e119e4e76f06520c369f12eec53"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/69ad3a76c1ec0e8fb4a5a985b7cfccc412895e119e4e76f06520c369f12eec53",
+      "color_scheme": {
+        "hue": 150,
+        "rgba": [
+          0.2688,
+          0.64,
+          0.4544,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-008",
@@ -633,14 +1023,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "838596e0e31f9315e63be2508d1eb222235532275aaf271afdfff8d15e522c40",
-      "bytes": 2007932,
+      "sha256": "edd8cdf8aca267d202c6a3a6a88f21c1dafe09839945da6ca66639dc57214977",
+      "bytes": 2008032,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-008.png",
       "preview": "assets/aviation/previews/run-008.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-008.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/17c757e5b1c07e1c2c065e37321f59c9461c467df9a365b9ef0f8b939b81801e"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/17c757e5b1c07e1c2c065e37321f59c9461c467df9a365b9ef0f8b939b81801e",
+      "color_scheme": {
+        "hue": 167,
+        "rgba": [
+          0.2688,
+          0.64,
+          0.5596,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-009",
@@ -649,14 +1049,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "60507a96249ad36f04ed513a2f400638013e3174e36d22abf6dd2dcd5009712c",
-      "bytes": 1566192,
+      "sha256": "abc413c0468f7330c690db87449537c51e8d4847c3e5486a7b0b32e571b0507c",
+      "bytes": 1566292,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-009.png",
       "preview": "assets/aviation/previews/run-009.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-009.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/51fe53cb740821e671f48aa3c426703b11fa02ef3c83e7e21a68ec53f93472f8"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/51fe53cb740821e671f48aa3c426703b11fa02ef3c83e7e21a68ec53f93472f8",
+      "color_scheme": {
+        "hue": 184,
+        "rgba": [
+          0.2688,
+          0.6153,
+          0.64,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "RUN-010",
@@ -665,14 +1075,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "532cc95c2cd3e5692db849c5b6f9d3bf2abced5feb43f88e17c617d281b9f5b4",
-      "bytes": 1282336,
+      "sha256": "770c5d2c19cdd5b94c850348c0984e7a31938c80420a8c02797d2ddc80ac80da",
+      "bytes": 1282436,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/run-010.png",
       "preview": "assets/aviation/previews/run-010.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/run-010.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/b1c1644d655486a63baa97c51b6d5e56eb02e62f995e6e64bf205f1b76c79874"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/b1c1644d655486a63baa97c51b6d5e56eb02e62f995e6e64bf205f1b76c79874",
+      "color_scheme": {
+        "hue": 201,
+        "rgba": [
+          0.2688,
+          0.5101,
+          0.64,
+          1.0
+        ],
+        "category": "RUN"
+      }
     },
     {
       "id": "VEH-001",
@@ -681,14 +1101,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "206309ef7c5eb01474ba18c84ba5ef1380059d3c8f6841b36c0c81d93d63eabe",
-      "bytes": 1903276,
+      "sha256": "4228ab68d1c1a18eb9a0bf0c2daafd6c36f3ed66acd891a76cd60bd041dd3a7d",
+      "bytes": 1903376,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-001.png",
       "preview": "assets/aviation/previews/veh-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/27037fb767ce869723a7733f7e1110a6de7a6adf8d7b4a45c9d21e6f7aae2603"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/27037fb767ce869723a7733f7e1110a6de7a6adf8d7b4a45c9d21e6f7aae2603",
+      "color_scheme": {
+        "hue": 8,
+        "rgba": [
+          0.82,
+          0.4078,
+          0.3444,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-002",
@@ -697,14 +1127,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "0daa8759dee1cdfd392566d1100826844427fa8b260767088d850fb403f521db",
-      "bytes": 2051724,
+      "sha256": "f79b4a59a8563a31e0df5464f967635de8e3ccdf416f8e2ccb964bddafbbb431",
+      "bytes": 2051824,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-002.png",
       "preview": "assets/aviation/previews/veh-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/464e2e98300af91bded1fc59a05bb6f23cbc92ea9ceb9bd4e5f98e0a0a94771a"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/464e2e98300af91bded1fc59a05bb6f23cbc92ea9ceb9bd4e5f98e0a0a94771a",
+      "color_scheme": {
+        "hue": 25,
+        "rgba": [
+          0.82,
+          0.5426,
+          0.3444,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-003",
@@ -713,14 +1153,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "bd0e9982f44dd2f9635a315b670a13d1c65ea5db50cd76663a5af32f736a56db",
-      "bytes": 1452184,
+      "sha256": "f28625443cac261a577ee01039a53b96a9385e92abc1e7b62351369c9b3deb42",
+      "bytes": 1452284,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-003.png",
       "preview": "assets/aviation/previews/veh-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/d317450bb72d12acd2c564c97b357990d05994c371019915754d5b68abf50f3e"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/d317450bb72d12acd2c564c97b357990d05994c371019915754d5b68abf50f3e",
+      "color_scheme": {
+        "hue": 42,
+        "rgba": [
+          0.82,
+          0.6773,
+          0.3444,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-004",
@@ -729,14 +1179,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "174555eff49b38d7be63762e3495e04db1285c9a7d6745355cf30516327f0b9b",
-      "bytes": 1854668,
+      "sha256": "fe21b717bbbdc224965b779bad683742ec1243bacbdd91687ce595cba09ceb5a",
+      "bytes": 1854768,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-004.png",
       "preview": "assets/aviation/previews/veh-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/d5ed252d5266c47c8040d65b7b82014cf98abe9dc535b2e647331df6b4ce11fa"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/d5ed252d5266c47c8040d65b7b82014cf98abe9dc535b2e647331df6b4ce11fa",
+      "color_scheme": {
+        "hue": 59,
+        "rgba": [
+          0.82,
+          0.8121,
+          0.3444,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-005",
@@ -745,14 +1205,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "716e29cae5d15dbafdc5957edc25b5edb6d1f43466cf058819b2319bdeec6487",
-      "bytes": 2081280,
+      "sha256": "1360d4d63a059f989929409ffba00e1dbeab94878294c56479535f0f60a9511a",
+      "bytes": 2081380,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-005.png",
       "preview": "assets/aviation/previews/veh-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-005.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/1371820da9f6b1e2214139939054e23541b0f32c1feee599955f054bd9c3ab0e"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/1371820da9f6b1e2214139939054e23541b0f32c1feee599955f054bd9c3ab0e",
+      "color_scheme": {
+        "hue": 76,
+        "rgba": [
+          0.6932,
+          0.82,
+          0.3444,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-006",
@@ -761,14 +1231,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "e8507c1f6a1e1af7f8fa4d52f14fe89acb585cfc9d94b9c07203486ec58d870f",
-      "bytes": 2389164,
+      "sha256": "7272567ff17decdef9b3016d54e0d763f785dff2134ccad277a2e0870be1dfd4",
+      "bytes": 2389268,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-006.png",
       "preview": "assets/aviation/previews/veh-006.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-006.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/6271198937e563155a23af5ea0aab9edacaeec7b6606665dc3c7bda1284fb0f6"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/6271198937e563155a23af5ea0aab9edacaeec7b6606665dc3c7bda1284fb0f6",
+      "color_scheme": {
+        "hue": 93,
+        "rgba": [
+          0.5584,
+          0.82,
+          0.3444,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-007",
@@ -777,14 +1257,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "70ee5c2e544f70607e5fa11788606f62e9247d9f485d925f64b5260c09d34b7f",
-      "bytes": 1873072,
+      "sha256": "d2b8b4d97ced71b46c548510fbbbeba85ed57cc68d464d486e9a30b2691069db",
+      "bytes": 1873172,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-007.png",
       "preview": "assets/aviation/previews/veh-007.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-007.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/5e4bcd263a96f7abcbd24200514919fc1c62aabb10f74cc6ea4a7769772ca3dc"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/5e4bcd263a96f7abcbd24200514919fc1c62aabb10f74cc6ea4a7769772ca3dc",
+      "color_scheme": {
+        "hue": 110,
+        "rgba": [
+          0.4237,
+          0.82,
+          0.3444,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-008",
@@ -793,14 +1283,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "305c5c6eeeba59db09838bfad7a0508e07867b57b199b9e0103d949653d18aa8",
-      "bytes": 1923256,
+      "sha256": "726775f320bd38ad8ac891c633d58e5cfada43116a85eb8c10d18206261a2339",
+      "bytes": 1923356,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-008.png",
       "preview": "assets/aviation/previews/veh-008.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-008.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/71acb96da93461532894ca307f92c4b387d3f4a5c9f775bf019e47b2682de59b"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/71acb96da93461532894ca307f92c4b387d3f4a5c9f775bf019e47b2682de59b",
+      "color_scheme": {
+        "hue": 127,
+        "rgba": [
+          0.3444,
+          0.82,
+          0.3999,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-009",
@@ -809,14 +1309,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "2f8151a1a30773b207a9df13554e16e7af49494250f501439c3119f3fe9e3ecc",
-      "bytes": 1796604,
+      "sha256": "ad6a8cc9162c41bc9b46ed8ece3ca35007c87c1d1dd15046d1a6da7488820ae1",
+      "bytes": 1796708,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-009.png",
       "preview": "assets/aviation/previews/veh-009.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-009.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/cfcac5c511c1bbb21b9449bbd56a5256b29c31762946c5b8ced3b1f7339da50b"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/cfcac5c511c1bbb21b9449bbd56a5256b29c31762946c5b8ced3b1f7339da50b",
+      "color_scheme": {
+        "hue": 144,
+        "rgba": [
+          0.3444,
+          0.82,
+          0.5346,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-010",
@@ -825,14 +1335,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "629cf023d02ce360361744d3b33e1ab37286a56a10b9ed64823ee74ffe2be196",
-      "bytes": 2020220,
+      "sha256": "a9b1c3133dd1c13edf17ae8f1825618649421c49cec917dcf7dc55424b0735e8",
+      "bytes": 2020324,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-010.png",
       "preview": "assets/aviation/previews/veh-010.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-010.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/ab46f59da7114e0cbc342c99e2d51cbf8cc1506e30a6e2f1365d4b3686e328ca"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/ab46f59da7114e0cbc342c99e2d51cbf8cc1506e30a6e2f1365d4b3686e328ca",
+      "color_scheme": {
+        "hue": 161,
+        "rgba": [
+          0.3444,
+          0.82,
+          0.6694,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-011",
@@ -841,14 +1361,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "ec9a7b6d2be27dab3e500d8d5e837b9afd290eb0976ed987659eb1a883afda83",
-      "bytes": 1747736,
+      "sha256": "c40127a3be966d468c9e44e994d98d1f45f7df7ee296216b6ecb3d4fd76fc201",
+      "bytes": 1747836,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-011.png",
       "preview": "assets/aviation/previews/veh-011.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-011.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/7c63d2b9ce91851c8815c69b7dc72fe45f94078a40ffd02833c827d83d50f733"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/7c63d2b9ce91851c8815c69b7dc72fe45f94078a40ffd02833c827d83d50f733",
+      "color_scheme": {
+        "hue": 178,
+        "rgba": [
+          0.3444,
+          0.82,
+          0.8041,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "VEH-012",
@@ -857,14 +1387,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "b7f7962332b5add92b8393324d8c099fb267857339b07630248d759cd0b0713d",
-      "bytes": 1834392,
+      "sha256": "7d9b49b712f4939dac5ac190446c0153817bf9a592e4877d2f13afbc13b5d668",
+      "bytes": 1834496,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/veh-012.png",
       "preview": "assets/aviation/previews/veh-012.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/veh-012.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/1bafc6b2280486d4a021b9b1750856eea374f1eac2674aa3c72a0868ff126c0a"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/1bafc6b2280486d4a021b9b1750856eea374f1eac2674aa3c72a0868ff126c0a",
+      "color_scheme": {
+        "hue": 195,
+        "rgba": [
+          0.3444,
+          0.7011,
+          0.82,
+          1.0
+        ],
+        "category": "VEH"
+      }
     },
     {
       "id": "EQP-001",
@@ -873,14 +1413,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "7879df691d2288595d30cabe6e56449d31c0859ee3831d5d326d4faf8de82011",
-      "bytes": 1905508,
+      "sha256": "7ba85c79c9acbafe0d541131e4b884964510ec08dd76b06ef6c7fe966de6c1be",
+      "bytes": 1905608,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-001.png",
       "preview": "assets/aviation/previews/eqp-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/2f90c9ea2438df6de3852745948e02bdd1d4df1a662cb8b12c14a043eb5fc2cc"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/2f90c9ea2438df6de3852745948e02bdd1d4df1a662cb8b12c14a043eb5fc2cc",
+      "color_scheme": {
+        "hue": 164,
+        "rgba": [
+          0.3444,
+          0.82,
+          0.6932,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-002",
@@ -889,14 +1439,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "ff2f52c99fb24e89fef6cd30decb756490f0db561a07f3bfb3d4c7f180db9d1b",
-      "bytes": 2546844,
+      "sha256": "649c9517d892df4ed4cf30073c3bf02fa2bcea19b493fcdbfffb5683fdbf4d15",
+      "bytes": 2546944,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-002.png",
       "preview": "assets/aviation/previews/eqp-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/3fd9cb8cbe26d973954d60194075ef648824f78042dcdea50e29a240f6f06606"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/3fd9cb8cbe26d973954d60194075ef648824f78042dcdea50e29a240f6f06606",
+      "color_scheme": {
+        "hue": 181,
+        "rgba": [
+          0.3444,
+          0.8121,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-003",
@@ -905,14 +1465,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "0bea44b8cb52ac2f43a23b5f241d94eca19ed3ed104c4d00511292f1600745f9",
-      "bytes": 1626532,
+      "sha256": "3fe9bd3ce47d02d3101e9adb0af28453466834ec302a7ea0d9879e0f6d7fe1b8",
+      "bytes": 1626636,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-003.png",
       "preview": "assets/aviation/previews/eqp-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/fef243ff8c6a6ea9d4664f84b8f5cdf6f5890de0badfde3a72678ba5e5950dde"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/fef243ff8c6a6ea9d4664f84b8f5cdf6f5890de0badfde3a72678ba5e5950dde",
+      "color_scheme": {
+        "hue": 198,
+        "rgba": [
+          0.3444,
+          0.6773,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-004",
@@ -921,14 +1491,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "3b45ab40365397688212954492f0a4229bd0d4addec58ef8b992cc7251d8142f",
-      "bytes": 1922712,
+      "sha256": "f66e92f1959453776d07de052b29d1095c190b00be95716f48406a5c76d2cd7e",
+      "bytes": 1922816,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-004.png",
       "preview": "assets/aviation/previews/eqp-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/8634c925cfd35fd3d24372b37b589b3a3fba00792a8375dc963d24f0455d8129"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/8634c925cfd35fd3d24372b37b589b3a3fba00792a8375dc963d24f0455d8129",
+      "color_scheme": {
+        "hue": 215,
+        "rgba": [
+          0.3444,
+          0.5426,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-005",
@@ -937,14 +1517,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "932c7be871689b1c1d49aef578056609909387290a6402c6ff35c40b2b824ed9",
-      "bytes": 2157612,
+      "sha256": "aa72483acf60ea16e72a26ce790f34a64ea99f7db28c58bad88cc1f4c8c4bf9c",
+      "bytes": 2157712,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-005.png",
       "preview": "assets/aviation/previews/eqp-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-005.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/cdc14eb34a9c3fcba6709ffa8e24384ef7a9ac0de1d6207e0225501f119a22b4"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/cdc14eb34a9c3fcba6709ffa8e24384ef7a9ac0de1d6207e0225501f119a22b4",
+      "color_scheme": {
+        "hue": 232,
+        "rgba": [
+          0.3444,
+          0.4078,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-006",
@@ -953,14 +1543,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "01142d5966c0b2caca22896389877dad2abc3a043ce061be074045e45ba2e393",
-      "bytes": 1805468,
+      "sha256": "cf3dc51602fa7309153b4363ef9e8222fd11cd3c916fdf0a23c7f6bd06ce07c8",
+      "bytes": 1805572,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-006.png",
       "preview": "assets/aviation/previews/eqp-006.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-006.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/c166b9485ee4044d7278d2549b48c6292134df70e604031046cff95c70d0ad9f"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/c166b9485ee4044d7278d2549b48c6292134df70e604031046cff95c70d0ad9f",
+      "color_scheme": {
+        "hue": 249,
+        "rgba": [
+          0.4157,
+          0.3444,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-007",
@@ -969,14 +1569,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "6ea9f77f37a0acb419894360e96f56f80a3fff01fcfd1d5f765f1a19ded4e8a3",
-      "bytes": 3169856,
+      "sha256": "429af7855361fc9dbefd95fbb533c15f7d48059014261afa351b8cecfb1c2e76",
+      "bytes": 3169956,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-007.png",
       "preview": "assets/aviation/previews/eqp-007.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-007.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/c1cef5c71b06b3a90740145d56951f6dfc4fca61772690d9567efc757b739b16"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/c1cef5c71b06b3a90740145d56951f6dfc4fca61772690d9567efc757b739b16",
+      "color_scheme": {
+        "hue": 266,
+        "rgba": [
+          0.5505,
+          0.3444,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-008",
@@ -985,14 +1595,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "b41375c230905a235d2789676ed5cb6e56556e365130a4f90ca254dbc410de96",
-      "bytes": 1278860,
+      "sha256": "33a77d9107f2c9edfb667d7c0e221a50c60b9df4656f94bdacf3da2042f41ad9",
+      "bytes": 1278960,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-008.png",
       "preview": "assets/aviation/previews/eqp-008.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-008.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/f3000e88507260cc5c7eed817dde916f84110774480c0eeff7ea38b66992714e"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/f3000e88507260cc5c7eed817dde916f84110774480c0eeff7ea38b66992714e",
+      "color_scheme": {
+        "hue": 283,
+        "rgba": [
+          0.6852,
+          0.3444,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-009",
@@ -1001,14 +1621,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "5543fa583fe7bfe991359d1359554e914e88c65612c6122e3b068f40a41c934b",
-      "bytes": 2161260,
+      "sha256": "f00cc71d18e498d1b0383731ed88d58bd8d5787e3e4102e5fd9eabcf6fb298f5",
+      "bytes": 2161360,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-009.png",
       "preview": "assets/aviation/previews/eqp-009.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-009.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/3572a8f8d944bcf60e0d98565f82ffc74d74f00a09a6038cdefb0f9bd18b4b5f"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/3572a8f8d944bcf60e0d98565f82ffc74d74f00a09a6038cdefb0f9bd18b4b5f",
+      "color_scheme": {
+        "hue": 300,
+        "rgba": [
+          0.82,
+          0.3444,
+          0.82,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "EQP-010",
@@ -1017,14 +1647,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "bb99c33262a389518813f8f3aef3c5ffa008b67222cf9dc0c3697d68d705080c",
-      "bytes": 3074068,
+      "sha256": "0273a6fc47b6cd6aef735a1a3c4f2c73a8b30c65b1e52a63512fb63cccb2fac1",
+      "bytes": 3074168,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/eqp-010.png",
       "preview": "assets/aviation/previews/eqp-010.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/eqp-010.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/6711ffb59e6888dc1d000d3376ebc36aa329ae314b800bde0849ad7469903706"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/6711ffb59e6888dc1d000d3376ebc36aa329ae314b800bde0849ad7469903706",
+      "color_scheme": {
+        "hue": 317,
+        "rgba": [
+          0.82,
+          0.3444,
+          0.6852,
+          1.0
+        ],
+        "category": "EQP"
+      }
     },
     {
       "id": "ENV-001",
@@ -1033,14 +1673,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "bb836f27a238b674c9d45c84b7b8d60a61000c3d4bd0120db855ad4f62abe304",
-      "bytes": 1677868,
+      "sha256": "dc401014f87e1d506a298d02e3f197b6c22425ea05781f5b9ad6fb0e5257a2f7",
+      "bytes": 1677968,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-001.png",
       "preview": "assets/aviation/previews/env-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/65b7a95ee9b4a5b65414d5c48d8d912d1da0f8c302000aeac683b722caa75ef9"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/65b7a95ee9b4a5b65414d5c48d8d912d1da0f8c302000aeac683b722caa75ef9",
+      "color_scheme": {
+        "hue": 92,
+        "rgba": [
+          0.442,
+          0.64,
+          0.2688,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "ENV-002",
@@ -1049,14 +1699,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "9df6c51d1ebc0310b08172bb2bdf25ea5bc3167679986a9947204b0c9112fe8e",
-      "bytes": 1293156,
+      "sha256": "ad5e7c7b83407b78d6b8b77ce7d407f622a878059f2db814719543e2ee320146",
+      "bytes": 1293256,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-002.png",
       "preview": "assets/aviation/previews/env-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/4042ec26f848587245aa179dcede111121003b8b59aa631f40737b044267cb0c"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/4042ec26f848587245aa179dcede111121003b8b59aa631f40737b044267cb0c",
+      "color_scheme": {
+        "hue": 109,
+        "rgba": [
+          0.3369,
+          0.64,
+          0.2688,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "ENV-003",
@@ -1065,14 +1725,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "3c158895390664ccd3cf44007ac0be501f4b26e762f077cf12c41fdb9c1e3672",
-      "bytes": 1879472,
+      "sha256": "ef424aaedfcea2abf2f17171fec015d22d761af1fe2eb7d21ba2ae5f1b4ca85b",
+      "bytes": 1879572,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-003.png",
       "preview": "assets/aviation/previews/env-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/44ea67c03ca22355aa03b7abddc30e4de6a7d040284972f31255dadf645eed11"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/44ea67c03ca22355aa03b7abddc30e4de6a7d040284972f31255dadf645eed11",
+      "color_scheme": {
+        "hue": 126,
+        "rgba": [
+          0.2688,
+          0.64,
+          0.3059,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "ENV-004",
@@ -1081,14 +1751,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "d7169df7e8514a9b4588e140264fa98597d66c470f0b04a86936541223e4a581",
-      "bytes": 2369492,
+      "sha256": "49fe119d8b68a79ad0cbd2bee2e58f963d5292323f978e7d5ddae2335b0ad292",
+      "bytes": 2369596,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-004.png",
       "preview": "assets/aviation/previews/env-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/6277568c6b78ff1e5f664776fbeb281e8c400505d01bbcf599a16c45e3417698"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/6277568c6b78ff1e5f664776fbeb281e8c400505d01bbcf599a16c45e3417698",
+      "color_scheme": {
+        "hue": 143,
+        "rgba": [
+          0.2688,
+          0.64,
+          0.4111,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "ENV-005",
@@ -1097,14 +1777,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "1318f38e4438f45514f0b14aabfff23ee136627d76e18634a5e8a94777c44106",
-      "bytes": 1207712,
+      "sha256": "ae282ceed1ba5c31fb9a5fa446ab7debe8b202f0317ab4b7b44dca89546ed3a9",
+      "bytes": 1207812,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-005.png",
       "preview": "assets/aviation/previews/env-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-005.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/10730bb717d995d0bd083470745f954527fa23192d38e2669adb6c7629dd7b9e"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/10730bb717d995d0bd083470745f954527fa23192d38e2669adb6c7629dd7b9e",
+      "color_scheme": {
+        "hue": 160,
+        "rgba": [
+          0.2688,
+          0.64,
+          0.5163,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "ENV-006",
@@ -1113,14 +1803,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "b84033f0c7dbd046fb3d1e9d473c9085419fa75d86d3e8149ee4497c22e9e27b",
-      "bytes": 2023308,
+      "sha256": "355fc59c158c7e29e6bc6f5fa52e4343ae54e522ee39b64c7c8aa51587b6c82d",
+      "bytes": 2023412,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-006.png",
       "preview": "assets/aviation/previews/env-006.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-006.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/a1a1b116760f85b7412036301227539011680ed9b81504b5eccc71aaadfdf24e"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/a1a1b116760f85b7412036301227539011680ed9b81504b5eccc71aaadfdf24e",
+      "color_scheme": {
+        "hue": 177,
+        "rgba": [
+          0.2688,
+          0.64,
+          0.6214,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "ENV-007",
@@ -1129,14 +1829,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "0b8b4729fff85d1c4333f7261c31767589dc69f75f93d5fc0e01bfda0201db46",
-      "bytes": 1769624,
+      "sha256": "748a930cb2087be3622b305c0d2390c80f77a62a3a61a15516fc63a1b9ecc3e6",
+      "bytes": 1769724,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-007.png",
       "preview": "assets/aviation/previews/env-007.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-007.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/02edf652e23a10f71bd5e90f4f5a596f7fca5173464563adf5d993a1eeeb220f"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/02edf652e23a10f71bd5e90f4f5a596f7fca5173464563adf5d993a1eeeb220f",
+      "color_scheme": {
+        "hue": 194,
+        "rgba": [
+          0.2688,
+          0.5534,
+          0.64,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "ENV-008",
@@ -1145,14 +1855,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "36a52a525de4847728d8ade9435e77691ee448069a6aa2226ef82eb62efea4d1",
-      "bytes": 1861772,
+      "sha256": "692fa4aca5b9b0f9cb24565c767cd91590d6064651f7a0d2a9dcf62767011ddf",
+      "bytes": 1861876,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/env-008.png",
       "preview": "assets/aviation/previews/env-008.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/env-008.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/2d77c344cfc4612a32da7526371c9409344e4857cf78f435a6223df19616167a"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/2d77c344cfc4612a32da7526371c9409344e4857cf78f435a6223df19616167a",
+      "color_scheme": {
+        "hue": 211,
+        "rgba": [
+          0.2688,
+          0.4482,
+          0.64,
+          1.0
+        ],
+        "category": "ENV"
+      }
     },
     {
       "id": "HUM-001",
@@ -1161,14 +1881,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "88de1de18184bad6287beb9c6349396eb239ef564575fb5304980125b40540eb",
-      "bytes": 1257320,
+      "sha256": "d4a9fa555cd4f818c6010ab77cea8aebddb8df676810020938b9ef3fd5a90137",
+      "bytes": 1257416,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/hum-001.png",
       "preview": "assets/aviation/previews/hum-001.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/hum-001.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/dc820e0a4f8414f49dd56f7b3b22ebc1179526496d7e086cf44ead6909437280"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/dc820e0a4f8414f49dd56f7b3b22ebc1179526496d7e086cf44ead6909437280",
+      "color_scheme": {
+        "hue": 300,
+        "rgba": [
+          0.82,
+          0.3444,
+          0.82,
+          1.0
+        ],
+        "category": "HUM"
+      }
     },
     {
       "id": "HUM-002",
@@ -1177,14 +1907,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "d14159c32c2cccf55863cda196871cefff361becd1f4170ab7effc3258402417",
-      "bytes": 2012860,
+      "sha256": "f0d8e4a4fbf400be4d8c3b83b051b48ead873120ca20d00bd0c0b4323dbf2832",
+      "bytes": 2012964,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/hum-002.png",
       "preview": "assets/aviation/previews/hum-002.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/hum-002.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/5463a33368d298e3cab5ef4237d31143291c3943f54d865e35925ce9d4293ea8"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/5463a33368d298e3cab5ef4237d31143291c3943f54d865e35925ce9d4293ea8",
+      "color_scheme": {
+        "hue": 317,
+        "rgba": [
+          0.82,
+          0.3444,
+          0.6852,
+          1.0
+        ],
+        "category": "HUM"
+      }
     },
     {
       "id": "HUM-003",
@@ -1193,14 +1933,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "74053b9d8bb723ddcb72c1bc065d680f8cddcf55bc5eb6953f427190d1d2cfc1",
-      "bytes": 1884068,
+      "sha256": "694d8b9c3a48a43d47e664510a29ec99c38e6b05b06296f3876458a8a9e7ad3f",
+      "bytes": 1884168,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/hum-003.png",
       "preview": "assets/aviation/previews/hum-003.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/hum-003.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/fb5c0dd6441956cb5f0e6b511b0e98339c59b45077d588df8dff4035b0c03bcf"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/fb5c0dd6441956cb5f0e6b511b0e98339c59b45077d588df8dff4035b0c03bcf",
+      "color_scheme": {
+        "hue": 334,
+        "rgba": [
+          0.82,
+          0.3444,
+          0.5505,
+          1.0
+        ],
+        "category": "HUM"
+      }
     },
     {
       "id": "HUM-004",
@@ -1209,14 +1959,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "956049db850fbfb767f286ec3187c6633bd842bc559e0ea2b2b91ba77adab86a",
-      "bytes": 1647224,
+      "sha256": "d3e854fee24557ab4434b31fa78bb679019e299e5c3fba54a664ec0c91f81c00",
+      "bytes": 1647324,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/hum-004.png",
       "preview": "assets/aviation/previews/hum-004.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/hum-004.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/820c57456487c513faabec83932e024ac129bbc7a17db76c1ccd0504a8a84351"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/820c57456487c513faabec83932e024ac129bbc7a17db76c1ccd0504a8a84351",
+      "color_scheme": {
+        "hue": 351,
+        "rgba": [
+          0.82,
+          0.3444,
+          0.4157,
+          1.0
+        ],
+        "category": "HUM"
+      }
     },
     {
       "id": "HUM-005",
@@ -1225,14 +1985,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "91ab77bf3fbd844a530f140858df2520798f080c9d24cd684753a4a94a13d49e",
-      "bytes": 2231916,
+      "sha256": "261bd02761d1cde291b80d95754251bd04993cadd175d630b2f7d3d79c4163b7",
+      "bytes": 2232016,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/hum-005.png",
       "preview": "assets/aviation/previews/hum-005.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/hum-005.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/1fafd6f857e725be23379128c72dc37a7ec2e508556edb2edaf4c73810102908"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/1fafd6f857e725be23379128c72dc37a7ec2e508556edb2edaf4c73810102908",
+      "color_scheme": {
+        "hue": 8,
+        "rgba": [
+          0.82,
+          0.4078,
+          0.3444,
+          1.0
+        ],
+        "category": "HUM"
+      }
     },
     {
       "id": "HUM-006",
@@ -1241,14 +2011,24 @@
       "status": "DOWNLOADED_OPEN_LICENSE",
       "source": "tools/generate_aviation_assets.py",
       "license": "CC0-1.0",
-      "sha256": "9cc027747dc4bf2adb8768ccd5e1d038eb58712abe194d603ac029d2dd40f3fd",
-      "bytes": 2236416,
+      "sha256": "b6c10702c93f37e39f621045e812ca30edd0db6d51c5a0e708f35f43838060d2",
+      "bytes": 2236516,
       "godot_import": "PENDING",
       "thumbnail": "assets/aviation/thumbnails/hum-006.png",
       "preview": "assets/aviation/previews/hum-006.json",
       "downloaded_from_external_source": true,
       "license_record": "assets/aviation/licenses/hum-006.json",
-      "source_url": "https://cdn.mint.gg/owned-artifacts/9731ae1116c33ee1f2c65d37c69adc4165bdfec34ebf4ee94788e0fd384a8d99"
+      "source_url": "https://cdn.mint.gg/owned-artifacts/9731ae1116c33ee1f2c65d37c69adc4165bdfec34ebf4ee94788e0fd384a8d99",
+      "color_scheme": {
+        "hue": 25,
+        "rgba": [
+          0.82,
+          0.5426,
+          0.3444,
+          1.0
+        ],
+        "category": "HUM"
+      }
     }
   ],
   "actual_downloaded_count": 78,
