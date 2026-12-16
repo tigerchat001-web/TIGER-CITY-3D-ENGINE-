@@ -1,0 +1,9 @@
+{
+  "id": "MIL-004",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "70503cdfda53ec8499ce81869e913aa05c2c6d2c35a47d62bf60e29f17fc69fc"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "VEH-002",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "079b2788dfbe50f937cde5f480e25f66bb64abe44f32fe62c9f5af6ab9986b9e"
+}

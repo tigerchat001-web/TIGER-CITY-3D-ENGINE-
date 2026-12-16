@@ -1,0 +1,9 @@
+{
+  "id": "CAR-003",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "853534d80b971a9c5082ed2fda54e37b267d5344e9a1e6fd5fbe122c39791a4d"
+}

@@ -1,1 +1,6 @@
-{"id": "FAC-008", "model": "factories/fac-008.glb"}
+{
+  "id": "FAC-008",
+  "model": "assets/aviation/factories/fac-008.glb",
+  "thumbnail": "assets/aviation/thumbnails/fac-008.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

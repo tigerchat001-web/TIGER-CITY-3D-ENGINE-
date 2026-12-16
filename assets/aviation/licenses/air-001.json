@@ -1,0 +1,9 @@
+{
+  "id": "AIR-001",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "ddcfa90c394609aac70c4e4aabd441fb7353ed9dce902e372ba0ac4795305459"
+}

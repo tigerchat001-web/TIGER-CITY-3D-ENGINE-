@@ -1,1 +1,6 @@
-{"id": "AIR-003", "model": "aircraft/passenger/air-003.glb"}
+{
+  "id": "AIR-003",
+  "model": "assets/aviation/aircraft/passenger/air-003.glb",
+  "thumbnail": "assets/aviation/thumbnails/air-003.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

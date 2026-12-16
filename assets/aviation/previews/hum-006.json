@@ -1,1 +1,6 @@
-{"id": "HUM-006", "model": "personnel/hum-006.glb"}
+{
+  "id": "HUM-006",
+  "model": "assets/aviation/personnel/hum-006.glb",
+  "thumbnail": "assets/aviation/thumbnails/hum-006.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

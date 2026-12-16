@@ -1,1 +1,6 @@
-{"id": "MIL-003", "model": "aircraft/military/mil-003.glb"}
+{
+  "id": "MIL-003",
+  "model": "assets/aviation/aircraft/military/mil-003.glb",
+  "thumbnail": "assets/aviation/thumbnails/mil-003.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

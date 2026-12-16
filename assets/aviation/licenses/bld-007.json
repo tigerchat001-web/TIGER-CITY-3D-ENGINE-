@@ -1,0 +1,9 @@
+{
+  "id": "BLD-007",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "1ee2294b5bf0a75c897b137373dea657cdc1ccff8f89dba3f159a0c06eb0347b"
+}

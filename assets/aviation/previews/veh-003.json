@@ -1,1 +1,6 @@
-{"id": "VEH-003", "model": "vehicles/veh-003.glb"}
+{
+  "id": "VEH-003",
+  "model": "assets/aviation/vehicles/veh-003.glb",
+  "thumbnail": "assets/aviation/thumbnails/veh-003.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

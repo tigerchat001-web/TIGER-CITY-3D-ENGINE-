@@ -1,0 +1,9 @@
+{
+  "id": "FAC-008",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "010f0787a4c88e970ccca2058a76b4f74ac64edf4cea94df638c67f7f2529ffc"
+}

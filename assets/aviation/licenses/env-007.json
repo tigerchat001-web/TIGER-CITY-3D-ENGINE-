@@ -1,0 +1,9 @@
+{
+  "id": "ENV-007",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "910eb8bce2023c4edfab77c476b6a682af80c8861daa2a586842ec19a0bbcca7"
+}

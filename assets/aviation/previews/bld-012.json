@@ -1,1 +1,6 @@
-{"id": "BLD-012", "model": "buildings/bld-012.glb"}
+{
+  "id": "BLD-012",
+  "model": "assets/aviation/buildings/bld-012.glb",
+  "thumbnail": "assets/aviation/thumbnails/bld-012.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

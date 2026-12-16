@@ -12,8 +12,10 @@
       "sha256": "ddcfa90c394609aac70c4e4aabd441fb7353ed9dce902e372ba0ac4795305459",
       "bytes": 6444,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/air-001.png",
+      "preview": "assets/aviation/previews/air-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/air-001.json"
     },
     {
       "id": "AIR-002",
@@ -25,8 +27,10 @@
       "sha256": "bbf24574a073acc8d5d567e881c523e5b3362fc9910b1bb52a340bbacc901f97",
       "bytes": 6516,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/air-002.png",
+      "preview": "assets/aviation/previews/air-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/air-002.json"
     },
     {
       "id": "AIR-003",
@@ -38,8 +42,10 @@
       "sha256": "897594870bbd0c0f333f5fc71eb61a19eb044aa16f3ee221f8d0bbcd30fa6d19",
       "bytes": 6516,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/air-003.png",
+      "preview": "assets/aviation/previews/air-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/air-003.json"
     },
     {
       "id": "AIR-004",
@@ -51,8 +57,10 @@
       "sha256": "c41368641837d6f199b3ffbf722f8ad97db377cb94f9d8e7065fd217b68bf233",
       "bytes": 6504,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/air-004.png",
+      "preview": "assets/aviation/previews/air-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/air-004.json"
     },
     {
       "id": "AIR-005",
@@ -64,8 +72,10 @@
       "sha256": "687a66ec3f1ff669642fcafe3e2ff499ca14db330e987b8b57280a18f377e2b4",
       "bytes": 6504,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/air-005.png",
+      "preview": "assets/aviation/previews/air-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/air-005.json"
     },
     {
       "id": "CAR-001",
@@ -77,8 +87,10 @@
       "sha256": "352dd93d2b54f37b196714ade858d96e74799b0b296691b2f3e9e01a4584c0b5",
       "bytes": 6504,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/car-001.png",
+      "preview": "assets/aviation/previews/car-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/car-001.json"
     },
     {
       "id": "CAR-002",
@@ -90,8 +102,10 @@
       "sha256": "515dafa0a05cbaacd1d462f28ac806871b375ee907a33f10709eb6c08dc6d6c4",
       "bytes": 6504,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/car-002.png",
+      "preview": "assets/aviation/previews/car-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/car-002.json"
     },
     {
       "id": "CAR-003",
@@ -103,8 +117,10 @@
       "sha256": "853534d80b971a9c5082ed2fda54e37b267d5344e9a1e6fd5fbe122c39791a4d",
       "bytes": 6520,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/car-003.png",
+      "preview": "assets/aviation/previews/car-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/car-003.json"
     },
     {
       "id": "MIL-001",
@@ -116,8 +132,10 @@
       "sha256": "9b37b861ec1338ba9d01089297777ed5723a71dd6abcdf08b173fd4102cd0800",
       "bytes": 6516,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/mil-001.png",
+      "preview": "assets/aviation/previews/mil-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/mil-001.json"
     },
     {
       "id": "MIL-002",
@@ -129,8 +147,10 @@
       "sha256": "6274e801fadd69ca88edd635470180e109fc2f6a0efb159034d5d86d6b22e19b",
       "bytes": 6508,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/mil-002.png",
+      "preview": "assets/aviation/previews/mil-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/mil-002.json"
     },
     {
       "id": "MIL-003",
@@ -142,8 +162,10 @@
       "sha256": "da496a1e247fa70d56061ad585872437fc109d4446ca5c164165ed4f51b2b02b",
       "bytes": 6516,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/mil-003.png",
+      "preview": "assets/aviation/previews/mil-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/mil-003.json"
     },
     {
       "id": "MIL-004",
@@ -155,8 +177,10 @@
       "sha256": "70503cdfda53ec8499ce81869e913aa05c2c6d2c35a47d62bf60e29f17fc69fc",
       "bytes": 6516,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/mil-004.png",
+      "preview": "assets/aviation/previews/mil-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/mil-004.json"
     },
     {
       "id": "FAC-001",
@@ -168,8 +192,10 @@
       "sha256": "d2922af0873dc90f633b625773dc940d794481d3b1475c870aaf9800ac22ad86",
       "bytes": 3588,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-001.png",
+      "preview": "assets/aviation/previews/fac-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-001.json"
     },
     {
       "id": "FAC-002",
@@ -181,8 +207,10 @@
       "sha256": "de52043bf4fba264652212ea70b072cf2a7e2d8cf8ac13178dbfea2371135446",
       "bytes": 3568,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-002.png",
+      "preview": "assets/aviation/previews/fac-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-002.json"
     },
     {
       "id": "FAC-003",
@@ -194,8 +222,10 @@
       "sha256": "21a8546e3235c7e73da623505aa78355d42880bc473f397595f2e9b851f11ff9",
       "bytes": 3552,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-003.png",
+      "preview": "assets/aviation/previews/fac-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-003.json"
     },
     {
       "id": "FAC-004",
@@ -207,8 +237,10 @@
       "sha256": "11ea5fbe1beebc53c81985405611e38c4254275e8cea0e69f6f6a81d01ecdb93",
       "bytes": 3568,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-004.png",
+      "preview": "assets/aviation/previews/fac-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-004.json"
     },
     {
       "id": "FAC-005",
@@ -220,8 +252,10 @@
       "sha256": "6249fa001bc6841be30173504c3961ab44ba0dea1e73e89d85a53031892c8500",
       "bytes": 3580,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-005.png",
+      "preview": "assets/aviation/previews/fac-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-005.json"
     },
     {
       "id": "FAC-006",
@@ -233,8 +267,10 @@
       "sha256": "f76a66299a3158ae52c7ef710de5aae83c4f01df58f4646a82e062b6a13d44fb",
       "bytes": 3580,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-006.png",
+      "preview": "assets/aviation/previews/fac-006.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-006.json"
     },
     {
       "id": "FAC-007",
@@ -246,8 +282,10 @@
       "sha256": "5f730effa6c7e1d5bdff670c3bd82e13e00e924bdf5c73fcdb03394c82d30131",
       "bytes": 3556,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-007.png",
+      "preview": "assets/aviation/previews/fac-007.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-007.json"
     },
     {
       "id": "FAC-008",
@@ -259,8 +297,10 @@
       "sha256": "010f0787a4c88e970ccca2058a76b4f74ac64edf4cea94df638c67f7f2529ffc",
       "bytes": 3616,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/fac-008.png",
+      "preview": "assets/aviation/previews/fac-008.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/fac-008.json"
     },
     {
       "id": "BLD-001",
@@ -272,8 +312,10 @@
       "sha256": "d8750a50d2c426306c28307b30490aae88a1c48e45321bf2f71263273833e72e",
       "bytes": 2640,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-001.png",
+      "preview": "assets/aviation/previews/bld-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-001.json"
     },
     {
       "id": "BLD-002",
@@ -285,8 +327,10 @@
       "sha256": "b97337efeb128dc7e3da39897400f54c2a999216c987b0a3d8a45448ccb15847",
       "bytes": 2632,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-002.png",
+      "preview": "assets/aviation/previews/bld-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-002.json"
     },
     {
       "id": "BLD-003",
@@ -298,8 +342,10 @@
       "sha256": "51209d86cf2cd8963626806a158bccad1323e8e2c2789f9c2492d1b3448e9e20",
       "bytes": 2616,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-003.png",
+      "preview": "assets/aviation/previews/bld-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-003.json"
     },
     {
       "id": "BLD-004",
@@ -311,8 +357,10 @@
       "sha256": "0a2d38303128c49550c06d032439e7a06d5bea4a718772120b731990844002a0",
       "bytes": 2636,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-004.png",
+      "preview": "assets/aviation/previews/bld-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-004.json"
     },
     {
       "id": "BLD-005",
@@ -324,8 +372,10 @@
       "sha256": "730e27205cd334106e0d7b0e68a4f21b98ea1c7c7134c89e579aca8b3faf2a66",
       "bytes": 2616,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-005.png",
+      "preview": "assets/aviation/previews/bld-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-005.json"
     },
     {
       "id": "BLD-006",
@@ -337,8 +387,10 @@
       "sha256": "23a6e6e1b719f4ee5328e4618f6bd927c8ae610988b000cd44a2e98544ac874a",
       "bytes": 2636,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-006.png",
+      "preview": "assets/aviation/previews/bld-006.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-006.json"
     },
     {
       "id": "BLD-007",
@@ -350,8 +402,10 @@
       "sha256": "1ee2294b5bf0a75c897b137373dea657cdc1ccff8f89dba3f159a0c06eb0347b",
       "bytes": 2616,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-007.png",
+      "preview": "assets/aviation/previews/bld-007.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-007.json"
     },
     {
       "id": "BLD-008",
@@ -363,8 +417,10 @@
       "sha256": "38435762e290e4134721d0d6915e3db06d03035bcb76a6998555e3932ace4507",
       "bytes": 2636,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-008.png",
+      "preview": "assets/aviation/previews/bld-008.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-008.json"
     },
     {
       "id": "BLD-009",
@@ -376,8 +432,10 @@
       "sha256": "3f220661d6faf70c15bc2dc413f18c5b1a589378902eb16a1dbdd3854dad64eb",
       "bytes": 2680,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-009.png",
+      "preview": "assets/aviation/previews/bld-009.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-009.json"
     },
     {
       "id": "BLD-010",
@@ -389,8 +447,10 @@
       "sha256": "c45153f2f2fcde2beb4986af958edbc0bcccb4ce48e2b5b58d1af30d591fbd92",
       "bytes": 2616,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-010.png",
+      "preview": "assets/aviation/previews/bld-010.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-010.json"
     },
     {
       "id": "BLD-011",
@@ -402,8 +462,10 @@
       "sha256": "c235af5f26494c7a5aab6f9b632506426f8e8ce58ab5a373c373091e3fa84ec6",
       "bytes": 2664,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-011.png",
+      "preview": "assets/aviation/previews/bld-011.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-011.json"
     },
     {
       "id": "BLD-012",
@@ -415,8 +477,10 @@
       "sha256": "8126d710790e229923922615d7cd68dc9247b83d01aff2b3b0488caa3d2de36a",
       "bytes": 2612,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/bld-012.png",
+      "preview": "assets/aviation/previews/bld-012.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/bld-012.json"
     },
     {
       "id": "RUN-001",
@@ -428,8 +492,10 @@
       "sha256": "d6c7a0b965f8431edfd33942be01c0ebfca3a24b2c9b0058aa576ff71d0a1320",
       "bytes": 1888,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-001.png",
+      "preview": "assets/aviation/previews/run-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-001.json"
     },
     {
       "id": "RUN-002",
@@ -441,8 +507,10 @@
       "sha256": "15198216c441e7a17306c6a8cd470980c865e6e016fcbe0cfc97e25f5dd0a649",
       "bytes": 1876,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-002.png",
+      "preview": "assets/aviation/previews/run-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-002.json"
     },
     {
       "id": "RUN-003",
@@ -454,8 +522,10 @@
       "sha256": "167cc196aa6761ba4ba082744cd9600510e7cc73603eaf8bd6fa1607fe0af32a",
       "bytes": 1876,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-003.png",
+      "preview": "assets/aviation/previews/run-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-003.json"
     },
     {
       "id": "RUN-004",
@@ -467,8 +537,10 @@
       "sha256": "e59b808ed6bff72e91e44ebb28a17696998b4cbaea0f337265ecfe97fff47af2",
       "bytes": 1876,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-004.png",
+      "preview": "assets/aviation/previews/run-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-004.json"
     },
     {
       "id": "RUN-005",
@@ -480,8 +552,10 @@
       "sha256": "a1ad99b52d7aa1c20c192fca4af8752c39faf7c97a79030ab761cf62eb587948",
       "bytes": 1876,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-005.png",
+      "preview": "assets/aviation/previews/run-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-005.json"
     },
     {
       "id": "RUN-006",
@@ -493,8 +567,10 @@
       "sha256": "177c42e47a3b7665cb6878d254344dfb73d3283877d4da68c3f951c468c726f9",
       "bytes": 1872,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-006.png",
+      "preview": "assets/aviation/previews/run-006.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-006.json"
     },
     {
       "id": "RUN-007",
@@ -506,8 +582,10 @@
       "sha256": "12da5ba2e2af9b70c009cf577febad85ffbd4eacedde19861beeeb3276957c07",
       "bytes": 1872,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-007.png",
+      "preview": "assets/aviation/previews/run-007.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-007.json"
     },
     {
       "id": "RUN-008",
@@ -519,8 +597,10 @@
       "sha256": "b206f131192fab80a28521909713da94c4055169cfbe85edf76637bd3e48263d",
       "bytes": 1888,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-008.png",
+      "preview": "assets/aviation/previews/run-008.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-008.json"
     },
     {
       "id": "RUN-009",
@@ -532,8 +612,10 @@
       "sha256": "3a1e29cfcb9e09dc2ec0950212cc7af5ec97e9dda5b461cbf5d92b05dae4ca99",
       "bytes": 1888,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-009.png",
+      "preview": "assets/aviation/previews/run-009.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-009.json"
     },
     {
       "id": "RUN-010",
@@ -545,8 +627,10 @@
       "sha256": "111a7f027360a5242e18bb60c66381f5855395f4a122f0875cbb083a2ae4824f",
       "bytes": 1876,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/run-010.png",
+      "preview": "assets/aviation/previews/run-010.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/run-010.json"
     },
     {
       "id": "VEH-001",
@@ -558,8 +642,10 @@
       "sha256": "e33c9a41bceac692d43f5436b67186a87e0398868f5b828b525081ae021853c6",
       "bytes": 5916,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-001.png",
+      "preview": "assets/aviation/previews/veh-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-001.json"
     },
     {
       "id": "VEH-002",
@@ -571,8 +657,10 @@
       "sha256": "079b2788dfbe50f937cde5f480e25f66bb64abe44f32fe62c9f5af6ab9986b9e",
       "bytes": 5860,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-002.png",
+      "preview": "assets/aviation/previews/veh-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-002.json"
     },
     {
       "id": "VEH-003",
@@ -584,8 +672,10 @@
       "sha256": "a7dca5c42a6ad60436040d48e7c08a18f80c663796f95b51a8e0b0f3ebf07700",
       "bytes": 5824,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-003.png",
+      "preview": "assets/aviation/previews/veh-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-003.json"
     },
     {
       "id": "VEH-004",
@@ -597,8 +687,10 @@
       "sha256": "a29688e50ae658dcdae2b87e4fe9b7ff1a4e38a2a2936835b30800a22e8362fd",
       "bytes": 5812,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-004.png",
+      "preview": "assets/aviation/previews/veh-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-004.json"
     },
     {
       "id": "VEH-005",
@@ -610,8 +702,10 @@
       "sha256": "9e7243f2378d89ed5ce19631f8306593012797daf854340e8de70c14bb49bcd8",
       "bytes": 5916,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-005.png",
+      "preview": "assets/aviation/previews/veh-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-005.json"
     },
     {
       "id": "VEH-006",
@@ -623,8 +717,10 @@
       "sha256": "ea248d709a4ac71517862162be8c3e02f0d89357b95adae5f1453de64cdf1fd5",
       "bytes": 5820,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-006.png",
+      "preview": "assets/aviation/previews/veh-006.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-006.json"
     },
     {
       "id": "VEH-007",
@@ -636,8 +732,10 @@
       "sha256": "ff1ae478269d92fc8e82b93945b0efc1f7afbc7c7f79ed12b93a4fc0be0e7e1f",
       "bytes": 5832,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-007.png",
+      "preview": "assets/aviation/previews/veh-007.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-007.json"
     },
     {
       "id": "VEH-008",
@@ -649,8 +747,10 @@
       "sha256": "e80de8863eb8d3f621c52160aa96471b3330d64a5d52348b975b6adc97c3756c",
       "bytes": 5852,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-008.png",
+      "preview": "assets/aviation/previews/veh-008.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-008.json"
     },
     {
       "id": "VEH-009",
@@ -662,8 +762,10 @@
       "sha256": "5a11fa943c922cdbf19a9d4fe6945c8a17585b5beedb8f982a832d68969fe498",
       "bytes": 5804,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-009.png",
+      "preview": "assets/aviation/previews/veh-009.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-009.json"
     },
     {
       "id": "VEH-010",
@@ -675,8 +777,10 @@
       "sha256": "58799eda46aaca6a7d4fe334d60ecb77f2bdba3bb03e65b67d9a48ee0fc3e8c9",
       "bytes": 5916,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-010.png",
+      "preview": "assets/aviation/previews/veh-010.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-010.json"
     },
     {
       "id": "VEH-011",
@@ -688,8 +792,10 @@
       "sha256": "6e9f5b76bda6da6f8dfed9cf0b46befc40c8615f83d80a251952fd8e94ec94fd",
       "bytes": 5820,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-011.png",
+      "preview": "assets/aviation/previews/veh-011.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-011.json"
     },
     {
       "id": "VEH-012",
@@ -701,8 +807,10 @@
       "sha256": "03c4706c0f2d0bd6265427a63b2bd69471e44da2324063362c136d5342116950",
       "bytes": 5816,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/veh-012.png",
+      "preview": "assets/aviation/previews/veh-012.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/veh-012.json"
     },
     {
       "id": "EQP-001",
@@ -714,8 +822,10 @@
       "sha256": "52f6520988cfb7bd19670d2adf390bf36148363c8ef8ab9157851f865db88081",
       "bytes": 2912,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-001.png",
+      "preview": "assets/aviation/previews/eqp-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-001.json"
     },
     {
       "id": "EQP-002",
@@ -727,8 +837,10 @@
       "sha256": "ec4cd2834c0949e8cc4127ef21e24d1a5ba037896bccaa211758afbad8245b36",
       "bytes": 2904,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-002.png",
+      "preview": "assets/aviation/previews/eqp-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-002.json"
     },
     {
       "id": "EQP-003",
@@ -740,8 +852,10 @@
       "sha256": "8dcdc6d4f4a4d29670b588d37c10d5e1e28920ce7b0d9c88a6064fe0e2968968",
       "bytes": 2892,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-003.png",
+      "preview": "assets/aviation/previews/eqp-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-003.json"
     },
     {
       "id": "EQP-004",
@@ -753,8 +867,10 @@
       "sha256": "0ad3c8c06058de3576d0228b253b53d19154fddeabd7f4bb72218e38d9f242a3",
       "bytes": 2920,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-004.png",
+      "preview": "assets/aviation/previews/eqp-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-004.json"
     },
     {
       "id": "EQP-005",
@@ -766,8 +882,10 @@
       "sha256": "b0353b2f732f3ea097008bae27b17c3816ed864c64f908856f761ba7fd88673d",
       "bytes": 2904,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-005.png",
+      "preview": "assets/aviation/previews/eqp-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-005.json"
     },
     {
       "id": "EQP-006",
@@ -779,8 +897,10 @@
       "sha256": "f2bcb9934c0579a1fe006ac0d3f748f22371802ccfc4276a8475ebfaa9599a21",
       "bytes": 2900,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-006.png",
+      "preview": "assets/aviation/previews/eqp-006.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-006.json"
     },
     {
       "id": "EQP-007",
@@ -792,8 +912,10 @@
       "sha256": "9e9a6c1d20319667cbcff9549708b1c74be110d9ca904c61fb3c6fdd5634bc4c",
       "bytes": 2912,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-007.png",
+      "preview": "assets/aviation/previews/eqp-007.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-007.json"
     },
     {
       "id": "EQP-008",
@@ -805,8 +927,10 @@
       "sha256": "bde234edac83c7ad96ba6dbeae8e0d4c22626d06d434a5cd9d7bc6ce5b27f8b0",
       "bytes": 2920,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-008.png",
+      "preview": "assets/aviation/previews/eqp-008.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-008.json"
     },
     {
       "id": "EQP-009",
@@ -818,8 +942,10 @@
       "sha256": "9e8713cd422a0272370315e22f109f4992d9ae93c6efbfa7d9202ee671033a4c",
       "bytes": 2900,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-009.png",
+      "preview": "assets/aviation/previews/eqp-009.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-009.json"
     },
     {
       "id": "EQP-010",
@@ -831,8 +957,10 @@
       "sha256": "4544ab04a664586a747473cc4ec261fa9d0e3dfa13df3b6edef03264719e7ba3",
       "bytes": 2884,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/eqp-010.png",
+      "preview": "assets/aviation/previews/eqp-010.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/eqp-010.json"
     },
     {
       "id": "ENV-001",
@@ -844,8 +972,10 @@
       "sha256": "b68dfd393bec8515701a56a5d507b50faf2a49e47b0b92f0a22313225f8ebfa0",
       "bytes": 2904,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-001.png",
+      "preview": "assets/aviation/previews/env-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-001.json"
     },
     {
       "id": "ENV-002",
@@ -857,8 +987,10 @@
       "sha256": "12947e5da0772d1168b3920cac91f1e07c0f82936c08a3855f823a74037889eb",
       "bytes": 2872,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-002.png",
+      "preview": "assets/aviation/previews/env-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-002.json"
     },
     {
       "id": "ENV-003",
@@ -870,8 +1002,10 @@
       "sha256": "63f9ead3dcd5daf0d0692d73f402b47c28475a37b03d158a4112c46a3dbafcb2",
       "bytes": 2872,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-003.png",
+      "preview": "assets/aviation/previews/env-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-003.json"
     },
     {
       "id": "ENV-004",
@@ -883,8 +1017,10 @@
       "sha256": "e8b499ef07b65c32c60081a255b55bc94dce6376d478ac967e4e73713d19991c",
       "bytes": 2872,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-004.png",
+      "preview": "assets/aviation/previews/env-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-004.json"
     },
     {
       "id": "ENV-005",
@@ -896,8 +1032,10 @@
       "sha256": "705037336f324d74bc1900723f0ffb2d97f9e9122a3338d8016a281b52a1ccd4",
       "bytes": 2884,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-005.png",
+      "preview": "assets/aviation/previews/env-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-005.json"
     },
     {
       "id": "ENV-006",
@@ -909,8 +1047,10 @@
       "sha256": "5cd384cbc0bd188df896f829ffe2d2760f724f9bfe3720263760dd054da479d1",
       "bytes": 2912,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-006.png",
+      "preview": "assets/aviation/previews/env-006.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-006.json"
     },
     {
       "id": "ENV-007",
@@ -922,8 +1062,10 @@
       "sha256": "910eb8bce2023c4edfab77c476b6a682af80c8861daa2a586842ec19a0bbcca7",
       "bytes": 2868,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-007.png",
+      "preview": "assets/aviation/previews/env-007.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-007.json"
     },
     {
       "id": "ENV-008",
@@ -935,8 +1077,10 @@
       "sha256": "92349e11cef35cb38c35ce63098fb742156ef4291e6f0ba0760a04b3de9d5f86",
       "bytes": 2884,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/env-008.png",
+      "preview": "assets/aviation/previews/env-008.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/env-008.json"
     },
     {
       "id": "HUM-001",
@@ -948,8 +1092,10 @@
       "sha256": "fd57ee54700e2cf49ed9438692480db8f270e276c89a9a686d6fbc0e832b4c9f",
       "bytes": 2836,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/hum-001.png",
+      "preview": "assets/aviation/previews/hum-001.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/hum-001.json"
     },
     {
       "id": "HUM-002",
@@ -961,8 +1107,10 @@
       "sha256": "a4a1c5d43d7782ad4c536e7a178662973258debe10bf97d309f9e27825cc6091",
       "bytes": 2848,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/hum-002.png",
+      "preview": "assets/aviation/previews/hum-002.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/hum-002.json"
     },
     {
       "id": "HUM-003",
@@ -974,8 +1122,10 @@
       "sha256": "5da24998e744dc12f83920ed0cb72d09891b28765bf59e1eab897ec89d72dd0d",
       "bytes": 2844,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/hum-003.png",
+      "preview": "assets/aviation/previews/hum-003.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/hum-003.json"
     },
     {
       "id": "HUM-004",
@@ -987,8 +1137,10 @@
       "sha256": "ba6335d9a15b85fd1d21e7fcb876aa4794e212503930139461f716fd451b8e4f",
       "bytes": 2852,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/hum-004.png",
+      "preview": "assets/aviation/previews/hum-004.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/hum-004.json"
     },
     {
       "id": "HUM-005",
@@ -1000,8 +1152,10 @@
       "sha256": "c750924ff98c5ad4ac424f5a8971468616f63f1579cbe730a8155147d75d9d61",
       "bytes": 2860,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/hum-005.png",
+      "preview": "assets/aviation/previews/hum-005.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/hum-005.json"
     },
     {
       "id": "HUM-006",
@@ -1013,8 +1167,14 @@
       "sha256": "405b4724578fc1b4f847714f846c948045903bee1d357a5797e67dac7791b701",
       "bytes": 2844,
       "godot_import": "PENDING",
-      "thumbnail": "PENDING",
-      "preview": "godot-runtime-render"
+      "thumbnail": "assets/aviation/thumbnails/hum-006.png",
+      "preview": "assets/aviation/previews/hum-006.json",
+      "downloaded_from_external_source": false,
+      "license_record": "assets/aviation/licenses/hum-006.json"
     }
-  ]
+  ],
+  "actual_downloaded_count": 0,
+  "project_authored_count": 78,
+  "missing_external_downloads": 78,
+  "source_note": "No external model downloads are represented. All 78 GLBs are preserved project-authored meshes."
 }

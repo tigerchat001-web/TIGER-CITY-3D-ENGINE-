@@ -1,1 +1,6 @@
-{"id": "RUN-010", "model": "infrastructure/runways/run-010.glb"}
+{
+  "id": "RUN-010",
+  "model": "assets/aviation/infrastructure/runways/run-010.glb",
+  "thumbnail": "assets/aviation/thumbnails/run-010.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

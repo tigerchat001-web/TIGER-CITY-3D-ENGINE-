@@ -1,1 +1,6 @@
-{"id": "ENV-006", "model": "environment/env-006.glb"}
+{
+  "id": "ENV-006",
+  "model": "assets/aviation/environment/env-006.glb",
+  "thumbnail": "assets/aviation/thumbnails/env-006.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

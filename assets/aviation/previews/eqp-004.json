@@ -1,1 +1,6 @@
-{"id": "EQP-004", "model": "equipment/eqp-004.glb"}
+{
+  "id": "EQP-004",
+  "model": "assets/aviation/equipment/eqp-004.glb",
+  "thumbnail": "assets/aviation/thumbnails/eqp-004.png",
+  "preview_type": "geometry-derived-catalog-thumbnail"
+}

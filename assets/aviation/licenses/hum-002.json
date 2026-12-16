@@ -1,0 +1,9 @@
+{
+  "id": "HUM-002",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original project-authored low-poly mesh; no third-party license asserted.",
+  "model_sha256": "a4a1c5d43d7782ad4c536e7a178662973258debe10bf97d309f9e27825cc6091"
+}
