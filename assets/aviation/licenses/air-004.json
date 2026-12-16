@@ -1,7 +1,10 @@
 {
   "id": "AIR-004",
-  "license": "CC-BY-4.0",
-  "source_url": "https://github.com/amvlab/aircraft-models",
-  "sha256": "a22e2fdd7f49e557a774eb10a5a115ec799f05e1c2eb8af3b868d98881e3fedc",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original low-poly geometry generated within this repository; not a third-party asset. This record does not assert an external license.",
+  "model_sha256": "a22e2fdd7f49e557a774eb10a5a115ec799f05e1c2eb8af3b868d98881e3fedc",
   "bytes": 221952
 }
