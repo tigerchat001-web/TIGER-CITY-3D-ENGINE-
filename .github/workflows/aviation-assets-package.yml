@@ -59,3 +59,4 @@ jobs:
             reports/aviation/validation.json
           if-no-files-found: error
           retention-days: 30
+\n      - name: Enforce aviation production acceptance gate\n        if: always()\n        run: |\n          if [ "${{ steps.asset_validation.outcome }}" != "success" ]; then\n            echo "::error::Aviation asset production gate failed. Do not approve or merge this PR."\n            exit 1\n          fi\n
