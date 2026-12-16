@@ -4,7 +4,7 @@
   "downloaded_from_external_source": false,
   "source": "tools/generate_aviation_assets.py",
   "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original low-poly geometry generated within this repository; not a third-party asset. This record does not assert an external license.",
+  "license_text": "Original low-poly mesh generated within this repository; not a third-party asset.",
   "model_sha256": "5687442e290249eacf0da89c1ab6a0976e1e5cb84986d0d57bd51ca9523e9329",
   "bytes": 2151860
 }

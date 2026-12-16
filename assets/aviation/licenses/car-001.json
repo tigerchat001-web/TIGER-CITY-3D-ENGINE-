@@ -1,7 +1,10 @@
 {
   "id": "CAR-001",
-  "license": "CC-BY-4.0",
-  "source_url": "https://github.com/amvlab/aircraft-models",
-  "sha256": "c682438bd845c9912fab47377756d96684097f400c8e523b6514645077cf155d",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original low-poly mesh generated within this repository; not a third-party asset.",
+  "model_sha256": "c682438bd845c9912fab47377756d96684097f400c8e523b6514645077cf155d",
   "bytes": 200828
 }

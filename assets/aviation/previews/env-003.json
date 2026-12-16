@@ -2,5 +2,5 @@
   "id": "ENV-003",
   "model": "assets/aviation/environment/env-003.glb",
   "thumbnail": "assets/aviation/thumbnails/env-003.png",
-  "preview_type": "downloaded-open-license-glb"
+  "preview_type": "geometry-derived-thumbnail; project-authored-model; visual-review-required"
 }
