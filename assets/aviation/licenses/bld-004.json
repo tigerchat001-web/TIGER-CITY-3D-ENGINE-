@@ -1,7 +1,10 @@
 {
   "id": "BLD-004",
-  "license": "CC0-1.0",
-  "source_url": "https://cdn.mint.gg/owned-artifacts/c9c9b1b9a43743bdd6a8a2b709f1251912cc5521fe824a6c489f9c107366b5d4",
-  "sha256": "5687442e290249eacf0da89c1ab6a0976e1e5cb84986d0d57bd51ca9523e9329",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original low-poly geometry generated within this repository; not a third-party asset. This record does not assert an external license.",
+  "model_sha256": "5687442e290249eacf0da89c1ab6a0976e1e5cb84986d0d57bd51ca9523e9329",
   "bytes": 2151860
 }
