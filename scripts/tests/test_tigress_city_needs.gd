@@ -35,6 +35,32 @@ func _run() -> void:
 		ids[alert.id] = true
 		_check(not str(alert.action).is_empty(), "every alert must offer an actionable recommendation")
 
+	# Service coverage boundary: 79% is deficient; 80% meets the target.
+	var coverage_metrics := {
+		"population": 40, "happiness": 100, "power_coverage": 100, "water_coverage": 100,
+		"sewer_coverage": 100, "jobs": 30, "employment": 100, "income": 1,
+		"homes": 0, "roads": 0, "transit_coverage": 100,
+		"health_coverage": 80, "education_coverage": 80, "police_coverage": 80,
+		"fire_coverage": 80, "waste_coverage": 80
+	}
+	var coverage_ids := ["health", "education", "police", "fire", "waste"]
+	var coverage_keys := ["health_coverage", "education_coverage", "police_coverage", "fire_coverage", "waste_coverage"]
+	for index in coverage_keys.size():
+		coverage_metrics[coverage_keys[index]] = 79
+		var below_target := Analyzer.analyze(coverage_metrics)
+		var found_below := false
+		for alert in below_target:
+			if str(alert.id) == coverage_ids[index]:
+				found_below = true
+		_check(found_below, coverage_keys[index] + " at 79% must trigger a coverage alert")
+		coverage_metrics[coverage_keys[index]] = 80
+		var at_target := Analyzer.analyze(coverage_metrics)
+		var found_at_target := false
+		for alert in at_target:
+			if str(alert.id) == coverage_ids[index]:
+				found_at_target = true
+		_check(not found_at_target, coverage_keys[index] + " at 80% must meet the coverage target")
+
 	var small_city := Analyzer.analyze({"population": 0, "happiness": 100})
 	_check(small_city.is_empty(), "an empty starting city must not receive population-dependent warnings")
 	print("TIGRESS CITY NEEDS TESTS PASSED: healthy/deficient states, priority ordering, unique alerts and empty-city behavior")
