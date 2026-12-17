@@ -1,10 +1,12 @@
 {
   "id": "ENV-005",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
   "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original low-poly mesh generated within this repository; not a third-party asset.",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/10730bb717d995d0bd083470745f954527fa23192d38e2669adb6c7629dd7b9e under CC0-1.0.",
   "model_sha256": "ae282ceed1ba5c31fb9a5fa446ab7debe8b202f0317ab4b7b44dca89546ed3a9",
-  "bytes": 1207812
+  "bytes": 1207812,
+  "sha256": "ae282ceed1ba5c31fb9a5fa446ab7debe8b202f0317ab4b7b44dca89546ed3a9",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/10730bb717d995d0bd083470745f954527fa23192d38e2669adb6c7629dd7b9e"
 }

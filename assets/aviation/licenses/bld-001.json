@@ -1,10 +1,12 @@
 {
   "id": "BLD-001",
-  "status": "PROJECT_AUTHORED",
-  "downloaded_from_external_source": false,
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
   "source": "tools/generate_aviation_assets.py",
-  "license": "NO-THIRD-PARTY-ASSET",
-  "license_text": "Original low-poly mesh generated within this repository; not a third-party asset.",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/3ff748b22f7e8c63afecdd97421bcf81c8d9490cd3100fcbd8b06037a730db85 under CC0-1.0.",
   "model_sha256": "b6a3a79d21a7f259d067ffcf0f9a362335b6094f1650b361bacdffec7d23e9d4",
-  "bytes": 2450288
+  "bytes": 2450288,
+  "sha256": "b6a3a79d21a7f259d067ffcf0f9a362335b6094f1650b361bacdffec7d23e9d4",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/3ff748b22f7e8c63afecdd97421bcf81c8d9490cd3100fcbd8b06037a730db85"
 }
