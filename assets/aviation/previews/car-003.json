@@ -2,5 +2,7 @@
   "id": "CAR-003",
   "model": "assets/aviation/aircraft/cargo/car-003.glb",
   "thumbnail": "assets/aviation/thumbnails/car-003.png",
-  "preview_type": "geometry-derived-thumbnail; project-authored-model; visual-review-required"
+  "preview_type": "open-license-source-preview-image",
+  "source_preview_url": "https://raw.githubusercontent.com/amvlab/aircraft-models/main/images/a380-hero-alps.png",
+  "source_preview_repository": "amvlab/aircraft-models"
 }
