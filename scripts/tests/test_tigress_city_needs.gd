@@ -22,10 +22,12 @@ func _run() -> void:
 		"population": 60, "happiness": 30, "power_coverage": 20, "water_coverage": 40,
 		"sewer_coverage": 25, "jobs": 2, "employment": 10, "income": -5,
 		"homes": 5, "roads": 1, "clinics": 0, "schools": 0, "police": 0,
-		"fire_stations": 0, "waste_facilities": 0, "transit_coverage": 10
+		"fire_stations": 0, "waste_facilities": 0, "health_coverage": 0, "education_coverage": 0,
+		"police_coverage": 0, "fire_coverage": 0, "waste_coverage": 0, "transit_coverage": 10
 	})
 	_check(struggling.size() >= 10, "multiple real city deficiencies must produce alerts")
 	_check(str(struggling[0].id) == "power", "highest-priority utility deficiency must be first")
+	_check(ids.is_empty(), "alert ID collection starts empty")
 	for index in range(1, struggling.size()):
 		_check(int(struggling[index - 1].priority) >= int(struggling[index].priority), "alerts must be sorted by descending priority")
 	var ids := {}
