@@ -25,6 +25,7 @@ const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
 const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
+const CityEconomyIntegration = preload("res://scripts/city_economy_integration.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
 const TigressCityNeeds = preload("res://scripts/tigress_city_needs.gd")
 const PLOT_SIZE := 8.0
@@ -61,6 +62,7 @@ const BUILD_COSTS := {
 }
 
 var money := 25000
+var city_finance_state: Dictionary = {}
 var population := 0
 var jobs_available := 0
 var employed_citizens := 0
@@ -184,6 +186,7 @@ func _ready() -> void:
 	_setup_camera()
 	_setup_ui()
 	_create_traffic()
+	city_finance_state = CityEconomyIntegration.create_state(money)
 	_load_city()
 	_industry_rebuild()
 	_create_trains()
@@ -5286,7 +5289,11 @@ func _process(delta: float) -> void:
 		var utility_cost := _count_kind("power") * 55 + _count_kind("water") * 38 + _count_kind("waste") * 42 + _count_kind("sewer") * 3 + _count_kind("water_pipe") * 2
 		var public_service_cost := _count_kind("clinic") * 28 + _count_kind("school") * 24 + _count_kind("police") * 30 + _count_kind("fire_station") * 32
 		expenses_per_minute = road_cost + transit_cost + utility_cost + public_service_cost
-		money += income_per_minute - expenses_per_minute
+		_sync_city_finance()
+		var paid_expense := mini(expenses_per_minute, int(city_finance_state.get("treasury", money)))
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_taxation", "district_and_household_taxes", income_per_minute, 0)
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_services", "roads_transit_utilities_and_services", 0, paid_expense)
+		money = int(city_finance_state.treasury)
 		_refresh_stats()
 	_update_daylight()
 
@@ -5820,10 +5827,23 @@ func _refresh_stats() -> void:
 	if happiness_node is Label:
 		happiness_node.text = "HAPPINESS " + str(city_happiness) + "%"
 
+func _sync_city_finance() -> void:
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	var recorded_balance := int(city_finance_state.get("treasury", money))
+	var difference := money - recorded_balance
+	if difference > 0:
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_operations", "construction_or_other_income", difference, 0)
+	elif difference < 0:
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_operations", "construction_or_other_expense", 0, -difference)
+	money = int(city_finance_state.get("treasury", money))
+
 func _save_city(show_message := true) -> void:
+	_sync_city_finance()
 	var payload := {
 		"version": SAVE_VERSION,
 		"money": money,
+		"city_finance_state": city_finance_state,
 		"population": population,
 		"player_level": player_level,
 		"player_xp": player_xp,
@@ -5880,6 +5900,11 @@ func _load_city() -> void:
 	rail_switch_routes = parsed.get("rail_switch_routes", {}) if parsed.get("rail_switch_routes", {}) is Dictionary else {}
 	rail_fare_revenue = maxi(0, int(parsed.get("rail_fare_revenue", 0)))
 	money = int(parsed.get("money", 25000))
+	var saved_finance: Variant = parsed.get("city_finance_state", {})
+	city_finance_state = CityEconomyIntegration.sanitize_state(saved_finance) if saved_finance is Dictionary and not saved_finance.is_empty() else CityEconomyIntegration.create_state(money)
+	# Finance state is authoritative for saves created after central treasury integration.
+	if saved_finance is Dictionary and not saved_finance.is_empty():
+		money = int(city_finance_state.treasury)
 	player_level = clampi(int(parsed.get("player_level", 1)), 1, MAX_LEVEL)
 	player_xp = maxi(0, int(parsed.get("player_xp", 0)))
 	mission_index = clampi(int(parsed.get("mission_index", 0)), 0, 49)
