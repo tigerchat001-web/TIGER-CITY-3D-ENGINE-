@@ -247,6 +247,23 @@ static func military_catalogue_entries() -> Array:
 			result.append({"kind": ship.kind, "name": ship.name, "role": "Military maritime vessel", "model": ship.model, "level": int(ship.level), "cost": int(ship.cost), "category": "military_vessel"})
 	return result
 
+static func advance_port_operations(source: Dictionary, delta: float) -> Dictionary:
+	var state := sanitize_state(source)
+	var before_cargo := int(state.port.cargo_revenue)
+	var before_passenger := int(state.port.passenger_revenue)
+	state.port = Port.advance(state.port, delta)
+	var earned := int(state.port.cargo_revenue) - before_cargo + int(state.port.passenger_revenue) - before_passenger
+	state.treasury += earned
+	return state
+
+static func military_port_catalogue_entries() -> Array:
+	return [
+		{"kind": "military_coast_guard_station", "name": "Coast Guard Station", "role": "Military maritime facility", "category": "military_port_facility"},
+		{"kind": "military_naval_shipyard", "name": "Naval Shipyard", "role": "Military vessel maintenance facility", "category": "military_port_facility"},
+		{"kind": "military_tugboat_depot", "name": "Naval Tugboat Depot", "role": "Harbor support facility", "category": "military_port_facility"},
+		{"kind": "military_marina", "name": "Naval Patrol Marina", "role": "Patrol craft berth facility", "category": "military_port_facility"}
+	]
+
 static func get_financial_summary(source: Dictionary) -> Dictionary:
 	var state := sanitize_state(source)
 	return {
