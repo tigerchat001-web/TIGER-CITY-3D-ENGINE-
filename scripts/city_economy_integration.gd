@@ -203,6 +203,8 @@ static func consume_military_supply(source: Dictionary, fuel: int, spares: int, 
 	if int(state.military.fuel) < fuel or int(state.military.spares) < spares or int(state.military.ammunition) < ammunition or int(state.military.personnel) < personnel:
 		return state
 	var covered := mini(int(state.military.budget), upkeep)
+	if int(state.treasury) < maxi(0, upkeep - covered):
+		return state
 	state.military.fuel -= fuel
 	state.military.spares -= spares
 	state.military.ammunition -= ammunition
