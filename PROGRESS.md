@@ -215,3 +215,14 @@ Active branch: `autonomous/production-roadmap`
 - Validation run [50066894920](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50066894920) passed the dedicated TIGRESS test and the main-script-dependent coastline/water tests after the ship-motion parse fix, but the building catalogue test failed because the workflow skipped Godot's project import step when the resumable asset fingerprint manifest reported 479 unchanged/validated assets. On the clean runner, existing GLB resources were not loadable by ResourceLoader (including the residential bungalow and cargo ship), despite their source files existing in Git.
 - Updated `.github/workflows/game-validation.yml` to always run Godot's incremental editor import before runtime asset tests and explicitly verify import sidecars for `house_bungalow.glb` and `cargo_ship.glb`. Fixed shell summary echo lines that previously treated Markdown backticks as command substitutions.
 - CI commit: `028853ba5b44ce4f7255f7f12d7ed9557fa3cfc3`; validation run [50067551981](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50067551981) is queued.
+
+
+
+## 2026-12-17 — TIGRESS live city-needs analysis (CI pending)
+- Added `scripts/tigress_city_needs.gd`, a deterministic analyzer that reads live city metrics and ranks actionable deficiencies for power, water, sewer, happiness, healthcare, education, police, fire response, waste, employment/jobs, transit, road access and budget.
+- Integrated the top three priority alerts into the existing TIGRESS mission panel. If no urgent issues are detected, the panel explicitly reports a stable city rather than inventing problems.
+- Added `scripts/tests/test_tigress_city_needs.gd` covering a healthy city (no false alerts), a deficient city (multiple alerts), priority ordering, unique alert IDs, actionable recommendations and empty-city behavior.
+- CI step added to `.github/workflows/game-validation.yml`.
+- Commits: analyzer `1c1614070400cb70a84c497e97b9bbc679495ef5`; tests `5fe1795bb13fc3795fdc65d63b1027036601e495`; HUD integration `3e8cf7dec9589ac42c662053e4dd21d77387e218`; CI wiring `c252578dfc058760ff82f69d899806f4d39021cd`.
+- Full validation run [50072137940](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50072137940) is pending. Do not mark the analyzer verified until its Godot test and the complete gameplay/visual workflow pass.
+- The original TIGRESS image was confirmed by the user as the design reference. Character modeling, rigging and animation are still outstanding; the model must be created inside Godot and match that reference.
