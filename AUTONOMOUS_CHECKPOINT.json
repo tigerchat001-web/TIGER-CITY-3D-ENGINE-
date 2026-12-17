@@ -1,22 +1,24 @@
 {
   "schema_version": 1,
-  "branch": "feature/tiger-aviation-foundation",
+  "branch": "feature/tigress-mission-director",
   "status": "verification_pending",
   "last_verified_sha": "b7a903aa4909ace7c5384c4b170a2ed9c1021a06",
   "last_verification_run_id": 46241225197,
   "last_verification_conclusion": "success",
-  "pending_run_ids": [],
+  "pending_run_ids": [
+    50066018850
+  ],
   "retry_policy": {
     "max_attempts": 2,
     "retry_only_failed_jobs": true
   },
-  "next_milestone": "TIGER Aviation A0 verification and A1 aircraft asset audit",
+  "next_milestone": "Verify TIGRESS 50-mission director, then implement the character only after obtaining the user's original design reference",
   "next_actions": [
-    "Obtain a fresh Godot 4.4.1 GitHub Actions run for PR #2 and inspect the aviation test step and full repository validation.",
-    "If CI does not trigger, inspect repository Actions settings and workflow event permissions; do not mark A0 verified without a successful run.",
-    "Fix all aviation parser, type, runtime and regression failures, rerunning only failed checks where supported.",
-    "Audit and source licensed unique aircraft GLB assets, then import, instantiate and visually verify each model before enabling it.",
-    "Continue with runway/taxiway/apron infrastructure and aircraft flight operations as separately tested milestones."
+    "Inspect GitHub Actions run 50066018850 through terminal completion; verify the TIGRESS mission regression step and full Godot import/gameplay smoke test.",
+    "If the mission test or project validation fails, inspect the failing job logs, fix the underlying issue on feature/tigress-mission-director, and rerun validation.",
+    "Once CI passes, open a draft PR to main with the mission director implementation and test evidence; do not merge without explicit human approval.",
+    "Locate the original TIGRESS character image/model reference from the user's prior work or ask the user to re-upload it; do not invent a different character design.",
+    "Implement a rigged 3D TIGRESS NPC, animation state machine and integration only after the reference design is available; add import, rig and animation regression tests."
   ],
   "human_approval_required_for": [
     "Merging into main",
@@ -41,9 +43,10 @@
     "Aircraft model paths are planned only; no aircraft GLB, runway system, flight simulation, airport UI, or gameplay integration is claimed complete. Do not merge without successful CI and visual/model evidence.",
     "Latest aviation source implementation commit: 75b05839c09b18b0e5ee7048e41209bfca932359. A GitHub Actions run 49624027851 (run #22) was observed but cancelled before job details were available; this does not verify the new code.",
     "Latest commit status/workflow lookup has no successful result. A0 remains verification_pending; no merge to main and no aircraft model or flight gameplay integration is claimed.",
-    "CI run 49624158614 (run #26) failed at literal resource-path validation because planned aircraft GLB paths did not exist yet. Corrected by storing relative model paths and prepending res:// only at runtime for ResourceLoader.exists; fix commit c89956096f8d762080465d0a6d502082705b0883 awaits a fresh successful Godot run."
+    "CI run 49624158614 (run #26) failed at literal resource-path validation because planned aircraft GLB paths did not exist yet. Corrected by storing relative model paths and prepending res:// only at runtime for ResourceLoader.exists; fix commit c89956096f8d762080465d0a6d502082705b0883 awaits a fresh successful Godot run.",
+    "2026-12-17: New active repository is tigerchat001-web/TIGER-CITY-3D-ENGINE-. Created feature/tigress-mission-director from main. Replaced repeating mission kinds with a 50-mission data-driven director and live city-metric objective checks. CI run 50066018850 is pending; no verification or PR yet."
   ],
-  "pending_verification_sha": "c89956096f8d762080465d0a6d502082705b0883",
+  "pending_verification_sha": "9c23b088364d1fa42e33f3660e3724fef4af8934",
   "last_verification_sha": "6323f7ffdd8eaba9f883d57bccdd0d644d9f38a8",
   "last_run_attempt": 1,
   "last_successful_verification": "2026-11-29T08:13:08.815Z",
@@ -60,5 +63,5 @@
   },
   "last_observed_at": "2026-11-29T07:30:08Z",
   "failed_jobs": [],
-  "last_implementation_sha": "c89956096f8d762080465d0a6d502082705b0883"
+  "last_implementation_sha": "9c23b088364d1fa42e33f3660e3724fef4af8934"
 }
