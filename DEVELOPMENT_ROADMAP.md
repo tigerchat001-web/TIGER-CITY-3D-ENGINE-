@@ -191,3 +191,13 @@ Deliver a stable, polished Android-first 3D city builder with deep construction,
 - Validation run [50066894920](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50066894920) passed TIGRESS tests, the main-script parser-dependent coastline tests, and other transport regressions, but failed the building catalogue tests because the conditional project-import step was skipped when the resumable fingerprint checkpoint said all 479 assets were previously validated. The tests then reported that existing source GLBs such as `house_bungalow.glb` and `cargo_ship.glb` were not loadable in the clean runner checkout.
 - Corrected CI to always run Godot's incremental `--editor --import` pass (Godot still reuses its imported-resource cache) and added these two source GLBs to the import-sidecar verification list. Also removed unescaped Markdown backticks from shell summary echo commands that caused harmless command-not-found warnings.
 - CI wiring commit: `028853ba5b44ce4f7255f7f12d7ed9557fa3cfc3`. New validation run [50067551981](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50067551981) queued/pending.
+
+
+
+## TIGRESS City Needs — implementation in progress (2026-12-17)
+- Implemented deterministic, priority-ranked analysis of live city deficiencies in `scripts/tigress_city_needs.gd`. Current metrics cover utility coverage, happiness, healthcare, education, public safety, waste management, employment/jobs, transit, residential road access and operating budget.
+- Integrated the top three actionable needs into the TIGRESS mission HUD. The analyzer avoids population-dependent warnings for an empty starting city and reports no urgent issues when the available metrics show a healthy city.
+- Added a headless Godot regression test for healthy/deficient states, priority sorting, unique alert IDs, actionable recommendations and empty-city behavior; CI now runs it after the 50-mission campaign test.
+- Source commits: `1c1614070400cb70a84c497e97b9bbc679495ef5`, `5fe1795bb13fc3795fdc65d63b1027036601e495`, `3e8cf7dec9589ac42c662053e4dd21d77387e218`, `c252578dfc058760ff82f69d899806f4d39021cd`.
+- Validation run [50072137940](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50072137940) is pending. Do not claim this analyzer is verified until CI completes successfully.
+- User confirmed the uploaded image is the original TIGRESS design reference. Next character milestone is to build a reference-matched procedural 3D model in Godot, then implement skeleton/rig and Idle, Walk, Run, Talk and Mission Gesture animations. No replacement design is allowed.
