@@ -5214,9 +5214,16 @@ func _waterborne_pose(world_position: Vector3, hull_length: float, hull_beam: fl
 
 
 func _apply_waterborne_motion(vessel: Node3D, base_height: float, hull_length: float, hull_beam: float, heading_yaw: float) -> void:
-	# Sample the same traveling sea at bow, stern, port and starboard.
+	# Runtime and visual audits share one pose application path.
 	const WAVE_SPEED := 0.62
-	var pose := _waterborne_pose(vessel.position, hull_length, hull_beam, heading_yaw, Time.get_ticks_msec() * 0.001 * WAVE_SPEED)
+	var wave_time := Time.get_ticks_msec() * 0.001 * WAVE_SPEED
+	_apply_waterborne_pose_at_time(vessel, base_height, hull_length, hull_beam, heading_yaw, wave_time)
+
+
+func _apply_waterborne_pose_at_time(vessel: Node3D, base_height: float, hull_length: float, hull_beam: float, heading_yaw: float, wave_time: float) -> void:
+	if not is_instance_valid(vessel):
+		return
+	var pose := _waterborne_pose(vessel.position, hull_length, hull_beam, heading_yaw, wave_time)
 	vessel.position.y = base_height + float(pose.heave)
 	vessel.basis = Basis(Vector3.UP, heading_yaw) * Basis(Vector3(0.0, 0.0, 1.0), float(pose.pitch)) * Basis(Vector3(1.0, 0.0, 0.0), float(pose.roll))
 

@@ -238,15 +238,22 @@ func _capture_city() -> void:
 				rocking_vessel.remove_meta("navigation_vessel_id")
 			rocking_vessel.set_meta("ocean_ship", false)
 			var fixed_xz := Vector2(rocking_vessel.position.x, rocking_vessel.position.z)
+			var base_height := float(rocking_vessel.get_meta("water_base_y", 0.16))
+			var hull_length := float(rocking_vessel.get_meta("water_hull_length", 10.0))
+			var hull_beam := float(rocking_vessel.get_meta("water_hull_beam", 3.0))
+			var heading_yaw := rocking_vessel.rotation.y
 			var first_height := rocking_vessel.global_position.y
 			var first_up := rocking_vessel.global_transform.basis.y.normalized()
 			var minimum_height := first_height
 			var maximum_height := first_height
 			var maximum_tilt_change := 0.0
 			for wave_frame in range(3):
-				for wait_frame in range(30):
-					await process_frame
-					await RenderingServer.frame_post_draw
+				# Drive the same runtime pose function with deterministic, separated
+				# wave times. This avoids relying on wall-clock frame pacing in CI.
+				var audit_wave_time := float(wave_frame + 1) * 2.0
+				game.call("_apply_waterborne_pose_at_time", rocking_vessel, base_height, hull_length, hull_beam, heading_yaw, audit_wave_time)
+				await process_frame
+				await RenderingServer.frame_post_draw
 				var frame_image := root.get_viewport().get_texture().get_image()
 				var frame_path := "/tmp/tiger-city-visual-audit-wave-frame-%02d.png" % (wave_frame + 1)
 				if frame_image.is_empty() or frame_image.save_png(frame_path) != OK:

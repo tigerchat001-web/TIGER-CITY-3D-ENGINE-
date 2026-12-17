@@ -34,6 +34,24 @@ func _run_water_motion_audit() -> void:
 		_fail("Vessel roll is not responding to port/starboard wave differences: %.4f" % roll_range)
 		return
 
+	# Exercise the same transform application used by the live ship update.
+	var audit_vessel := Node3D.new()
+	var applied_heights: Array[float] = []
+	var first_up := Vector3.UP
+	var maximum_applied_tilt := 0.0
+	for index in range(5):
+		var sample_time := float(index) * 2.0
+		controller._apply_waterborne_pose_at_time(audit_vessel, 0.16, 16.0, 4.2, 0.0, sample_time)
+		applied_heights.append(audit_vessel.position.y)
+		if index == 0:
+			first_up = audit_vessel.transform.basis.y.normalized()
+		else:
+			maximum_applied_tilt = maxf(maximum_applied_tilt, first_up.angle_to(audit_vessel.transform.basis.y.normalized()))
+	if _range_of(applied_heights) < 0.08 or maximum_applied_tilt < 0.001:
+		_fail("Shared pose application did not change the vessel transform")
+		return
+	audit_vessel.free()
+
 	var shader_text := FileAccess.get_file_as_string("res://shaders/canal_water.gdshader")
 	for phase_name in ["phase_a", "phase_b", "phase_c", "phase_d", "phase_e"]:
 		if not shader_text.contains(phase_name):
