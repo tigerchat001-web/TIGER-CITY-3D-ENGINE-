@@ -115,6 +115,9 @@ jobs:
       - name: Run deterministic road routing regression tests
         run: godot --headless --path . --script res://scripts/tests/test_road_router.gd
 
+      - name: Run TIGRESS 50-mission campaign regression tests
+        run: godot --headless --path . --script res://scripts/tests/test_tigress_mission_director.gd
+
       - name: Run bus transit route and passenger regression tests
         run: godot --headless --path . --script res://scripts/tests/test_bus_transit.gd
 
