@@ -118,6 +118,9 @@ jobs:
       - name: Run TIGRESS 50-mission campaign regression tests
         run: godot --headless --path . --script res://scripts/tests/test_tigress_mission_director.gd
 
+      - name: Run TIGRESS live city needs prioritization tests
+        run: godot --headless --path . --script res://scripts/tests/test_tigress_city_needs.gd
+
       - name: Run bus transit route and passenger regression tests
         run: godot --headless --path . --script res://scripts/tests/test_bus_transit.gd
 
