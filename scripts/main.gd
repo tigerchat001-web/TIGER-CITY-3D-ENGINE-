@@ -614,7 +614,9 @@ func _buy_plot(point: Vector3) -> void:
 		_play_sound("error")
 		_set_status("Not enough coins. Plot price: " + str(PLOT_PRICE))
 		return
-	_charge_city_treasury(PLOT_PRICE, "land_management", "plot_purchase")
+	if not _charge_city_treasury(PLOT_PRICE, "land_management", "plot_purchase"):
+		_set_status("Treasury balance changed; land purchase cancelled.")
+		return
 	owned_plots[key] = true
 	_update_plot_overlay()
 	_play_sound("build")
@@ -2193,7 +2195,9 @@ func _spawn_catalog_ship(kind: String) -> void:
 		_set_status("Not enough coins to purchase this vessel.")
 		return
 	if not creative_mode:
-		_charge_city_treasury(cost, "port", "vessel_purchase")
+		if not _charge_city_treasury(cost, "port", "vessel_purchase"):
+			_set_status("Treasury balance changed; vessel purchase cancelled.")
+			return
 	var lane_z := 350.0 + float(ships.size() % 3) * 18.0
 	var lane_x := -180.0 + float(ships.size() % 8) * 42.0
 	if not _add_city_item(kind, Vector3(lane_x, 0.0, lane_z), true):
@@ -2577,7 +2581,9 @@ func _place_item(kind: String, point: Vector3) -> void:
 		_set_status("Not enough coins")
 		return
 	if cost > 0:
-		_charge_city_treasury(cost, "construction", "building_or_infrastructure_purchase")
+		if not _charge_city_treasury(cost, "construction", "building_or_infrastructure_purchase"):
+			_set_status("Treasury balance changed; construction cancelled.")
+			return
 	if not _add_city_item(kind, point, true):
 		if cost > 0:
 			_credit_city_treasury(cost, "construction", "failed_build_refund")
@@ -5585,7 +5591,9 @@ func _upgrade_selected_building() -> void:
 		_set_status("Not enough coins to upgrade. Required: %d" % cost)
 		return
 	if not creative_mode:
-		_charge_city_treasury(cost, "construction", "building_upgrade")
+		if not _charge_city_treasury(cost, "construction", "building_upgrade"):
+			_set_status("Treasury balance changed; upgrade cancelled.")
+			return
 	item["level"] = level + 1
 	placed_items[selected_item_index] = item
 	_rebuild_city()
@@ -5830,6 +5838,7 @@ func _refresh_stats() -> void:
 		happiness_node.text = "HAPPINESS " + str(city_happiness) + "%"
 
 func _charge_city_treasury(amount: int, system: String, category: String) -> bool:
+	_sync_city_finance()
 	if amount < 0 or money < amount:
 		return false
 	if city_finance_state.is_empty():
@@ -5841,6 +5850,7 @@ func _charge_city_treasury(amount: int, system: String, category: String) -> boo
 	return true
 
 func _credit_city_treasury(amount: int, system: String, category: String) -> void:
+	_sync_city_finance()
 	if amount <= 0:
 		return
 	if city_finance_state.is_empty():
