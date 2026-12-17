@@ -6,19 +6,19 @@
   "last_verification_run_id": 46241225197,
   "last_verification_conclusion": "success",
   "pending_run_ids": [
-    50067551981
+    50072137940
   ],
   "retry_policy": {
     "max_attempts": 2,
     "retry_only_failed_jobs": true
   },
-  "next_milestone": "Verify TIGRESS 50-mission director, then implement the character only after obtaining the user's original design reference",
+  "next_milestone": "Verify TIGRESS mission director and live city-needs analyzer, then build and test the reference-matched 3D TIGRESS character",
   "next_actions": [
-    "Inspect validation run 50067551981, confirm Godot incremental import actually runs and creates .import sidecars for house_bungalow.glb and cargo_ship.glb.",
-    "Confirm TIGRESS mission tests, building catalogue tests, all remaining Godot regressions, project import, gameplay smoke test and visual audit pass.",
-    "If import or asset tests still fail, inspect exact logs and repair the root cause on feature/tigress-mission-director; do not weaken assertions or hide errors.",
-    "After full CI success, open a draft PR to main with code, test evidence and remaining limitations; do not merge without explicit human approval.",
-    "Retrieve the user's original TIGRESS character design reference before implementing the final 3D character and animation rig."
+    "Inspect run 50072137940 and confirm the new TIGRESS city-needs analyzer regression test, mission regression test, project import, gameplay smoke test and visual audit all pass.",
+    "If CI fails, inspect exact Godot logs and repair the cause without weakening tests.",
+    "After full CI success, open a draft PR to main; do not merge without explicit human approval.",
+    "Use the user's confirmed original TIGRESS design reference to build the character in Godot with a complete skeleton and Idle, Walk, Run, Talk and Mission Gesture animations.",
+    "Add city-needs alerts for further simulation metrics only when those metrics are genuinely available in live city state."
   ],
   "human_approval_required_for": [
     "Merging into main",
@@ -46,7 +46,8 @@
     "CI run 49624158614 (run #26) failed at literal resource-path validation because planned aircraft GLB paths did not exist yet. Corrected by storing relative model paths and prepending res:// only at runtime for ResourceLoader.exists; fix commit c89956096f8d762080465d0a6d502082705b0883 awaits a fresh successful Godot run.",
     "2026-12-17: New active repository is tigerchat001-web/TIGER-CITY-3D-ENGINE-. Created feature/tigress-mission-director from main. Replaced repeating mission kinds with a 50-mission data-driven director and live city-metric objective checks. CI run 50066018850 is pending; no verification or PR yet.",
     "2026-12-17: First TIGRESS branch CI run 50066018850 passed dedicated mission tests but failed because pre-existing main.gd had an out-of-scope waterborne-motion else branch causing undeclared base_height/hull_length/hull_beam/heading_yaw and dependent tests to time out. Fixed in e58ea5ea9a5e00d4f464c80a4a747cb4260aaed6; broader TIGRESS family metrics now count building/road variants. New run 50066894920 pending.",
-    "2026-12-17: Run 50066894920 passed TIGRESS tests and main-script-dependent coastline/water tests after the ship-motion parse fix, but building catalogue tests exposed that conditional import was skipped when 479 source assets were marked validated. ResourceLoader could not load existing GLBs in clean checkout. Updated CI to always run incremental Godot import and verify house_bungalow.glb/cargo_ship.glb import sidecars. Workflow commit 028853ba5b44ce4f7255f7f12d7ed9557fa3cfc3; run 50067551981 queued."
+    "2026-12-17: Run 50066894920 passed TIGRESS tests and main-script-dependent coastline/water tests after the ship-motion parse fix, but building catalogue tests exposed that conditional import was skipped when 479 source assets were marked validated. ResourceLoader could not load existing GLBs in clean checkout. Updated CI to always run incremental Godot import and verify house_bungalow.glb/cargo_ship.glb import sidecars. Workflow commit 028853ba5b44ce4f7255f7f12d7ed9557fa3cfc3; run 50067551981 queued.",
+    "2026-12-17: Added scripts/tigress_city_needs.gd, a deterministic live-metric city-needs analyzer with priority-ranked recommendations for utilities, happiness, healthcare, education, safety, waste, jobs, transit, road access and budget. Integrated top three needs into TIGRESS mission HUD. Added scripts/tests/test_tigress_city_needs.gd and a dedicated Godot CI step. Commits: 1c1614070400cb70a84c497e97b9bbc679495ef5, 5fe1795bb13fc3795fdc65d63b1027036601e495, 3e8cf7dec9589ac42c662053e4dd21d77387e218, c252578dfc058760ff82f69d899806f4d39021cd. Full validation run 50072137940 is pending; analyzer is implemented but not yet CI-verified."
   ],
   "pending_verification_sha": "028853ba5b44ce4f7255f7f12d7ed9557fa3cfc3",
   "last_verification_sha": "6323f7ffdd8eaba9f883d57bccdd0d644d9f38a8",
