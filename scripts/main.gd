@@ -24,6 +24,7 @@ const ShipCatalog = preload("res://scripts/ship_catalog.gd")
 const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
 const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
+const CityIndustry = preload("res://scripts/city_industry.gd")
 const PLOT_SIZE := 8.0
 const PLOT_PRICE := 3500
 
@@ -77,6 +78,7 @@ var move_selected_mode := false
 var build_grid: GridContainer
 var build_scroll: ScrollContainer
 var industry_catalogue_active := false
+var industry_simulation: CityIndustry
 var creative_mode := false
 var city_items: Node3D
 var camera_pivot: Node3D
@@ -176,10 +178,12 @@ func _ready() -> void:
 	add_child(audio_manager)
 	_setup_environment()
 	_setup_world()
+	industry_simulation = CityIndustry.new()
 	_setup_camera()
 	_setup_ui()
 	_create_traffic()
 	_load_city()
+	_industry_rebuild()
 	_create_trains()
 	_refresh_stats()
 	if is_instance_valid(level_label):
@@ -5249,8 +5253,13 @@ func _process(delta: float) -> void:
 				ship.position.x = -270.0 + fposmod(float(ship.position.x) + 270.0 + delta * (4.5 + float(index)), 540.0)
 				heading_yaw = 0.0
 				_apply_waterborne_motion(ship, base_height, hull_length, hull_beam, heading_yaw)
-			else:
+		else:
 				_apply_waterborne_motion(ship, base_height, hull_length, hull_beam, heading_yaw)
+	if industry_simulation != null:
+		# One real-time second advances one simulated production minute. Factories
+		# therefore visibly cycle during normal play while remaining deterministic.
+		_industry_rebuild()
+		industry_simulation.tick(delta)
 	autosave_elapsed += delta
 	economy_elapsed += delta
 	day_clock = fposmod(day_clock + delta / 900.0, 1.0)
@@ -5306,6 +5315,10 @@ func _count_kind(kind: String) -> int:
 		if str(entry.kind) in accepted:
 			count += 1
 	return count
+
+func _industry_rebuild() -> void:
+	if industry_simulation != null:
+		industry_simulation.rebuild_from_buildings(placed_items)
 
 func _update_city_services() -> void:
 	var homes := _count_kind("residential")
@@ -5827,6 +5840,7 @@ func _save_city(show_message := true) -> void:
 		"rail_switch_routes": rail_switch_routes,
 		"rail_fare_revenue": rail_fare_revenue,
 		"ship_navigation": ship_navigation.save_state() if ship_navigation != null else {},
+		"city_industry": industry_simulation.save_state() if industry_simulation != null else {},
 		"owned_plots": owned_plots.keys(),
 		"saved_at": Time.get_datetime_string_from_system()
 	}
@@ -5850,6 +5864,12 @@ func _load_city() -> void:
 		return
 	var parsed: Dictionary = result.get("data", {})
 	var recovered_backup := str(result.get("source", "")) == SAVE_BACKUP_PATH
+	if industry_simulation == null:
+		industry_simulation = CityIndustry.new()
+	var saved_industry: Variant = parsed.get("city_industry", {})
+	if saved_industry is Dictionary and not saved_industry.is_empty():
+		if not industry_simulation.load_state(saved_industry):
+			push_warning("Saved industry state was invalid; rebuilding factory supply chains")
 	placed_items.clear()
 	bus_routes.clear()
 	for saved_route in parsed.get("bus_routes", []):

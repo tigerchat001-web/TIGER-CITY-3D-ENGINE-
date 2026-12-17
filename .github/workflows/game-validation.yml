@@ -157,6 +157,17 @@ jobs:
           fi
           grep -q 'AVIATION_INDUSTRY_TESTS_PASSED' "$log_file" || { echo "Aviation industry regression did not report success."; exit 1; }
 
+      - name: Run live raw-material and factory production regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_city_industry.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|Assertion failed' "$log_file"; then
+            echo "Godot reported an error during city industry validation."
+            exit 1
+          fi
+          grep -q 'CITY_INDUSTRY_TESTS_PASSED' "$log_file" || { echo "City industry regression did not report success."; exit 1; }
+
       - name: Run ship navigation, berth cargo and voyage persistence tests
         run: |
           set -euo pipefail
