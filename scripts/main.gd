@@ -5253,7 +5253,7 @@ func _process(delta: float) -> void:
 				ship.position.x = -270.0 + fposmod(float(ship.position.x) + 270.0 + delta * (4.5 + float(index)), 540.0)
 				heading_yaw = 0.0
 				_apply_waterborne_motion(ship, base_height, hull_length, hull_beam, heading_yaw)
-		else:
+			else:
 				_apply_waterborne_motion(ship, base_height, hull_length, hull_beam, heading_yaw)
 	if industry_simulation != null:
 		# One real-time second advances one simulated production minute. Factories
