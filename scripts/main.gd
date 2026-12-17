@@ -5943,6 +5943,17 @@ func _tigress_count_family(prefix: String) -> int:
 func _tigress_metrics() -> Dictionary:
 	var road_count := _count_kind("road") + _count_kind("road_2lane") + _count_kind("road_4lane") + _count_kind("dirt_road")
 	var commercial_count := _tigress_count_family("commercial") + _count_kind("mall") + _count_kind("hotel") + _count_kind("skyscraper")
+	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 260
+	var health_network := _count_road_connected_homes(["clinic", "hospital"])
+	var school_capacity := _count_kind("school") * 100
+	var police_capacity := _count_kind("police") * 120
+	var fire_capacity := _count_kind("fire_station") * 120
+	var waste_capacity := _count_kind("waste") * 120
+	var health_coverage := 100 if population == 0 else mini(100, mini(int(float(health_capacity) / float(population) * 100.0), health_network))
+	var education_coverage := 100 if population == 0 else mini(100, int(float(school_capacity) / float(population) * 100.0))
+	var police_coverage := 100 if population == 0 else mini(100, int(float(police_capacity) / float(population) * 100.0))
+	var fire_coverage := 100 if population == 0 else mini(100, int(float(fire_capacity) / float(population) * 100.0))
+	var waste_coverage := 100 if population == 0 else mini(100, int(float(waste_capacity) / float(population) * 100.0))
 	return {
 		"homes": _tigress_count_family("residential"),
 		"roads": road_count,
@@ -5954,6 +5965,11 @@ func _tigress_metrics() -> Dictionary:
 		"sewer_coverage": sewer_coverage,
 		"clinics": _count_kind("clinic"),
 		"schools": _count_kind("school"),
+		"health_coverage": health_coverage,
+		"education_coverage": education_coverage,
+		"police_coverage": police_coverage,
+		"fire_coverage": fire_coverage,
+		"waste_coverage": waste_coverage,
 		"factories": _tigress_count_family("industrial"),
 		"jobs": jobs_available,
 		"employment": employment_coverage,
