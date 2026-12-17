@@ -27,7 +27,6 @@ func _run() -> void:
 	})
 	_check(struggling.size() >= 10, "multiple real city deficiencies must produce alerts")
 	_check(str(struggling[0].id) == "power", "highest-priority utility deficiency must be first")
-	_check(ids.is_empty(), "alert ID collection starts empty")
 	for index in range(1, struggling.size()):
 		_check(int(struggling[index - 1].priority) >= int(struggling[index].priority), "alerts must be sorted by descending priority")
 	var ids := {}
