@@ -103,6 +103,8 @@ static func serve_bus(source: Dictionary, bus_id: String, waiting: int, alightin
 		var service: Dictionary = BusTransit.serve_stop(route, waiting, alighting)
 		var revenue := int(service.revenue)
 		var cost := BusTransit.operating_cost(route, minutes)
+		if int(state.treasury) + revenue < cost:
+			return state
 		bus.passengers = int(service.passengers)
 		bus.revenue = int(bus.revenue) + revenue
 		bus.operating_cost = int(bus.operating_cost) + cost
@@ -256,6 +258,8 @@ static func schedule_flight(source: Dictionary, aircraft_kind: String, passenger
 		return state
 	var revenue := passengers * ticket_price + cargo * cargo_price
 	var net := revenue - operating_cost
+	if int(state.treasury) + revenue < operating_cost:
+		return state
 	state.airport.fuel -= fuel_required
 	state.airport.passengers += passengers
 	state.airport.cargo += cargo
