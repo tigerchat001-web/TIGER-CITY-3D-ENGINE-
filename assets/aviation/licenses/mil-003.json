@@ -1,0 +1,10 @@
+{
+  "id": "MIL-003",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original low-poly mesh generated within this repository; not a third-party asset.",
+  "model_sha256": "b52709582cea57e0f8671abf5709a6f578859cb15f9502b3ee876dc0eba55ae9",
+  "bytes": 1712792
+}

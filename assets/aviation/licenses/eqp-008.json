@@ -1,0 +1,10 @@
+{
+  "id": "EQP-008",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original low-poly mesh generated within this repository; not a third-party asset.",
+  "model_sha256": "33a77d9107f2c9edfb667d7c0e221a50c60b9df4656f94bdacf3da2042f41ad9",
+  "bytes": 1278960
+}

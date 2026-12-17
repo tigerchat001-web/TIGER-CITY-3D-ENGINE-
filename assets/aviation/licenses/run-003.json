@@ -1,0 +1,10 @@
+{
+  "id": "RUN-003",
+  "status": "PROJECT_AUTHORED",
+  "downloaded_from_external_source": false,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "NO-THIRD-PARTY-ASSET",
+  "license_text": "Original low-poly mesh generated within this repository; not a third-party asset.",
+  "model_sha256": "4d663f1e2ac9af5c346dffb087580fcbce3fd7b3b037b64496199d1843b9a5e0",
+  "bytes": 2336216
+}

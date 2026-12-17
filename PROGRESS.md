@@ -172,3 +172,22 @@ Active branch: `autonomous/production-roadmap`
 - Changed files: scripts/main.gd. Latest implementation commits: 9110b1d, 2865e4b, 430ef7c, 3d28040.
 - Pending: Godot parser/gameplay CI, screenshot audit, legacy save regression and Android aspect-ratio review. No merge or APK/device verification claimed.
 - Remaining planned scope: true utility/service network overlays, move-building mode, mission-gated land unlocking and fresh empty-map career start with progressive tutorial tasks.
+
+
+## 2026-12-15 — TIGER Aviation A0 foundation (verification pending)
+- Created feature branch `feature/tiger-aviation-foundation` from `main`; main remains unchanged.
+- Audited README, AGENTS, roadmap, checkpoint, building/ship/military catalogues, ship navigation service, main gameplay script and validation workflow.
+- Confirmed existing regional/international airport building entries and maritime navigation architecture. No dedicated aircraft flight service or aircraft model catalogue is currently integrated into gameplay.
+- Added `scripts/aviation_catalog.gd`: nine distinct aircraft definitions (4 passenger, 2 cargo, 3 military), separate planned GLB paths, capacity/range/speed/workload/material recipes and runtime model-availability check.
+- Added `scripts/aviation_industry.gd`: passenger/cargo/military factory validation, material stock, order reservation, deterministic production progress, completed aircraft inventory and save/load serialization.
+- Added `scripts/tests/test_aviation_industry.gd` covering catalogue uniqueness/classes, invalid orders/materials, production/material consumption and save/load.
+- Wired the aviation regression test into `.github/workflows/game-validation.yml`.
+- Added `docs/TIGER_AVIATION_INDUSTRY.md` with hybrid architecture and A0–A7 rollout/acceptance gates.
+- Commits: `88c16d3` catalogue; `c18f44d` manufacturing simulation; `dea1cfb` regression tests; `19f0384` architecture; `67ffda2` CI wiring.
+- **Verification pending:** Godot 4.4.1 CI has not yet completed on the final branch head. No aircraft GLBs, flight routes, runway/taxiway, airport UI, or runtime gameplay integration are claimed complete.
+- Next: execute CI, inspect every step/log, repair failures and rerun; only then continue to aircraft asset sourcing and airport infrastructure.
+
+- Hardened factory save-state loading against unknown aircraft, factory/category mismatches, invalid statuses/work progress and invalid inventory entries (`75b0583`).
+- CI observation: GitHub Actions run `49624027851` (run #22) ended `cancelled` before exposing any jobs; latest final-head lookup has no workflow result/status. This is not a test pass. A fresh successful Godot 4.4.1 run is still required.
+
+- First full CI attempt `49624158614` failed at literal resource-path validation because the nine planned aircraft GLB paths were intentionally not yet present. This correctly prevented placeholder/missing assets from being treated as available. Corrected the catalogue to store relative planned paths and add `res://` only during the runtime existence check (`c899560`). A fresh successful run is still required; the initial failure is diagnosed and the fix is not yet verified.
