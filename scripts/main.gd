@@ -5290,7 +5290,7 @@ func _process(delta: float) -> void:
 		var public_service_cost := _count_kind("clinic") * 28 + _count_kind("school") * 24 + _count_kind("police") * 30 + _count_kind("fire_station") * 32
 		expenses_per_minute = road_cost + transit_cost + utility_cost + public_service_cost
 		_sync_city_finance()
-		var paid_expense := mini(expenses_per_minute, int(city_finance_state.get("treasury", money)))
+		var paid_expense := mini(expenses_per_minute, int(city_finance_state.get("treasury", money)) + income_per_minute)
 		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_taxation", "district_and_household_taxes", income_per_minute, 0)
 		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_services", "roads_transit_utilities_and_services", 0, paid_expense)
 		money = int(city_finance_state.treasury)
