@@ -614,7 +614,7 @@ func _buy_plot(point: Vector3) -> void:
 		_play_sound("error")
 		_set_status("Not enough coins. Plot price: " + str(PLOT_PRICE))
 		return
-	money -= PLOT_PRICE
+	_charge_city_treasury(PLOT_PRICE, "land_management", "plot_purchase")
 	owned_plots[key] = true
 	_update_plot_overlay()
 	_play_sound("build")
@@ -2193,12 +2193,12 @@ func _spawn_catalog_ship(kind: String) -> void:
 		_set_status("Not enough coins to purchase this vessel.")
 		return
 	if not creative_mode:
-		money -= cost
+		_charge_city_treasury(cost, "port", "vessel_purchase")
 	var lane_z := 350.0 + float(ships.size() % 3) * 18.0
 	var lane_x := -180.0 + float(ships.size() % 8) * 42.0
 	if not _add_city_item(kind, Vector3(lane_x, 0.0, lane_z), true):
 		if not creative_mode:
-			money += cost
+			_credit_city_treasury(cost, "port", "failed_vessel_deployment_refund")
 			_refresh_stats()
 		_set_status("%s could not be deployed; no coins charged." % str(entry.get("name", kind)))
 		return
@@ -2576,9 +2576,11 @@ func _place_item(kind: String, point: Vector3) -> void:
 		_play_sound("error")
 		_set_status("Not enough coins")
 		return
-	money -= cost
+	if cost > 0:
+		_charge_city_treasury(cost, "construction", "building_or_infrastructure_purchase")
 	if not _add_city_item(kind, point, true):
-		money += cost
+		if cost > 0:
+			_credit_city_treasury(cost, "construction", "failed_build_refund")
 		_play_sound("error")
 		_refresh_stats()
 		_set_status(kind.capitalize() + " could not be built • no coins charged")
@@ -4525,7 +4527,7 @@ func _erase_at(point: Vector3) -> void:
 	for index in range(placed_items.size() - 1, -1, -1):
 		var entry: Dictionary = placed_items[index]
 		if _cell_key(Vector3(float(entry.x), 0, float(entry.z))) == key:
-			money += int(float(BUILD_COSTS.get(str(entry.kind), 0)) * 0.5)
+			_credit_city_treasury(int(float(BUILD_COSTS.get(str(entry.kind), 0)) * 0.5), "construction", "demolition_refund")
 			placed_items.remove_at(index)
 			break
 	_rebuild_city()
@@ -5143,7 +5145,7 @@ func _update_traffic(delta: float) -> void:
 					var service: Dictionary = BusTransit.serve_stop(route, waiting, int(onboard / 3))
 					route = service["route"]
 					bus_fare_revenue += int(service["revenue"])
-					money += int(service["revenue"])
+					_credit_city_treasury(int(service["revenue"]), "public_transit", "bus_fares")
 					vehicle.set_meta("bus_passengers", int(service["passengers"]))
 					route = BusTransit.advance_stop(route)
 					bus_routes[0] = route
@@ -5583,7 +5585,7 @@ func _upgrade_selected_building() -> void:
 		_set_status("Not enough coins to upgrade. Required: %d" % cost)
 		return
 	if not creative_mode:
-		money -= cost
+		_charge_city_treasury(cost, "construction", "building_upgrade")
 	item["level"] = level + 1
 	placed_items[selected_item_index] = item
 	_rebuild_city()
@@ -5600,7 +5602,7 @@ func _demolish_selected_building() -> void:
 		return
 	var item: Dictionary = placed_items[selected_item_index]
 	var refund := int(float(BUILD_COSTS.get(str(item.kind), 0)) * 0.5 * float(int(item.get("level", 1))))
-	money += refund
+	_credit_city_treasury(refund, "construction", "selected_building_demolition_refund")
 	placed_items.remove_at(selected_item_index)
 	selected_item_index = -1
 	_rebuild_city()
@@ -5826,6 +5828,25 @@ func _refresh_stats() -> void:
 	var happiness_node := find_child("HappinessStatus", true, false)
 	if happiness_node is Label:
 		happiness_node.text = "HAPPINESS " + str(city_happiness) + "%"
+
+func _charge_city_treasury(amount: int, system: String, category: String) -> bool:
+	if amount < 0 or money < amount:
+		return false
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, system, category, 0, amount)
+	if int(city_finance_state.get("treasury", money)) != money - amount:
+		return false
+	money = int(city_finance_state.treasury)
+	return true
+
+func _credit_city_treasury(amount: int, system: String, category: String) -> void:
+	if amount <= 0:
+		return
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, system, category, amount, 0)
+	money = int(city_finance_state.get("treasury", money))
 
 func _sync_city_finance() -> void:
 	if city_finance_state.is_empty():
@@ -6087,7 +6108,7 @@ func _claim_tigress_mission() -> void:
 		return
 	var mission: Dictionary = evaluation.get("mission", {})
 	var reward := int(mission.get("reward", 500 + mission_index * 75))
-	money += reward
+	_credit_city_treasury(reward, "tigress_campaign", "mission_reward")
 	player_xp += int(mission.get("xp", 1000 + mission_index * 25))
 	while player_level < MAX_LEVEL and player_xp >= player_level * 30:
 		player_xp -= player_level * 30
