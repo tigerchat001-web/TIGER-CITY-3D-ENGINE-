@@ -203,3 +203,9 @@ Active branch: `autonomous/production-roadmap`
 - Validation run [50066018850](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50066018850) is in progress. The TIGRESS test is step 11 of the full import/smoke-test job. No pass/fail claim yet.
 - No PR opened yet; wait for a successful terminal CI result and inspect logs before creating a reviewable PR.
 - Character work remains blocked on locating the user's original TIGRESS visual reference. Repository tree search did not find a TIGRESS/NPC/character model asset. No substitute appearance was fabricated.
+
+
+## 2026-12-17 — Godot compile defect found and corrected
+- First full validation run [50066018850](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50066018850) passed the dedicated TIGRESS mission tests but failed downstream because the existing `scripts/main.gd` contained an out-of-scope `else` calling four ship-motion locals after the ship validity block. Godot reported undeclared `base_height`, `hull_length`, `hull_beam`, and `heading_yaw` at line 5258. The same compile defect caused dependent coastline/rail geometry tests to fail and the coastline command to time out.
+- Removed the invalid branch and broadened TIGRESS family metrics for residential, commercial, industrial, park and road variants. Fix commit: `e58ea5ea9a5e00d4f464c80a4a747cb4260aaed6`.
+- New full Godot validation run [50066894920](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50066894920) is in progress. Dedicated TIGRESS test passed on the previous source; it must pass again with the fixed main script and full validation.
