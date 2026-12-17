@@ -1,0 +1,12 @@
+{
+  "id": "HUM-006",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/9731ae1116c33ee1f2c65d37c69adc4165bdfec34ebf4ee94788e0fd384a8d99 under CC0-1.0.",
+  "model_sha256": "b6c10702c93f37e39f621045e812ca30edd0db6d51c5a0e708f35f43838060d2",
+  "bytes": 2236516,
+  "sha256": "b6c10702c93f37e39f621045e812ca30edd0db6d51c5a0e708f35f43838060d2",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/9731ae1116c33ee1f2c65d37c69adc4165bdfec34ebf4ee94788e0fd384a8d99"
+}

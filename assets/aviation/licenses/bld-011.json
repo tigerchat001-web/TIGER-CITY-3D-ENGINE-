@@ -1,0 +1,12 @@
+{
+  "id": "BLD-011",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3 under CC0-1.0.",
+  "model_sha256": "fd60ee2c932e8ce4e8688aaacd7be0ac6fa646d121b2f77c5af933833ec7137d",
+  "bytes": 2476428,
+  "sha256": "fd60ee2c932e8ce4e8688aaacd7be0ac6fa646d121b2f77c5af933833ec7137d",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "MIL-004",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/8ad426ef218c6be091f18e8f83ebbedb608d68a12f406c9bb1705ee72db8e629 under CC0-1.0.",
+  "model_sha256": "c8086ecbc7e1b910d8f39dcaa97f52b176ed302ab91588a952de6084ccb3d899",
+  "bytes": 1790512,
+  "sha256": "c8086ecbc7e1b910d8f39dcaa97f52b176ed302ab91588a952de6084ccb3d899",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/8ad426ef218c6be091f18e8f83ebbedb608d68a12f406c9bb1705ee72db8e629"
+}

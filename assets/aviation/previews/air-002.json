@@ -1,0 +1,8 @@
+{
+  "id": "AIR-002",
+  "model": "assets/aviation/aircraft/passenger/air-002.glb",
+  "thumbnail": "assets/aviation/thumbnails/air-002.png",
+  "preview_type": "open-license-source-preview-image",
+  "source_preview_url": "https://raw.githubusercontent.com/amvlab/aircraft-models/main/images/b737-hero.png",
+  "source_preview_repository": "amvlab/aircraft-models"
+}

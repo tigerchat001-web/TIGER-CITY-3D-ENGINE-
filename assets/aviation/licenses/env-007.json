@@ -1,0 +1,12 @@
+{
+  "id": "ENV-007",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/02edf652e23a10f71bd5e90f4f5a596f7fca5173464563adf5d993a1eeeb220f under CC0-1.0.",
+  "model_sha256": "748a930cb2087be3622b305c0d2390c80f77a62a3a61a15516fc63a1b9ecc3e6",
+  "bytes": 1769724,
+  "sha256": "748a930cb2087be3622b305c0d2390c80f77a62a3a61a15516fc63a1b9ecc3e6",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/02edf652e23a10f71bd5e90f4f5a596f7fca5173464563adf5d993a1eeeb220f"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "AIR-003",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC-BY-4.0",
+  "license_text": "Open-license model downloaded from https://github.com/amvlab/aircraft-models under CC-BY-4.0.",
+  "model_sha256": "2ce95d476b3a8df1e6e50f71432a66edb94e02724fa52461dbc6b2d4913034fc",
+  "bytes": 200776,
+  "sha256": "2ce95d476b3a8df1e6e50f71432a66edb94e02724fa52461dbc6b2d4913034fc",
+  "source_url": "https://github.com/amvlab/aircraft-models"
+}

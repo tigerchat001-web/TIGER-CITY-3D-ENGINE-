@@ -1,0 +1,12 @@
+{
+  "id": "FAC-007",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/ca0f7a8da5d63a295f1d3431547da6e580c241ed38892275a53bc06888c2c2ff under CC0-1.0.",
+  "model_sha256": "d6e2f0b8b50e36699a574a0cd5a63e406961efb9acb50586052180d3e35d3d14",
+  "bytes": 2626708,
+  "sha256": "d6e2f0b8b50e36699a574a0cd5a63e406961efb9acb50586052180d3e35d3d14",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/ca0f7a8da5d63a295f1d3431547da6e580c241ed38892275a53bc06888c2c2ff"
+}
