@@ -26,6 +26,7 @@ const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
+const TigressCityNeeds = preload("res://scripts/tigress_city_needs.gd")
 const PLOT_SIZE := 8.0
 const PLOT_PRICE := 3500
 
@@ -6012,6 +6013,12 @@ func _show_tigress_mission() -> void:
 	var total := int(evaluation.get("total", 0))
 	var details: Array = evaluation.get("details", [])
 	var objective_text := "\n".join(PackedStringArray(details))
+	var needs := TigressCityNeeds.analyze(_tigress_metrics())
+	var needs_lines := PackedStringArray()
+	for index in range(mini(3, needs.size())):
+		var need: Dictionary = needs[index]
+		needs_lines.append("• %s — %s" % [str(need.get("title", "City need")), str(need.get("action", ""))])
+	var needs_text := "CITY NEEDS: No urgent issues detected." if needs_lines.is_empty() else "CITY NEEDS — TOP PRIORITIES:\n" + "\n".join(needs_lines)
 	var dialogue := str(mission.get("dialogue", "Mayor, let us improve the city together."))
 	_set_status("TIGRESS: " + dialogue + " (%d/%d objectives)" % [progress, total])
 	if is_instance_valid(mission_label):
@@ -6019,7 +6026,7 @@ func _show_tigress_mission() -> void:
 			mission_index + 1, str(mission.get("chapter", "")), str(mission.get("title", "")),
 			dialogue, progress, total, int(mission.get("reward", 0)), int(mission.get("xp", 0))
 		]
-		mission_label.text += "\n" + objective_text
+		mission_label.text += "\n" + objective_text + "\n" + needs_text
 	if is_instance_valid(mission_claim_button):
 		mission_claim_button.disabled = not bool(evaluation.get("complete", false))
 
