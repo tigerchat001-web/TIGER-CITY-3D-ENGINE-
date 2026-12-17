@@ -129,7 +129,7 @@ def main():
         "errors": errors, "models": rows
     }
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(summary, indent=2) + "\\n")
+    REPORT.write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     if errors: sys.exit(1)
 

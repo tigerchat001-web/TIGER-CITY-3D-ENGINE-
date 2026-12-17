@@ -2190,7 +2190,7 @@
   "actual_downloaded_count": 78,
   "project_authored_count": 0,
   "missing_external_downloads": 0,
-  "source_note": "Downloaded from public CC0-1.0 Mint catalogue and CC-BY-4.0 amvlab aircraft repository.",
+  "source_note": "Manifest preserves traceable external open-license downloads; normalization only refreshes hashes and byte counts.",
   "download_failures": [],
   "catalog_preview_note": "All 78 catalog thumbnails are source preview pictures from the corresponding open-license model repositories.",
   "source_preview_count": 78

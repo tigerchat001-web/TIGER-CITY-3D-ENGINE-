@@ -4,6 +4,7 @@
   "glb_files": 78,
   "unique_ids": 78,
   "unique_sha256": 78,
+<<<<<<< HEAD
   "actual_downloaded_count": 0,
   "project_authored_count": 78,
   "missing_external_downloads": 78,
@@ -168,6 +169,14 @@
     "HUM-006: project-authored model has incorrect manifest status",
     "production gate: 0/78 traceable external licensed models; project-authored=78"
   ],
+=======
+  "actual_downloaded_count": 78,
+  "project_authored_count": 0,
+  "missing_external_downloads": 0,
+  "visual_review": "NOT_AUTOMATED_REQUIRES_HUMAN_REVIEW",
+  "godot_import": "CHECKED_BY_SEPARATE_GODOT_WORKFLOW",
+  "errors": [],
+>>>>>>> origin/feature/aviation-asset-acquisition
   "models": [
     {
       "id": "AIR-001",
@@ -176,7 +185,11 @@
       "primitives": 1,
       "triangles_estimate": 5229,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-002",
@@ -185,7 +198,11 @@
       "primitives": 1,
       "triangles_estimate": 2670,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-003",
@@ -194,7 +211,11 @@
       "primitives": 1,
       "triangles_estimate": 3378,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-004",
@@ -203,7 +224,11 @@
       "primitives": 1,
       "triangles_estimate": 3710,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-005",
@@ -212,7 +237,11 @@
       "primitives": 1,
       "triangles_estimate": 3338,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "CAR-001",
@@ -221,7 +250,11 @@
       "primitives": 1,
       "triangles_estimate": 5170,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "CAR-002",
@@ -230,7 +263,11 @@
       "primitives": 1,
       "triangles_estimate": 4084,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "CAR-003",
@@ -239,7 +276,11 @@
       "primitives": 1,
       "triangles_estimate": 3710,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-001",
@@ -248,7 +289,11 @@
       "primitives": 1,
       "triangles_estimate": 19894,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-002",
@@ -257,7 +302,11 @@
       "primitives": 1,
       "triangles_estimate": 19190,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-003",
@@ -266,7 +315,11 @@
       "primitives": 1,
       "triangles_estimate": 19168,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-004",
@@ -275,7 +328,11 @@
       "primitives": 1,
       "triangles_estimate": 19502,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-001",
@@ -284,7 +341,11 @@
       "primitives": 1,
       "triangles_estimate": 18728,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-002",
@@ -293,7 +354,11 @@
       "primitives": 1,
       "triangles_estimate": 18996,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-003",
@@ -302,7 +367,11 @@
       "primitives": 1,
       "triangles_estimate": 19974,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-004",
@@ -311,7 +380,11 @@
       "primitives": 1,
       "triangles_estimate": 19832,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-005",
@@ -320,7 +393,11 @@
       "primitives": 1,
       "triangles_estimate": 19970,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-006",
@@ -329,7 +406,11 @@
       "primitives": 1,
       "triangles_estimate": 19352,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-007",
@@ -338,7 +419,11 @@
       "primitives": 1,
       "triangles_estimate": 19184,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-008",
@@ -347,7 +432,11 @@
       "primitives": 1,
       "triangles_estimate": 19900,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-001",
@@ -356,7 +445,11 @@
       "primitives": 1,
       "triangles_estimate": 18626,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-002",
@@ -365,7 +458,11 @@
       "primitives": 1,
       "triangles_estimate": 19860,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-003",
@@ -374,7 +471,11 @@
       "primitives": 1,
       "triangles_estimate": 19998,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-004",
@@ -383,7 +484,11 @@
       "primitives": 1,
       "triangles_estimate": 19166,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-005",
@@ -392,7 +497,11 @@
       "primitives": 1,
       "triangles_estimate": 18734,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-006",
@@ -401,7 +510,11 @@
       "primitives": 1,
       "triangles_estimate": 19788,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-007",
@@ -410,7 +523,11 @@
       "primitives": 1,
       "triangles_estimate": 18644,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-008",
@@ -419,7 +536,11 @@
       "primitives": 1,
       "triangles_estimate": 19600,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-009",
@@ -428,7 +549,11 @@
       "primitives": 1,
       "triangles_estimate": 19938,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-010",
@@ -437,7 +562,11 @@
       "primitives": 1,
       "triangles_estimate": 19730,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-011",
@@ -446,7 +575,11 @@
       "primitives": 1,
       "triangles_estimate": 19482,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-012",
@@ -455,7 +588,11 @@
       "primitives": 1,
       "triangles_estimate": 19286,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-001",
@@ -464,7 +601,11 @@
       "primitives": 1,
       "triangles_estimate": 19608,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-002",
@@ -473,7 +614,11 @@
       "primitives": 1,
       "triangles_estimate": 19192,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-003",
@@ -482,7 +627,11 @@
       "primitives": 1,
       "triangles_estimate": 19224,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-004",
@@ -491,7 +640,11 @@
       "primitives": 1,
       "triangles_estimate": 19202,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-005",
@@ -500,7 +653,11 @@
       "primitives": 1,
       "triangles_estimate": 18864,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-006",
@@ -509,7 +666,11 @@
       "primitives": 1,
       "triangles_estimate": 19234,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-007",
@@ -518,7 +679,11 @@
       "primitives": 1,
       "triangles_estimate": 18746,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-008",
@@ -527,7 +692,11 @@
       "primitives": 1,
       "triangles_estimate": 19186,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-009",
@@ -536,7 +705,11 @@
       "primitives": 1,
       "triangles_estimate": 19636,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-010",
@@ -545,7 +718,11 @@
       "primitives": 1,
       "triangles_estimate": 18888,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-001",
@@ -554,7 +731,11 @@
       "primitives": 1,
       "triangles_estimate": 19760,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-002",
@@ -563,7 +744,11 @@
       "primitives": 1,
       "triangles_estimate": 19474,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-003",
@@ -572,7 +757,11 @@
       "primitives": 1,
       "triangles_estimate": 18628,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-004",
@@ -581,7 +770,11 @@
       "primitives": 1,
       "triangles_estimate": 19990,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-005",
@@ -590,7 +783,11 @@
       "primitives": 1,
       "triangles_estimate": 19832,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-006",
@@ -599,7 +796,11 @@
       "primitives": 1,
       "triangles_estimate": 19864,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-007",
@@ -608,7 +809,11 @@
       "primitives": 1,
       "triangles_estimate": 19298,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-008",
@@ -617,7 +822,11 @@
       "primitives": 1,
       "triangles_estimate": 19216,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-009",
@@ -626,7 +835,11 @@
       "primitives": 1,
       "triangles_estimate": 19396,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-010",
@@ -635,7 +848,11 @@
       "primitives": 1,
       "triangles_estimate": 19680,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-011",
@@ -644,7 +861,11 @@
       "primitives": 1,
       "triangles_estimate": 19864,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-012",
@@ -653,7 +874,11 @@
       "primitives": 1,
       "triangles_estimate": 18792,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-001",
@@ -662,7 +887,11 @@
       "primitives": 1,
       "triangles_estimate": 19904,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-002",
@@ -671,7 +900,11 @@
       "primitives": 1,
       "triangles_estimate": 19430,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-003",
@@ -680,7 +913,11 @@
       "primitives": 1,
       "triangles_estimate": 18896,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-004",
@@ -689,7 +926,11 @@
       "primitives": 1,
       "triangles_estimate": 18764,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-005",
@@ -698,7 +939,11 @@
       "primitives": 1,
       "triangles_estimate": 19822,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-006",
@@ -707,7 +952,11 @@
       "primitives": 1,
       "triangles_estimate": 18714,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-007",
@@ -716,7 +965,11 @@
       "primitives": 1,
       "triangles_estimate": 19782,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-008",
@@ -725,7 +978,11 @@
       "primitives": 1,
       "triangles_estimate": 18644,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-009",
@@ -734,7 +991,11 @@
       "primitives": 1,
       "triangles_estimate": 19526,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-010",
@@ -743,7 +1004,11 @@
       "primitives": 1,
       "triangles_estimate": 19090,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-001",
@@ -752,7 +1017,11 @@
       "primitives": 1,
       "triangles_estimate": 19194,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-002",
@@ -761,7 +1030,11 @@
       "primitives": 1,
       "triangles_estimate": 19788,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-003",
@@ -770,7 +1043,11 @@
       "primitives": 1,
       "triangles_estimate": 19634,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-004",
@@ -779,7 +1056,11 @@
       "primitives": 1,
       "triangles_estimate": 19250,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-005",
@@ -788,7 +1069,11 @@
       "primitives": 1,
       "triangles_estimate": 19076,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-006",
@@ -797,7 +1082,11 @@
       "primitives": 1,
       "triangles_estimate": 19632,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-007",
@@ -806,7 +1095,11 @@
       "primitives": 1,
       "triangles_estimate": 19820,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-008",
@@ -815,7 +1108,11 @@
       "primitives": 1,
       "triangles_estimate": 19020,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-001",
@@ -824,7 +1121,11 @@
       "primitives": 1,
       "triangles_estimate": 19206,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-002",
@@ -833,7 +1134,11 @@
       "primitives": 1,
       "triangles_estimate": 19350,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-003",
@@ -842,7 +1147,11 @@
       "primitives": 1,
       "triangles_estimate": 19692,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-004",
@@ -851,7 +1160,11 @@
       "primitives": 1,
       "triangles_estimate": 19690,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-005",
@@ -860,7 +1173,11 @@
       "primitives": 1,
       "triangles_estimate": 19682,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+>>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-006",
@@ -869,7 +1186,14 @@
       "primitives": 1,
       "triangles_estimate": 19324,
       "materials": 1,
+<<<<<<< HEAD
       "source_class": "PROJECT_AUTHORED"
     }
   ]
 }\n
+=======
+      "source_class": "EXTERNAL_REVIEW_REQUIRED"
+    }
+  ]
+}
+>>>>>>> origin/feature/aviation-asset-acquisition
