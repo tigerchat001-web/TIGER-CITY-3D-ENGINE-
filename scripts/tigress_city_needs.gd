@@ -13,11 +13,6 @@ static func analyze(metrics: Dictionary) -> Array[Dictionary]:
 	var income := float(metrics.get("income", 0))
 	var homes := int(metrics.get("homes", 0))
 	var roads := int(metrics.get("roads", 0))
-	var clinics := int(metrics.get("clinics", 0))
-	var schools := int(metrics.get("schools", 0))
-	var police := int(metrics.get("police", 0))
-	var fire_stations := int(metrics.get("fire_stations", 0))
-	var waste := int(metrics.get("waste_facilities", 0))
 	var transit := int(metrics.get("transit_coverage", 100))
 
 	_add_threshold(alerts, "power", "Electricity shortage", "Increase generation and connect the power network.", power, 80, 100, "Power coverage")
