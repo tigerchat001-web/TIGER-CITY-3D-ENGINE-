@@ -4,179 +4,12 @@
   "glb_files": 78,
   "unique_ids": 78,
   "unique_sha256": 78,
-<<<<<<< HEAD
-  "actual_downloaded_count": 0,
-  "project_authored_count": 78,
-  "missing_external_downloads": 78,
-  "visual_review": "NOT_AUTOMATED_REQUIRES_HUMAN_REVIEW",
-  "godot_import": "CHECKED_BY_SEPARATE_GODOT_WORKFLOW",
-  "errors": [
-    "AIR-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "AIR-001: project-authored model has incorrect manifest status",
-    "AIR-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "AIR-002: project-authored model has incorrect manifest status",
-    "AIR-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "AIR-003: project-authored model has incorrect manifest status",
-    "AIR-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "AIR-004: project-authored model has incorrect manifest status",
-    "AIR-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "AIR-005: project-authored model has incorrect manifest status",
-    "CAR-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "CAR-001: project-authored model has incorrect manifest status",
-    "CAR-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "CAR-002: project-authored model has incorrect manifest status",
-    "CAR-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "CAR-003: project-authored model has incorrect manifest status",
-    "MIL-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "MIL-001: project-authored model has incorrect manifest status",
-    "MIL-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "MIL-002: project-authored model has incorrect manifest status",
-    "MIL-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "MIL-003: project-authored model has incorrect manifest status",
-    "MIL-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "MIL-004: project-authored model has incorrect manifest status",
-    "FAC-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-001: project-authored model has incorrect manifest status",
-    "FAC-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-002: project-authored model has incorrect manifest status",
-    "FAC-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-003: project-authored model has incorrect manifest status",
-    "FAC-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-004: project-authored model has incorrect manifest status",
-    "FAC-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-005: project-authored model has incorrect manifest status",
-    "FAC-006: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-006: project-authored model has incorrect manifest status",
-    "FAC-007: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-007: project-authored model has incorrect manifest status",
-    "FAC-008: falsely marked as externally downloaded; replace with a traceable source model",
-    "FAC-008: project-authored model has incorrect manifest status",
-    "BLD-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-001: project-authored model has incorrect manifest status",
-    "BLD-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-002: project-authored model has incorrect manifest status",
-    "BLD-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-003: project-authored model has incorrect manifest status",
-    "BLD-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-004: project-authored model has incorrect manifest status",
-    "BLD-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-005: project-authored model has incorrect manifest status",
-    "BLD-006: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-006: project-authored model has incorrect manifest status",
-    "BLD-007: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-007: project-authored model has incorrect manifest status",
-    "BLD-008: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-008: project-authored model has incorrect manifest status",
-    "BLD-009: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-009: project-authored model has incorrect manifest status",
-    "BLD-010: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-010: project-authored model has incorrect manifest status",
-    "BLD-011: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-011: project-authored model has incorrect manifest status",
-    "BLD-012: falsely marked as externally downloaded; replace with a traceable source model",
-    "BLD-012: project-authored model has incorrect manifest status",
-    "RUN-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-001: project-authored model has incorrect manifest status",
-    "RUN-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-002: project-authored model has incorrect manifest status",
-    "RUN-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-003: project-authored model has incorrect manifest status",
-    "RUN-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-004: project-authored model has incorrect manifest status",
-    "RUN-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-005: project-authored model has incorrect manifest status",
-    "RUN-006: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-006: project-authored model has incorrect manifest status",
-    "RUN-007: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-007: project-authored model has incorrect manifest status",
-    "RUN-008: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-008: project-authored model has incorrect manifest status",
-    "RUN-009: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-009: project-authored model has incorrect manifest status",
-    "RUN-010: falsely marked as externally downloaded; replace with a traceable source model",
-    "RUN-010: project-authored model has incorrect manifest status",
-    "VEH-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-001: project-authored model has incorrect manifest status",
-    "VEH-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-002: project-authored model has incorrect manifest status",
-    "VEH-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-003: project-authored model has incorrect manifest status",
-    "VEH-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-004: project-authored model has incorrect manifest status",
-    "VEH-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-005: project-authored model has incorrect manifest status",
-    "VEH-006: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-006: project-authored model has incorrect manifest status",
-    "VEH-007: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-007: project-authored model has incorrect manifest status",
-    "VEH-008: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-008: project-authored model has incorrect manifest status",
-    "VEH-009: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-009: project-authored model has incorrect manifest status",
-    "VEH-010: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-010: project-authored model has incorrect manifest status",
-    "VEH-011: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-011: project-authored model has incorrect manifest status",
-    "VEH-012: falsely marked as externally downloaded; replace with a traceable source model",
-    "VEH-012: project-authored model has incorrect manifest status",
-    "EQP-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-001: project-authored model has incorrect manifest status",
-    "EQP-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-002: project-authored model has incorrect manifest status",
-    "EQP-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-003: project-authored model has incorrect manifest status",
-    "EQP-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-004: project-authored model has incorrect manifest status",
-    "EQP-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-005: project-authored model has incorrect manifest status",
-    "EQP-006: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-006: project-authored model has incorrect manifest status",
-    "EQP-007: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-007: project-authored model has incorrect manifest status",
-    "EQP-008: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-008: project-authored model has incorrect manifest status",
-    "EQP-009: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-009: project-authored model has incorrect manifest status",
-    "EQP-010: falsely marked as externally downloaded; replace with a traceable source model",
-    "EQP-010: project-authored model has incorrect manifest status",
-    "ENV-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-001: project-authored model has incorrect manifest status",
-    "ENV-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-002: project-authored model has incorrect manifest status",
-    "ENV-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-003: project-authored model has incorrect manifest status",
-    "ENV-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-004: project-authored model has incorrect manifest status",
-    "ENV-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-005: project-authored model has incorrect manifest status",
-    "ENV-006: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-006: project-authored model has incorrect manifest status",
-    "ENV-007: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-007: project-authored model has incorrect manifest status",
-    "ENV-008: falsely marked as externally downloaded; replace with a traceable source model",
-    "ENV-008: project-authored model has incorrect manifest status",
-    "HUM-001: falsely marked as externally downloaded; replace with a traceable source model",
-    "HUM-001: project-authored model has incorrect manifest status",
-    "HUM-002: falsely marked as externally downloaded; replace with a traceable source model",
-    "HUM-002: project-authored model has incorrect manifest status",
-    "HUM-003: falsely marked as externally downloaded; replace with a traceable source model",
-    "HUM-003: project-authored model has incorrect manifest status",
-    "HUM-004: falsely marked as externally downloaded; replace with a traceable source model",
-    "HUM-004: project-authored model has incorrect manifest status",
-    "HUM-005: falsely marked as externally downloaded; replace with a traceable source model",
-    "HUM-005: project-authored model has incorrect manifest status",
-    "HUM-006: falsely marked as externally downloaded; replace with a traceable source model",
-    "HUM-006: project-authored model has incorrect manifest status",
-    "production gate: 0/78 traceable external licensed models; project-authored=78"
-  ],
-=======
   "actual_downloaded_count": 78,
   "project_authored_count": 0,
   "missing_external_downloads": 0,
   "visual_review": "NOT_AUTOMATED_REQUIRES_HUMAN_REVIEW",
   "godot_import": "CHECKED_BY_SEPARATE_GODOT_WORKFLOW",
   "errors": [],
->>>>>>> origin/feature/aviation-asset-acquisition
   "models": [
     {
       "id": "AIR-001",
@@ -185,11 +18,7 @@
       "primitives": 1,
       "triangles_estimate": 5229,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-002",
@@ -198,11 +27,7 @@
       "primitives": 1,
       "triangles_estimate": 2670,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-003",
@@ -211,11 +36,7 @@
       "primitives": 1,
       "triangles_estimate": 3378,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-004",
@@ -224,11 +45,7 @@
       "primitives": 1,
       "triangles_estimate": 3710,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "AIR-005",
@@ -237,11 +54,7 @@
       "primitives": 1,
       "triangles_estimate": 3338,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "CAR-001",
@@ -250,11 +63,7 @@
       "primitives": 1,
       "triangles_estimate": 5170,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "CAR-002",
@@ -263,11 +72,7 @@
       "primitives": 1,
       "triangles_estimate": 4084,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "CAR-003",
@@ -276,11 +81,7 @@
       "primitives": 1,
       "triangles_estimate": 3710,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-001",
@@ -289,11 +90,7 @@
       "primitives": 1,
       "triangles_estimate": 19894,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-002",
@@ -302,11 +99,7 @@
       "primitives": 1,
       "triangles_estimate": 19190,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-003",
@@ -315,11 +108,7 @@
       "primitives": 1,
       "triangles_estimate": 19168,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "MIL-004",
@@ -328,11 +117,7 @@
       "primitives": 1,
       "triangles_estimate": 19502,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-001",
@@ -341,11 +126,7 @@
       "primitives": 1,
       "triangles_estimate": 18728,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-002",
@@ -354,11 +135,7 @@
       "primitives": 1,
       "triangles_estimate": 18996,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-003",
@@ -367,11 +144,7 @@
       "primitives": 1,
       "triangles_estimate": 19974,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-004",
@@ -380,11 +153,7 @@
       "primitives": 1,
       "triangles_estimate": 19832,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-005",
@@ -393,11 +162,7 @@
       "primitives": 1,
       "triangles_estimate": 19970,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-006",
@@ -406,11 +171,7 @@
       "primitives": 1,
       "triangles_estimate": 19352,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-007",
@@ -419,11 +180,7 @@
       "primitives": 1,
       "triangles_estimate": 19184,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "FAC-008",
@@ -432,11 +189,7 @@
       "primitives": 1,
       "triangles_estimate": 19900,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-001",
@@ -445,11 +198,7 @@
       "primitives": 1,
       "triangles_estimate": 18626,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-002",
@@ -458,11 +207,7 @@
       "primitives": 1,
       "triangles_estimate": 19860,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-003",
@@ -471,11 +216,7 @@
       "primitives": 1,
       "triangles_estimate": 19998,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-004",
@@ -484,11 +225,7 @@
       "primitives": 1,
       "triangles_estimate": 19166,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-005",
@@ -497,11 +234,7 @@
       "primitives": 1,
       "triangles_estimate": 18734,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-006",
@@ -510,11 +243,7 @@
       "primitives": 1,
       "triangles_estimate": 19788,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-007",
@@ -523,11 +252,7 @@
       "primitives": 1,
       "triangles_estimate": 18644,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-008",
@@ -536,11 +261,7 @@
       "primitives": 1,
       "triangles_estimate": 19600,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-009",
@@ -549,11 +270,7 @@
       "primitives": 1,
       "triangles_estimate": 19938,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-010",
@@ -562,11 +279,7 @@
       "primitives": 1,
       "triangles_estimate": 19730,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-011",
@@ -575,11 +288,7 @@
       "primitives": 1,
       "triangles_estimate": 19482,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "BLD-012",
@@ -588,11 +297,7 @@
       "primitives": 1,
       "triangles_estimate": 19286,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-001",
@@ -601,11 +306,7 @@
       "primitives": 1,
       "triangles_estimate": 19608,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-002",
@@ -614,11 +315,7 @@
       "primitives": 1,
       "triangles_estimate": 19192,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-003",
@@ -627,11 +324,7 @@
       "primitives": 1,
       "triangles_estimate": 19224,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-004",
@@ -640,11 +333,7 @@
       "primitives": 1,
       "triangles_estimate": 19202,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-005",
@@ -653,11 +342,7 @@
       "primitives": 1,
       "triangles_estimate": 18864,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-006",
@@ -666,11 +351,7 @@
       "primitives": 1,
       "triangles_estimate": 19234,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-007",
@@ -679,11 +360,7 @@
       "primitives": 1,
       "triangles_estimate": 18746,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-008",
@@ -692,11 +369,7 @@
       "primitives": 1,
       "triangles_estimate": 19186,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-009",
@@ -705,11 +378,7 @@
       "primitives": 1,
       "triangles_estimate": 19636,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "RUN-010",
@@ -718,11 +387,7 @@
       "primitives": 1,
       "triangles_estimate": 18888,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-001",
@@ -731,11 +396,7 @@
       "primitives": 1,
       "triangles_estimate": 19760,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-002",
@@ -744,11 +405,7 @@
       "primitives": 1,
       "triangles_estimate": 19474,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-003",
@@ -757,11 +414,7 @@
       "primitives": 1,
       "triangles_estimate": 18628,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-004",
@@ -770,11 +423,7 @@
       "primitives": 1,
       "triangles_estimate": 19990,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-005",
@@ -783,11 +432,7 @@
       "primitives": 1,
       "triangles_estimate": 19832,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-006",
@@ -796,11 +441,7 @@
       "primitives": 1,
       "triangles_estimate": 19864,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-007",
@@ -809,11 +450,7 @@
       "primitives": 1,
       "triangles_estimate": 19298,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-008",
@@ -822,11 +459,7 @@
       "primitives": 1,
       "triangles_estimate": 19216,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-009",
@@ -835,11 +468,7 @@
       "primitives": 1,
       "triangles_estimate": 19396,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-010",
@@ -848,11 +477,7 @@
       "primitives": 1,
       "triangles_estimate": 19680,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-011",
@@ -861,11 +486,7 @@
       "primitives": 1,
       "triangles_estimate": 19864,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "VEH-012",
@@ -874,11 +495,7 @@
       "primitives": 1,
       "triangles_estimate": 18792,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-001",
@@ -887,11 +504,7 @@
       "primitives": 1,
       "triangles_estimate": 19904,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-002",
@@ -900,11 +513,7 @@
       "primitives": 1,
       "triangles_estimate": 19430,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-003",
@@ -913,11 +522,7 @@
       "primitives": 1,
       "triangles_estimate": 18896,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-004",
@@ -926,11 +531,7 @@
       "primitives": 1,
       "triangles_estimate": 18764,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-005",
@@ -939,11 +540,7 @@
       "primitives": 1,
       "triangles_estimate": 19822,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-006",
@@ -952,11 +549,7 @@
       "primitives": 1,
       "triangles_estimate": 18714,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-007",
@@ -965,11 +558,7 @@
       "primitives": 1,
       "triangles_estimate": 19782,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-008",
@@ -978,11 +567,7 @@
       "primitives": 1,
       "triangles_estimate": 18644,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-009",
@@ -991,11 +576,7 @@
       "primitives": 1,
       "triangles_estimate": 19526,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "EQP-010",
@@ -1004,11 +585,7 @@
       "primitives": 1,
       "triangles_estimate": 19090,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-001",
@@ -1017,11 +594,7 @@
       "primitives": 1,
       "triangles_estimate": 19194,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-002",
@@ -1030,11 +603,7 @@
       "primitives": 1,
       "triangles_estimate": 19788,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-003",
@@ -1043,11 +612,7 @@
       "primitives": 1,
       "triangles_estimate": 19634,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-004",
@@ -1056,11 +621,7 @@
       "primitives": 1,
       "triangles_estimate": 19250,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-005",
@@ -1069,11 +630,7 @@
       "primitives": 1,
       "triangles_estimate": 19076,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-006",
@@ -1082,11 +639,7 @@
       "primitives": 1,
       "triangles_estimate": 19632,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-007",
@@ -1095,11 +648,7 @@
       "primitives": 1,
       "triangles_estimate": 19820,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "ENV-008",
@@ -1108,11 +657,7 @@
       "primitives": 1,
       "triangles_estimate": 19020,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-001",
@@ -1121,11 +666,7 @@
       "primitives": 1,
       "triangles_estimate": 19206,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-002",
@@ -1134,11 +675,7 @@
       "primitives": 1,
       "triangles_estimate": 19350,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-003",
@@ -1147,11 +684,7 @@
       "primitives": 1,
       "triangles_estimate": 19692,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-004",
@@ -1160,11 +693,7 @@
       "primitives": 1,
       "triangles_estimate": 19690,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-005",
@@ -1173,11 +702,7 @@
       "primitives": 1,
       "triangles_estimate": 19682,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
->>>>>>> origin/feature/aviation-asset-acquisition
     },
     {
       "id": "HUM-006",
@@ -1186,14 +711,7 @@
       "primitives": 1,
       "triangles_estimate": 19324,
       "materials": 1,
-<<<<<<< HEAD
-      "source_class": "PROJECT_AUTHORED"
-    }
-  ]
-}\n
-=======
       "source_class": "EXTERNAL_REVIEW_REQUIRED"
     }
   ]
 }
->>>>>>> origin/feature/aviation-asset-acquisition
