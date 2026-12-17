@@ -123,6 +123,16 @@ jobs:
 
       - name: Run bus transit route and passenger regression tests
         run: godot --headless --path . --script res://scripts/tests/test_bus_transit.gd
+      - name: Run cross-system transport, port, military and airport integration tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_city_system_integration.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|Assertion failed|CITY SYSTEM INTEGRATION FAILED' "$log_file"; then
+            echo "Cross-system integration regression reported an error."
+            exit 1
+          fi
+          grep -q 'CITY_SYSTEM_INTEGRATION_TESTS: PASS' "$log_file" || { echo "Cross-system integration regression did not report success."; exit 1; }
 
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
