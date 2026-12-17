@@ -3,6 +3,10 @@ const PortVisualEnhancer = preload("res://scripts/port_visual_enhancer.gd")
 
 func _initialize() -> void:
 	var enhancer := PortVisualEnhancer.new()
+	var enhancer_source := FileAccess.get_file_as_string("res://scripts/port_visual_enhancer.gd")
+	assert(enhancer_source.contains('call_deferred("_try_enhance_port_instance", node.get_instance_id())'), "Deferred port enhancement must pass a primitive instance ID")
+	assert(enhancer_source.contains("func _try_enhance_port_instance(instance_id: int)"), "Deferred callback must resolve the node by instance ID")
+	assert(not enhancer_source.contains('call_deferred("_try_enhance_port", node)'), "Do not defer a typed Object argument")
 	var harbor := Node3D.new()
 	enhancer.build_port_facility(harbor, "harbor")
 	assert(harbor.get_meta("port_visual_upgrade", "") == "waterfront_detail_v2")
