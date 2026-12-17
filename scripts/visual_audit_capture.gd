@@ -243,9 +243,16 @@ func _capture_city() -> void:
 			var minimum_height := first_height
 			var maximum_height := first_height
 			var maximum_tilt_change := 0.0
+			var water_base_height := float(rocking_vessel.get_meta("water_base_y", 0.16))
+			var water_hull_length := float(rocking_vessel.get_meta("water_hull_length", 10.0))
+			var water_hull_beam := float(rocking_vessel.get_meta("water_hull_beam", 3.0))
 			for wave_frame in range(3):
 				for wait_frame in range(30):
 					await process_frame
+					# The showcase vessel is intentionally detached from navigation so
+					# its X/Z position stays fixed. Keep buoyancy active explicitly:
+					# ocean_ship=false also disables the normal _process() buoyancy path.
+					game.call("_apply_waterborne_motion", rocking_vessel, water_base_height, water_hull_length, water_hull_beam, rocking_vessel.rotation.y)
 					await RenderingServer.frame_post_draw
 				var frame_image := root.get_viewport().get_texture().get_image()
 				var frame_path := "/tmp/tiger-city-visual-audit-wave-frame-%02d.png" % (wave_frame + 1)
