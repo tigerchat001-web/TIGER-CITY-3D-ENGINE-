@@ -170,3 +170,12 @@ Deliver a stable, polished Android-first 3D city builder with deep construction,
 
 - Additional hardening: factory save loading now rejects unknown aircraft, factory/category mismatches, invalid order statuses, invalid work progress and negative/unknown inventory entries.
 - CI observation: workflow run `49624027851` (run #22) was created for this feature branch but ended `cancelled`; it produced no job records, so no aviation test result is available. Subsequent final-head checks currently show no completed workflow run/status. Treat verification as pending, not passed.
+
+
+## TIGRESS AI Mission Director — implementation in progress (2026-12-17)
+- Created isolated feature branch `feature/tigress-mission-director` from `main`; no changes were made to `main`.
+- Extracted a data-driven campaign into `scripts/tigress_mission_director.gd`: 50 unique missions across ten five-mission chapters, with objective predicates, live metric evaluation, per-mission dialogue, coin rewards and XP rewards.
+- Integrated mission evaluation into `scripts/main.gd`. The HUD displays the chapter, mission, guidance and each objective's actual city metric. Claiming a mission re-evaluates every requirement against current simulation state; the button/UI cannot be trusted as proof of completion.
+- Added `scripts/tests/test_tigress_mission_director.gd` and a Godot CI step covering 50 mission definitions, unique titles, bounds checks, objective failure/pass, multi-objective gates and the final mission.
+- **Verification pending:** GitHub Actions run [50066018850](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50066018850) on commit `9c23b088364d1fa42e33f3660e3724fef4af8934`. Do not call this implementation verified until the full workflow finishes successfully and the TIGRESS regression step is confirmed passed.
+- Not implemented/verified in this milestone: 3D TIGRESS character, rig/skeleton, facial expressions, animations, voice, citizen-agent simulation. Repository tree audit found no TIGRESS/character asset. Preserve the user's earlier character design; do not invent a replacement. Obtain the original reference image/model before matching its appearance.
