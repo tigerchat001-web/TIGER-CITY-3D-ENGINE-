@@ -191,3 +191,15 @@ Active branch: `autonomous/production-roadmap`
 - CI observation: GitHub Actions run `49624027851` (run #22) ended `cancelled` before exposing any jobs; latest final-head lookup has no workflow result/status. This is not a test pass. A fresh successful Godot 4.4.1 run is still required.
 
 - First full CI attempt `49624158614` failed at literal resource-path validation because the nine planned aircraft GLB paths were intentionally not yet present. This correctly prevented placeholder/missing assets from being treated as available. Corrected the catalogue to store relative planned paths and add `res://` only during the runtime existence check (`c899560`). A fresh successful run is still required; the initial failure is diagnosed and the fix is not yet verified.
+
+
+## 2026-12-17 — TIGRESS mission director (implementation committed; verification pending)
+- Repository: `tigerchat001-web/TIGER-CITY-3D-ENGINE-`; working branch: `feature/tigress-mission-director`.
+- Added `scripts/tigress_mission_director.gd` with 50 distinct campaign missions grouped into ten chapters: foundations, essential services, economy, health/education, safety, transport/logistics, community, smart city/clean energy, international city and metropolis.
+- Replaced the old repeating mission-kind counter with live objective checks using actual city metrics (buildings, population, jobs, happiness, utilities, transit, freight, etc.). Multi-condition missions require all conditions to pass.
+- Mission claim now performs a fresh server-side/game-state evaluation before awarding coins/XP and advancing the campaign. Existing `mission_index`, `campaign_complete`, XP and save payload fields remain unchanged for save compatibility.
+- Added `scripts/tests/test_tigress_mission_director.gd` and inserted it into the full Godot 4.4.1 validation workflow.
+- Commits: director `23080276af1b1a8bbe40681a5628bc8d372da12f`; regression test `760eab3c213b22781de3ce2bfa029ff9955a280f`; main integration `adfd1ea2e9a7226dbd06b8e9cbe4db20b9dc16b7`; CI wiring `9c23b088364d1fa42e33f3660e3724fef4af8934`.
+- Validation run [50066018850](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50066018850) is in progress. The TIGRESS test is step 11 of the full import/smoke-test job. No pass/fail claim yet.
+- No PR opened yet; wait for a successful terminal CI result and inspect logs before creating a reviewable PR.
+- Character work remains blocked on locating the user's original TIGRESS visual reference. Repository tree search did not find a TIGRESS/NPC/character model asset. No substitute appearance was fabricated.
