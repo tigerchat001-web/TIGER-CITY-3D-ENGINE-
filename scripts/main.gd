@@ -25,6 +25,7 @@ const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
 const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
+const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
 const PLOT_SIZE := 8.0
 const PLOT_PRICE := 3500
 
@@ -150,7 +151,7 @@ var mission_label: Label
 var level_label: Label
 var mission_claim_button: Button
 const MAX_LEVEL := 50
-const MISSION_KINDS := ["residential", "road", "rail", "station", "commercial", "industrial", "park", "hospital", "freight_delivery", "road_4lane", "water_pipe", "sewer", "harbor", "bridge", "school", "fire_station", "skyscraper"]
+
 
 const CITY_ASSET_SCENES := {
 	"hospital": preload("res://assets/scenes/hospital.tscn"),
@@ -5932,50 +5933,87 @@ func _load_city() -> void:
 	else:
 		_set_status("City recovered from backup" if recovered_backup else "City loaded")
 
+func _tigress_metrics() -> Dictionary:
+	return {
+		"homes": _count_kind("residential"),
+		"roads": _count_kind("road"),
+		"population": population,
+		"shops": _count_kind("commercial"),
+		"happiness": city_happiness,
+		"power_coverage": power_coverage,
+		"water_coverage": water_coverage,
+		"sewer_coverage": sewer_coverage,
+		"clinics": _count_kind("clinic"),
+		"schools": _count_kind("school"),
+		"factories": _count_kind("industrial"),
+		"jobs": jobs_available,
+		"employment": employment_coverage,
+		"income": income_per_minute - expenses_per_minute,
+		"tax_rate": tax_rate_percent,
+		"police": _count_kind("police"),
+		"fire_stations": _count_kind("fire_station"),
+		"safety_facilities": _count_kind("police") + _count_kind("fire_station"),
+		"transit_coverage": transit_coverage,
+		"bus_stops": _count_kind("bus_stop"),
+		"freight_deliveries": freight_deliveries,
+		"rail": _count_kind("rail"),
+		"harbors": _count_kind("harbor"),
+		"parks": _count_kind("park"),
+		"trees": _count_kind("tree"),
+		"waste_facilities": _count_kind("waste"),
+		"power_facilities": _count_kind("power"),
+		"airports": _count_kind("airport"),
+		"universities": _count_kind("university"),
+		"skyscrapers": _count_kind("skyscraper")
+	}
+
+
 func _mission_kind() -> String:
-	return MISSION_KINDS[mission_index % MISSION_KINDS.size()] if not campaign_complete else ""
+	return "freight_delivery" if TigressMissionDirector.uses_metric(mission_index, "freight_deliveries") else "campaign"
 
 
 func _mission_target() -> int:
-	return 2 + int(mission_index / 8)
+	var result := TigressMissionDirector.evaluate(mission_index, _tigress_metrics())
+	return int(result.get("total", 0))
 
 
 func _mission_count() -> int:
-	if campaign_complete:
-		return 0
-	if _mission_kind() == "freight_delivery":
-		return freight_deliveries
-	var total := 0
-	for entry in placed_items:
-		if str(entry.get("kind", "")) == _mission_kind():
-			total += 1
-	return total
+	var result := TigressMissionDirector.evaluate(mission_index, _tigress_metrics())
+	return int(result.get("progress", 0))
 
 
 func _mission_description() -> String:
 	if campaign_complete:
 		return "ALL 50 MISSIONS COMPLETE. TIGRESS congratulates you, City Champion!"
-	if _mission_kind() == "freight_delivery":
-		return "MISSION %02d / 50: TIGRESS asks you to complete %d full cargo-truck circuits through the city." % [mission_index + 1, _mission_target()]
-	var kind := _mission_kind().replace("_", " ").to_upper()
-	return "MISSION %02d / 50: TIGRESS asks you to build %d %s structures." % [mission_index + 1, _mission_target(), kind]
+	var mission := TigressMissionDirector.get_mission(mission_index)
+	return "MISSION %02d / 50 — %s: %s" % [mission_index + 1, str(mission.get("chapter", "CITY")), str(mission.get("title", "City objective"))]
 
 
 func _show_tigress_mission() -> void:
 	if campaign_complete:
 		if is_instance_valid(mission_label):
-			mission_label.text = "TIGRESS - CAMPAIGN COMPLETE - ALL 50 MISSIONS"
+			mission_label.text = "TIGRESS — CAMPAIGN COMPLETE — ALL 50 MISSIONS"
 		if is_instance_valid(mission_claim_button):
 			mission_claim_button.disabled = true
 		if is_instance_valid(level_label):
-			level_label.text = "LEVEL %d / %d - COMPLETE" % [player_level, MAX_LEVEL]
+			level_label.text = "LEVEL %d / %d — COMPLETE" % [player_level, MAX_LEVEL]
 		return
-	var progress := mini(_mission_count(), _mission_target())
-	_set_status("TIGRESS: " + _mission_description() + " Progress " + str(progress) + "/" + str(_mission_target()))
+	var evaluation := TigressMissionDirector.evaluate(mission_index, _tigress_metrics())
+	var mission: Dictionary = evaluation.get("mission", {})
+	var progress := int(evaluation.get("progress", 0))
+	var total := int(evaluation.get("total", 0))
+	var details: Array = evaluation.get("details", [])
+	var objective_text := "\n".join(PackedStringArray(details))
+	var dialogue := str(mission.get("dialogue", "Mayor, let us improve the city together."))
+	_set_status("TIGRESS: " + dialogue + " (%d/%d objectives)" % [progress, total])
 	if is_instance_valid(mission_label):
-		mission_label.text = "TIGRESS\n" + _mission_description() + "\nProgress: %d / %d\nReward: %d coins + XP" % [progress, _mission_target(), 500 + mission_index * 75]
+		mission_label.text = "TIGRESS — MISSION %02d / 50\n%s\n%s\n%s\nObjectives: %d/%d\nReward: %d coins + %d XP" % [
+			mission_index + 1, str(mission.get("chapter", "")), str(mission.get("title", "")),
+			dialogue, progress, total, int(mission.get("reward", 0)), int(mission.get("xp", 0))
+		]
+		mission_label.text += "\n" + objective_text
 	if is_instance_valid(mission_claim_button):
-		mission_claim_button.disabled = progress < _mission_target()
+		mission_claim_button.disabled = not bool(evaluation.get("complete", false))
 
 
 func _check_tigress_mission() -> void:
@@ -5983,16 +6021,22 @@ func _check_tigress_mission() -> void:
 
 
 func _claim_tigress_mission() -> void:
-	if _mission_count() < _mission_target():
+	if campaign_complete:
 		_show_tigress_mission()
 		return
-	var reward := 500 + mission_index * 75
+	# Re-evaluate the complete objective set at claim time; UI state is never trusted.
+	var evaluation := TigressMissionDirector.evaluate(mission_index, _tigress_metrics())
+	if not bool(evaluation.get("complete", false)):
+		_show_tigress_mission()
+		return
+	var mission: Dictionary = evaluation.get("mission", {})
+	var reward := int(mission.get("reward", 500 + mission_index * 75))
 	money += reward
-	player_xp += 1000 + mission_index * 25
+	player_xp += int(mission.get("xp", 1000 + mission_index * 25))
 	while player_level < MAX_LEVEL and player_xp >= player_level * 30:
 		player_xp -= player_level * 30
 		player_level += 1
-	if mission_index >= 49:
+	if mission_index >= TigressMissionDirector.mission_count() - 1:
 		campaign_complete = true
 	else:
 		mission_index += 1
@@ -6002,7 +6046,7 @@ func _claim_tigress_mission() -> void:
 	_play_sound("save")
 	_refresh_stats()
 	_show_tigress_mission()
-	_set_status("TIGRESS: Mission complete! +" + str(reward) + " coins. " + ("A new plot is unlocked. " if unlocked_plot else "") + "City level now controls building unlocks.")
+	_set_status("TIGRESS: Mission complete! +" + str(reward) + " coins. " + ("A new plot is unlocked. " if unlocked_plot else "") + "The next city challenge is ready.")
 	_save_city(false)
 
 
