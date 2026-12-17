@@ -5254,8 +5254,6 @@ func _process(delta: float) -> void:
 				ship.position.x = -270.0 + fposmod(float(ship.position.x) + 270.0 + delta * (4.5 + float(index)), 540.0)
 				heading_yaw = 0.0
 				_apply_waterborne_motion(ship, base_height, hull_length, hull_beam, heading_yaw)
-		else:
-				_apply_waterborne_motion(ship, base_height, hull_length, hull_beam, heading_yaw)
 	if industry_simulation != null:
 		# One real-time second advances one simulated production minute. Factories
 		# therefore visibly cycle during normal play while remaining deterministic.
@@ -5933,19 +5931,29 @@ func _load_city() -> void:
 	else:
 		_set_status("City recovered from backup" if recovered_backup else "City loaded")
 
+func _tigress_count_family(prefix: String) -> int:
+	var total := 0
+	for entry in placed_items:
+		if str(entry.get("kind", "")).begins_with(prefix):
+			total += 1
+	return total
+
+
 func _tigress_metrics() -> Dictionary:
+	var road_count := _count_kind("road") + _count_kind("road_2lane") + _count_kind("road_4lane") + _count_kind("dirt_road")
+	var commercial_count := _tigress_count_family("commercial") + _count_kind("mall") + _count_kind("hotel") + _count_kind("skyscraper")
 	return {
-		"homes": _count_kind("residential"),
-		"roads": _count_kind("road"),
+		"homes": _tigress_count_family("residential"),
+		"roads": road_count,
 		"population": population,
-		"shops": _count_kind("commercial"),
+		"shops": commercial_count,
 		"happiness": city_happiness,
 		"power_coverage": power_coverage,
 		"water_coverage": water_coverage,
 		"sewer_coverage": sewer_coverage,
 		"clinics": _count_kind("clinic"),
 		"schools": _count_kind("school"),
-		"factories": _count_kind("industrial"),
+		"factories": _tigress_count_family("industrial"),
 		"jobs": jobs_available,
 		"employment": employment_coverage,
 		"income": income_per_minute - expenses_per_minute,
@@ -5958,10 +5966,10 @@ func _tigress_metrics() -> Dictionary:
 		"freight_deliveries": freight_deliveries,
 		"rail": _count_kind("rail"),
 		"harbors": _count_kind("harbor"),
-		"parks": _count_kind("park"),
+		"parks": _tigress_count_family("park"),
 		"trees": _count_kind("tree"),
 		"waste_facilities": _count_kind("waste"),
-		"power_facilities": _count_kind("power"),
+		"power_facilities": _count_kind("power") + _count_kind("solar_plant"),
 		"airports": _count_kind("airport"),
 		"universities": _count_kind("university"),
 		"skyscrapers": _count_kind("skyscraper")
