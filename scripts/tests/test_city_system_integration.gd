@@ -20,6 +20,7 @@ func _run() -> void:
 	_test_military_base_supply_and_aircraft(state)
 	_test_airport_end_to_end(state)
 	_test_catalogue_and_save_round_trip(state)
+	_test_central_treasury_ledger(state)
 	if _failed:
 		push_error("CITY_SYSTEM_INTEGRATION_TESTS: FAIL")
 	else:
@@ -108,3 +109,16 @@ func _test_catalogue_and_save_round_trip(source: Dictionary) -> void:
 	state = Integration.add_military_base(state, "SAVE-BASE", ["coast_guard"])
 	var restored := Integration.sanitize_state(state)
 	_expect(restored.transit.buses.size() == 1 and restored.military.bases.size() == 1, "unified systems state must survive save/load sanitization")
+
+func _test_central_treasury_ledger(source: Dictionary) -> void:
+	var state := Integration.create_state(1000)
+	state = Integration.post_transaction(state, "test_system", "sales", 500, 0)
+	_expect(state.treasury == 1500, "every system income must be credited to the central treasury")
+	state = Integration.post_transaction(state, "test_system", "maintenance", 0, 300)
+	_expect(state.treasury == 1200, "approved system expenses must debit the central treasury")
+	_expect(state.total_income == 500 and state.total_expenses == 300, "central finance totals must retain gross income and expenses")
+	_expect(state.finance_ledger.size() == 2, "every income and expense must create an auditable ledger entry")
+	var blocked := Integration.post_transaction(state, "test_system", "overspend", 0, 99999)
+	_expect(blocked.treasury == state.treasury, "expenses above available treasury must be rejected")
+	var audit := Integration.get_finance_audit(state)
+	_expect(audit.ledger.size() == 2 and audit.treasury == 1200, "finance audit must expose central balance and transaction history")
