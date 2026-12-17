@@ -24,16 +24,14 @@ static func analyze(metrics: Dictionary) -> Array[Dictionary]:
 	_add_threshold(alerts, "water", "Water shortage", "Add water capacity and connect the water network.", water, 80, 98, "Water coverage")
 	_add_threshold(alerts, "sewer", "Sanitation shortage", "Expand sewer infrastructure and network connections.", sewer, 80, 96, "Sewer coverage")
 	_add_threshold(alerts, "happiness", "Citizen happiness is low", "Review taxes, services, pollution and neighbourhood quality.", happiness, 55, 94, "Happiness")
-	if population >= 20 and clinics == 0:
-		_add(alerts, "health", "Healthcare is missing", "Build a clinic or hospital for your residents.", 91, "Healthcare")
-	if population >= 30 and schools == 0:
-		_add(alerts, "education", "Education capacity is missing", "Build a school near residential districts.", 76, "Education")
-	if population >= 20 and police == 0:
-		_add(alerts, "police", "Police coverage is missing", "Build a police station to protect residents.", 88, "Public safety")
-	if population >= 20 and fire_stations == 0:
-		_add(alerts, "fire", "Fire response is missing", "Build a fire station for emergency response.", 86, "Fire response")
-	if population >= 20 and waste == 0:
-		_add(alerts, "waste", "Waste service is missing", "Build a waste-management facility.", 83, "Waste")
+	if population >= 20:
+		_add_threshold(alerts, "health", "Healthcare coverage is low", "Build or upgrade clinics and hospitals, then connect them to residential roads.", int(metrics.get("health_coverage", 100)), 80, 91, "Healthcare coverage")
+	if population >= 30:
+		_add_threshold(alerts, "education", "Education coverage is low", "Build or upgrade schools near residential districts.", int(metrics.get("education_coverage", 100)), 80, 76, "Education coverage")
+	if population >= 20:
+		_add_threshold(alerts, "police", "Police coverage is low", "Build or upgrade police stations to protect residents.", int(metrics.get("police_coverage", 100)), 80, 88, "Police coverage")
+		_add_threshold(alerts, "fire", "Fire response coverage is low", "Build or upgrade fire stations for emergency response.", int(metrics.get("fire_coverage", 100)), 80, 86, "Fire response coverage")
+		_add_threshold(alerts, "waste", "Waste service coverage is low", "Build or upgrade waste-management facilities.", int(metrics.get("waste_coverage", 100)), 80, 83, "Waste coverage")
 	if population >= 20 and employment < 50:
 		_add(alerts, "employment", "Employment is insufficient", "Add commercial or industrial jobs and connect workers.", 82, "Employment")
 	elif population >= 20 and jobs < int(ceil(float(population) * 0.25)):
