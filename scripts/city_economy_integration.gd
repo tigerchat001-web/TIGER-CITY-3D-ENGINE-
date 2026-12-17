@@ -10,6 +10,9 @@ const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
 static func create_state(starting_treasury: int = 100000) -> Dictionary:
 	return {
 		"treasury": maxi(0, starting_treasury),
+		"finance_ledger": [],
+		"total_income": 0,
+		"total_expenses": 0,
 		"transit": {"buses": [], "routes": [], "fare_revenue": 0, "operating_cost": 0},
 		"port": Port.create_state(),
 		"trade": {"imports": 0, "exports": 0, "import_cost": 0, "export_revenue": 0, "stock": {}},
@@ -22,6 +25,9 @@ static func sanitize_state(source: Variant) -> Dictionary:
 	if typeof(source) != TYPE_DICTIONARY:
 		return state
 	state.treasury = maxi(0, int(source.get("treasury", state.treasury)))
+	state.finance_ledger = source.get("finance_ledger", []).duplicate(true) if source.get("finance_ledger", []) is Array else []
+	state.total_income = maxi(0, int(source.get("total_income", 0)))
+	state.total_expenses = maxi(0, int(source.get("total_expenses", 0)))
 	for key in ["transit", "trade", "military", "airport"]:
 		if typeof(source.get(key, {})) == TYPE_DICTIONARY:
 			state[key] = source[key].duplicate(true)
@@ -36,6 +42,27 @@ static func sanitize_state(source: Variant) -> Dictionary:
 		if typeof(state.airport.get(key, [])) != TYPE_ARRAY:
 			state.airport[key] = []
 	return state
+
+
+static func post_transaction(source: Dictionary, system: String, category: String, income: int = 0, expense: int = 0) -> Dictionary:
+	var state := sanitize_state(source)
+	if system.strip_edges().is_empty() or category.strip_edges().is_empty() or income < 0 or expense < 0 or int(state.treasury) + income < expense:
+		return state
+	var before := int(state.treasury)
+	state.treasury = before + income - expense
+	state.total_income += income
+	state.total_expenses += expense
+	if income > 0:
+		state.finance_ledger.append({"system": system, "category": category, "type": "income", "amount": income, "balance_after": before + income})
+	if expense > 0:
+		state.finance_ledger.append({"system": system, "category": category, "type": "expense", "amount": expense, "balance_after": before + income - expense})
+	if state.finance_ledger.size() > 500:
+		state.finance_ledger = state.finance_ledger.slice(state.finance_ledger.size() - 500)
+	return state
+
+static func get_finance_audit(source: Dictionary) -> Dictionary:
+	var state := sanitize_state(source)
+	return {"treasury": int(state.treasury), "total_income": int(state.total_income), "total_expenses": int(state.total_expenses), "ledger": state.finance_ledger.duplicate(true)}
 
 static func add_bus(source: Dictionary, bus_id: String, capacity: int = 40, fare: int = 3, route_id: int = 0) -> Dictionary:
 	var state := sanitize_state(source)
@@ -82,7 +109,7 @@ static func serve_bus(source: Dictionary, bus_id: String, waiting: int, alightin
 		state.transit.buses[i] = bus
 		state.transit.fare_revenue += revenue
 		state.transit.operating_cost += cost
-		state.treasury += revenue - cost
+		state = post_transaction(state, "bus_transit", "fares_and_operations", revenue, cost)
 		return state
 	return state
 
@@ -93,7 +120,7 @@ static func port_import(source: Dictionary, item: String, quantity: int, unit_co
 	var total := quantity * unit_cost
 	if int(state.treasury) < total:
 		return state
-	state.treasury -= total
+	state = post_transaction(state, "port_trade", "imports", 0, total)
 	state.trade.imports += quantity
 	state.trade.import_cost += total
 	state.trade.stock[item] = int(state.trade.stock.get(item, 0)) + quantity
@@ -110,7 +137,7 @@ static func port_export(source: Dictionary, item: String, quantity: int, unit_pr
 	state.trade.stock[item] = available - quantity
 	state.trade.exports += quantity
 	state.trade.export_revenue += total
-	state.treasury += total
+	state = post_transaction(state, "port_trade", "exports", total, 0)
 	return state
 
 static func add_military_base(source: Dictionary, base_id: String, port_facilities: Array[String] = []) -> Dictionary:
@@ -145,7 +172,7 @@ static func enlist_military_asset(source: Dictionary, base_id: String, asset_kin
 			break
 	if base_index < 0:
 		return state
-	state.treasury -= purchase_cost
+	state = post_transaction(state, "military", "asset_procurement", 0, purchase_cost)
 	state.military.personnel += personnel
 	state.military.fuel += fuel
 	state.military.spares += spares
@@ -163,7 +190,7 @@ static func set_military_budget(source: Dictionary, amount: int) -> Dictionary:
 	var state := sanitize_state(source)
 	if amount < 0 or int(state.treasury) < amount:
 		return state
-	state.treasury -= amount
+	state = post_transaction(state, "military", "budget_allocation", 0, amount)
 	state.military.budget += amount
 	return state
 
@@ -180,7 +207,7 @@ static func consume_military_supply(source: Dictionary, fuel: int, spares: int, 
 	state.military.personnel -= personnel
 	state.military.budget -= covered
 	state.military.upkeep += upkeep
-	state.treasury -= maxi(0, upkeep - covered)
+	state = post_transaction(state, "military", "personnel_and_upkeep", 0, maxi(0, upkeep - covered))
 	return state
 
 static func add_airport_infrastructure(source: Dictionary, runways: int, taxiways: int, terminals: int, gates: int, staff: int, fuel: int) -> Dictionary:
@@ -235,7 +262,7 @@ static func schedule_flight(source: Dictionary, aircraft_kind: String, passenger
 	state.airport.revenue += revenue
 	state.airport.operating_cost += operating_cost
 	state.airport.flights.append({"aircraft": aircraft_kind, "passengers": passengers, "cargo": cargo, "revenue": revenue, "cost": operating_cost})
-	state.treasury += net
+	state = post_transaction(state, "airport", "flight_operations", revenue, operating_cost)
 	return state
 
 static func military_catalogue_entries() -> Array:
@@ -253,7 +280,7 @@ static func advance_port_operations(source: Dictionary, delta: float) -> Diction
 	var before_passenger := int(state.port.passenger_revenue)
 	state.port = Port.advance(state.port, delta)
 	var earned := int(state.port.cargo_revenue) - before_cargo + int(state.port.passenger_revenue) - before_passenger
-	state.treasury += earned
+	state = post_transaction(state, "port", "cargo_and_passenger_operations", earned, 0)
 	return state
 
 static func military_port_catalogue_entries() -> Array:
@@ -268,6 +295,8 @@ static func get_financial_summary(source: Dictionary) -> Dictionary:
 	var state := sanitize_state(source)
 	return {
 		"treasury": int(state.treasury),
+		"total_income": int(state.total_income),
+		"total_expenses": int(state.total_expenses),
 		"bus_fares": int(state.transit.fare_revenue),
 		"bus_costs": int(state.transit.operating_cost),
 		"port_cargo_revenue": int(state.port.cargo_revenue),
