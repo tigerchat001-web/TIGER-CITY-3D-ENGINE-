@@ -5342,7 +5342,7 @@ func _update_city_services() -> void:
 	var connected_sewer_homes := _count_connected_homes("sewer", "waste")
 	var water_network_score := 100 if homes == 0 else mini(100, int(float(connected_water_homes) / float(homes) * 100.0))
 	var sewer_network_score := 100 if homes == 0 else mini(100, int(float(connected_sewer_homes) / float(homes) * 100.0))
-	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 260
+	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 160
 	var health_network_score := _count_road_connected_homes(["clinic", "hospital"])
 	var school_capacity := _count_kind("school") * 100
 	var police_capacity := _count_kind("police") * 120
@@ -5943,7 +5943,7 @@ func _tigress_count_family(prefix: String) -> int:
 func _tigress_metrics() -> Dictionary:
 	var road_count := _count_kind("road") + _count_kind("road_2lane") + _count_kind("road_4lane") + _count_kind("dirt_road")
 	var commercial_count := _tigress_count_family("commercial") + _count_kind("mall") + _count_kind("hotel") + _count_kind("skyscraper")
-	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 260
+	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 160
 	var health_network := _count_road_connected_homes(["clinic", "hospital"])
 	var school_capacity := _count_kind("school") * 100
 	var police_capacity := _count_kind("police") * 120
