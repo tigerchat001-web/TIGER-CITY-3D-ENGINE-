@@ -1856,7 +1856,7 @@ func _show_industries_catalogue() -> void:
 			model = Node3D.new()
 			_build_building(model, 4, Color(0.59, 0.61, 0.62), "factory")
 		else:
-			model.scale = Vector3.ONE * 0.34
+			model.scale = Vector3.ONE * float(entry.get("preview_scale", 0.34))
 			_enhance_model_materials(model)
 		thumb_root.add_child(model)
 		var thumb_bounds := _collect_preview_bounds(model)
@@ -2859,8 +2859,9 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 				root.set_meta("ship_kind", kind)
 				root.set_meta("ocean_lane_z", point.z)
 				root.set_meta("water_base_y", root.position.y)
-				root.set_meta("water_hull_length", 16.0)
-				root.set_meta("water_hull_beam", 4.2)
+				var ship_entry := ShipCatalog.get_entry(kind)
+				root.set_meta("water_hull_length", float(ship_entry.get("hull_length", 16.0)))
+				root.set_meta("water_hull_beam", float(ship_entry.get("hull_beam", 4.2)))
 				ships.append(root)
 			elif BuildingCatalog.is_building(kind):
 				if not _build_catalogue_placement_building(root, kind, item_level, assignment_overrides):
