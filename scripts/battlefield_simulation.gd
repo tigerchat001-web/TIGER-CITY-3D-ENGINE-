@@ -4,13 +4,17 @@ const WEAPONS := {
 	"rifle":{"range":24.0,"damage":8,"ammo":30,"reload":1.2},
 	"machine_gun":{"range":32.0,"damage":12,"ammo":80,"reload":1.5},
 	"tank_cannon":{"range":90.0,"damage":48,"ammo":20,"reload":4.0},
-	"anti_armor":{"range":55.0,"damage":36,"ammo":8,"reload":5.0}
+	"anti_armor":{"range":55.0,"damage":36,"ammo":8,"reload":5.0},
+	"unarmed":{"range":0.0,"damage":0,"ammo":0,"reload":999.0}
 }
 const UNIT_TYPES := {
 	"infantry":{"health":100,"speed":3.6,"weapon":"rifle","personnel":4,"fuel":0,"cost":600},
 	"support_squad":{"health":120,"speed":3.0,"weapon":"machine_gun","personnel":5,"fuel":0,"cost":950},
 	"m1a2":{"health":650,"speed":7.0,"weapon":"tank_cannon","personnel":4,"fuel":90,"cost":18000},
-	"anti_armor_team":{"health":90,"speed":3.2,"weapon":"anti_armor","personnel":3,"fuel":0,"cost":1200}
+	"anti_armor_team":{"health":90,"speed":3.2,"weapon":"anti_armor","personnel":3,"fuel":0,"cost":1200},
+	"special_forces":{"health":125,"speed":4.3,"weapon":"machine_gun","personnel":4,"fuel":0,"cost":1600},
+	"apc":{"health":360,"speed":8.2,"weapon":"machine_gun","personnel":8,"fuel":60,"cost":9000},
+	"military_truck":{"health":180,"speed":9.0,"weapon":"unarmed","personnel":2,"fuel":45,"cost":4500}
 }
 const ORDERS := ["move","attack","defend","hold","retreat"]
 
