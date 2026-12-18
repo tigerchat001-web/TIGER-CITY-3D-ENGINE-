@@ -311,6 +311,7 @@ static func airport_schedule_route(source: Dictionary, flight_id: String, aircra
 	state.airport.flight_ops = ops.save_state()
 	state.airport.fuel -= fuel_required
 	state.airport.operating_cost += operating_cost
+	state.airport.flights.append({"id": flight_id, "aircraft_id": aircraft_id, "origin": origin, "destination": destination, "passengers": passengers, "cargo": cargo_units, "state": "taxi_out"})
 	state = post_transaction(state, "airport", "flight_dispatch_and_fuel", 0, operating_cost)
 	return state
 
@@ -326,6 +327,9 @@ static func advance_airport_flights(source: Dictionary, delta: float) -> Diction
 	for flight_id in ops.flights:
 		var flight: Dictionary = ops.flights[flight_id]
 		var economics: Dictionary = flight.get("economics", {})
+		for summary_index in state.airport.flights.size():
+			if str(state.airport.flights[summary_index].get("id", "")) == str(flight_id):
+				state.airport.flights[summary_index].state = str(flight.get("state", ""))
 		if str(flight.get("state", "")) == "complete" and str(previous_states.get(flight_id, "")) != "complete" and not bool(economics.get("revenue_paid", false)):
 			var revenue := maxi(0, int(economics.get("revenue", 0)))
 			economics.revenue_paid = true
