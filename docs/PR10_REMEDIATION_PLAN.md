@@ -59,6 +59,13 @@ This is a stacked remediation branch based on PR #9's exact head. It must close 
 - Resolve repository Actions approval/authorization so workflows can execute. This is a repository/account permission gate, not a code defect; if the connected GitHub permissions cannot approve it, report the exact manual action required rather than pretending it was fixed.
 - Final validation must run on the final PR #10 head SHA and report run IDs, conclusions, artifacts and screenshots.
 
+## Latest diagnosed failure and code correction
+
+- The latest gameplay run failed in the airport route lifecycle integration test. The test invokes the aircraft model-availability guard before the workflow's later full editor import step. The guard relied only on `ResourceLoader.exists`, which can return false for a committed GLB before import metadata exists; this rejected aircraft registration, prevented route dispatch and caused a later unsafe `[0]` array access.
+- Corrected `AviationCatalog.model_is_available` to check the committed `res://` file with `FileAccess.file_exists` as well as the imported resource lookup. Actual scene instantiation remains subject to Godot's resource loader after import.
+- Hardened the route lifecycle regression test to avoid indexing an empty flight list after an earlier assertion fails. Corrected its idempotency expectation: advancing an already completed flight must not credit revenue a second time.
+- These are source-level corrections only. The test has deliberately not been run manually; final validation remains deferred as requested.
+
 ## Required evidence ledger
 
 For each item above, update the table below as work progresses. Allowed statuses: `not_started`, `implementing`, `blocked_external_dependency`, `implemented_unverified`, `verified`.
