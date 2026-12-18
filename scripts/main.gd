@@ -27,6 +27,7 @@ const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
 const CityEconomyIntegration = preload("res://scripts/city_economy_integration.gd")
 const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
+const BattlefieldController = preload("res://scripts/battlefield_3d_controller.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
 const TigressCityNeeds = preload("res://scripts/tigress_city_needs.gd")
 const PLOT_SIZE := 8.0
@@ -65,6 +66,7 @@ const BUILD_COSTS := {
 var money := 25000
 var city_finance_state: Dictionary = {}
 var regional_ai_state: Dictionary = {}
+var battlefield_controller: Node3D
 var population := 0
 var jobs_available := 0
 var employed_citizens := 0
@@ -191,12 +193,37 @@ func _ready() -> void:
 	city_finance_state = CityEconomyIntegration.create_state(money)
 	regional_ai_state = RegionalCityAI.create_region(money)
 	_load_city()
+	_setup_battlefield()
 	_industry_rebuild()
 	_create_trains()
 	_refresh_stats()
 	if is_instance_valid(level_label):
 		level_label.text = "LEVEL %d / %d - XP %d" % [player_level, MAX_LEVEL, player_xp]
 	_show_tigress_mission()
+
+func _setup_battlefield() -> void:
+	battlefield_controller = BattlefieldController.new()
+	battlefield_controller.name = "Battlefield3D"
+	city_items.add_child(battlefield_controller)
+	battlefield_controller.set_resources(money, 80, 500)
+	battlefield_controller.unit_deployed.connect(_on_battlefield_unit_deployed)
+	var saved_battlefield: Variant = {}
+	var save_result: Dictionary = CitySaveStore.read_best(SAVE_PATH, SAVE_BACKUP_PATH)
+	if bool(save_result.get("ok", false)):
+		saved_battlefield = save_result.get("data", {}).get("battlefield_state", {})
+	battlefield_controller.load_state(saved_battlefield if saved_battlefield is Dictionary else {})
+
+func _on_battlefield_unit_deployed(cost: int, personnel: int, fuel: int, unit_id: String) -> void:
+	if not _charge_city_treasury(cost, "military", "battlefield_unit_deployment"):
+		push_warning("Battlefield deployment was rejected by the city treasury: " + unit_id)
+		return
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	city_finance_state.military.personnel = int(city_finance_state.military.get("personnel", 0)) + personnel
+	city_finance_state.military.fuel = int(city_finance_state.military.get("fuel", 0)) + fuel
+	money_label.text = "$%s" % _format_money(money) if is_instance_valid(money_label) else ""
+	battlefield_controller.set_resources(money, 80, 500)
+	_set_status("Military unit deployed: " + unit_id)
 
 func _setup_environment() -> void:
 	var environment := Environment.new()
@@ -5882,6 +5909,7 @@ func _save_city(show_message := true) -> void:
 		"money": money,
 		"city_finance_state": city_finance_state,
 		"regional_ai_state": regional_ai_state,
+		"battlefield_state": battlefield_controller.save_state() if is_instance_valid(battlefield_controller) else {},
 		"population": population,
 		"player_level": player_level,
 		"player_xp": player_xp,
