@@ -145,7 +145,7 @@ jobs:
           fi
           grep -q 'REGIONAL_CITY_AI_TESTS: PASS' "$log_file" || { echo "Regional city AI regression did not report success."; exit 1; }
 
-      - name: Run 3D battlefield deployment, movement, weapon and command regression tests
+      - name: Run 3D battlefield deployment, movement, rival AI, weapon and command regression tests
         run: |
           set -euo pipefail
           log_file="$(mktemp)"
