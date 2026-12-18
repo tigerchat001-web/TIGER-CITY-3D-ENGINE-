@@ -64,8 +64,10 @@ func advance(delta: float) -> void:
 		if str(flight.state) in ["complete", "cancelled"]:
 			continue
 		flight.state_elapsed = float(flight.state_elapsed) + delta
-		var duration := float(flight.state_durations.get(str(flight.state), 0.0))
-		if duration > 0.0 and float(flight.state_elapsed) >= duration:
+		while str(flight.state) not in ["complete", "cancelled"]:
+			var duration := float(flight.state_durations.get(str(flight.state), 0.0))
+			if duration <= 0.0 or float(flight.state_elapsed) < duration:
+				break
 			flight.state_elapsed -= duration
 			var index := STATES.find(str(flight.state))
 			if index >= 0 and index < STATES.size() - 1:
