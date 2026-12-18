@@ -122,17 +122,56 @@ func _create_visual(unit: Dictionary) -> void:
 	root.name = id
 	root.position = Vector3(float(unit.position[0]),float(unit.position[1]),float(unit.position[2]))
 	add_child(root)
-	if str(unit.kind) == "m1a2":
-		var model_path := "res://assets/models/military/vehicles/type_m1a2.glb"
-		if ResourceLoader.exists(model_path):
-			var packed := load(model_path) as PackedScene
-			if packed != null:
-				var model := packed.instantiate()
+	var model_paths := {
+		"infantry":"res://assets/models/military/personnel/modern_infantry_soldier.glb",
+		"special_forces":"res://assets/models/military/personnel/special_forces_soldier.glb",
+		"support_squad":"res://assets/models/military/personnel/special_forces_soldier.glb",
+		"anti_armor_team":"res://assets/models/military/personnel/modern_infantry_soldier.glb",
+		"m1a2":"res://assets/models/military/vehicles/type_m1a2.glb",
+		"apc":"res://assets/models/military/vehicles/armored_personnel_carrier.glb",
+		"military_truck":"res://assets/models/military/vehicles/military_transport_truck.glb"
+	}
+	var kind := str(unit.kind)
+	var model_path := str(model_paths.get(kind, ""))
+	var loaded_model := false
+	if model_path != "" and ResourceLoader.exists(model_path):
+		var packed := load(model_path) as PackedScene
+		if packed != null:
+			var copies := 3 if kind == "support_squad" else 1
+			for index in range(copies):
+				var model := packed.instantiate() as Node3D
+				if model == null:
+					continue
 				root.add_child(model)
-				model.scale = Vector3.ONE * 0.8
-	if root.get_child_count() == 0:
-		_create_procedural_unit(root,str(unit.kind),str(unit.owner))
+				var target_height := 1.85 if kind in ["infantry", "special_forces", "support_squad", "anti_armor_team"] else (2.9 if kind == "military_truck" else 2.65)
+				_fit_imported_unit_model(model, target_height)
+				if copies > 1:
+					model.position += Vector3(float(index % 2) * 1.15 - 0.55, 0.0, float(index / 2) * 0.9 - 0.35)
+			loaded_model = root.get_child_count() > 0
+	if not loaded_model:
+		_create_procedural_unit(root,kind,str(unit.owner))
 	unit_nodes[id] = root
+
+func _fit_imported_unit_model(model: Node3D, target_height: float) -> void:
+	var bounds := AABB()
+	var has_bounds := false
+	var pending: Array[Node] = [model]
+	while not pending.is_empty():
+		var current: Node = pending.pop_back()
+		if current is MeshInstance3D:
+			var mesh_node := current as MeshInstance3D
+			if mesh_node.mesh != null:
+				var relative := model.global_transform.affine_inverse() * mesh_node.global_transform
+				var local_bounds: AABB = relative * mesh_node.mesh.get_aabb()
+				bounds = local_bounds if not has_bounds else bounds.merge(local_bounds)
+				has_bounds = true
+		for child in current.get_children():
+			pending.append(child)
+	if not has_bounds or bounds.size.y < 0.001:
+		return
+	var scale_factor := target_height / bounds.size.y
+	model.scale = Vector3.ONE * scale_factor
+	model.position = Vector3(-bounds.get_center().x * scale_factor, -bounds.position.y * scale_factor, -bounds.get_center().z * scale_factor)
 
 func _create_procedural_unit(root: Node3D, kind: String, owner: String) -> void:
 	var friendly := owner == "player"
@@ -201,8 +240,8 @@ func _build_command_panel() -> void:
 	add_child(_ui)
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	panel.position = Vector2(-350,-205)
-	panel.size = Vector2(335,190)
+	panel.position = Vector2(-365,-255)
+	panel.size = Vector2(350,240)
 	_ui.add_child(panel)
 	var column := VBoxContainer.new()
 	panel.add_child(column)
@@ -225,6 +264,11 @@ func _build_command_panel() -> void:
 	var row4 := HBoxContainer.new()
 	column.add_child(row4)
 	_add_button(row4,"RIVAL PATROL",spawn_rival_patrol)
+	var row5 := HBoxContainer.new()
+	column.add_child(row5)
+	_add_button(row5,"SPECIAL FORCES",func(): deploy("special_forces","player",Vector3(-18,0,-24)))
+	_add_button(row5,"DEPLOY APC",func(): deploy("apc","player",Vector3(-18,0,-30)))
+	_add_button(row5,"SUPPLY TRUCK",func(): deploy("military_truck","player",Vector3(-18,0,-36)))
 	var status := Label.new()
 	status.name = "BattleStatus"
 	column.add_child(status)
