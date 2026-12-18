@@ -43,6 +43,15 @@ func deploy(kind: String, owner: String = "player", position: Vector3 = Vector3.
 	_refresh_panel()
 	return true
 
+func spawn_rival_patrol() -> void:
+	var result := Simulation.deploy_unit(state,"northfield","support_squad",Vector3(18,0,-18),999999,{"personnel":999999,"fuel":999999})
+	if bool(result.ok):
+		state = result.state
+		var enemy_id := str(result.unit_id)
+		_create_visual(Simulation.get_unit(state,enemy_id))
+		# Rival AI patrol follows a defend order until a player unit enters range.
+		_refresh_panel()
+
 func issue_selected_order(order: String, destination: Vector3 = Vector3.ZERO, target_id: String = "") -> void:
 	if selected_unit_id.is_empty():
 		return
@@ -183,6 +192,9 @@ func _build_command_panel() -> void:
 	column.add_child(row3)
 	_add_button(row3,"MOVE NORTH",func(): issue_selected_order("move",Vector3(0,0,-45)))
 	_add_button(row3,"ATTACK ENEMY",_order_attack_nearest)
+	var row4 := HBoxContainer.new()
+	column.add_child(row4)
+	_add_button(row4,"RIVAL PATROL",spawn_rival_patrol)
 	var status := Label.new()
 	status.name = "BattleStatus"
 	column.add_child(status)
