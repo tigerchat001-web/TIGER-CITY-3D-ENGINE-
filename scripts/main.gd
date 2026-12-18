@@ -1990,7 +1990,8 @@ func _on_military_catalogue_entry_selected(kind: String) -> void:
 			_set_status("Battlefield command system is unavailable.")
 			return
 		var unit_kind := str(entry.get("unit_kind", ""))
-		var battlefield_state: Dictionary = battlefield_controller.get("state") as Dictionary
+		var battlefield_state_value: Variant = battlefield_controller.get("state")
+		var battlefield_state: Dictionary = battlefield_state_value if battlefield_state_value is Dictionary else {}
 		var units: Array = battlefield_state.get("units", [])
 		var spawn_index := units.size()
 		var spawn := Vector3(-28.0 + float(spawn_index % 4) * 5.0, 0.0, -24.0 + float(spawn_index / 4) * 5.0)
