@@ -71,6 +71,7 @@ func select_next_unit() -> void:
 		selected_unit_id = active[(index+1)%active.size()]
 	_refresh_panel()
 
+func _process(delta: float) -> void:
 	_ai_elapsed += delta
 	if _ai_elapsed >= 0.75:
 		_ai_elapsed = 0.0
