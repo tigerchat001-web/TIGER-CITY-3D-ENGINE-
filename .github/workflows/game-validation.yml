@@ -520,7 +520,7 @@ jobs:
               git push origin "HEAD:${branch}"
             fi
           else
-            git reset
+            echo "Pull request validation: extracted assets were audited without staging or changing the branch."
           fi
 
       - name: Upload visual audit evidence and machine report
