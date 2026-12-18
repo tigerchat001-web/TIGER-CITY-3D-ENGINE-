@@ -1,0 +1,26 @@
+extends SceneTree
+
+const FlightOperations = preload("res://scripts/aviation_flight_operations.gd")
+
+func _initialize() -> void:
+	var ops := FlightOperations.new()
+	assert(ops.register_airport("DAR", 2, 2, 4))
+	assert(ops.register_airport("MWZ", 1, 1, 2))
+	assert(not ops.register_airport("DAR", 1, 1, 1))
+	assert(not ops.register_airport("BAD", 0, 1, 1))
+	assert(ops.register_aircraft("plane-01", "aircraft_passenger_turboprop", "DAR"))
+	assert(not ops.register_aircraft("plane-01", "aircraft_passenger_turboprop", "DAR"))
+	assert(not ops.schedule_route("bad-origin", "plane-01", "XXX", "MWZ", 10, 0))
+	assert(not ops.schedule_route("bad-range", "plane-01", "DAR", "MWZ", 10, 0, 1501.0))
+	assert(ops.schedule_route("flight-01", "plane-01", "DAR", "MWZ", 60, 2, 1200.0))
+	assert(not ops.schedule_route("flight-02", "plane-01", "DAR", "MWZ", 10, 0))
+	ops.advance(66.0)
+	assert(str(ops.get_flight("flight-01").state) == "complete")
+	assert(str(ops.aircraft["plane-01"].airport) == "MWZ")
+	assert(str(ops.aircraft["plane-01"].state) == "parked")
+	var restored := FlightOperations.new()
+	assert(restored.load_state(ops.save_state()))
+	assert(str(restored.get_flight("flight-01").state) == "complete")
+	assert(not restored.load_state({"airports": [], "aircraft": {}, "flights": {}}))
+	print("AVIATION_FLIGHT_OPERATIONS_TESTS_PASSED")
+	quit()
