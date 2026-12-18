@@ -22,23 +22,28 @@ This is a stacked remediation branch based on PR #9's exact head. It must close 
 - If the approved reference image or required source asset is unavailable in the repository/workspace, record that dependency explicitly; do not fabricate a matching model or claim completion.
 
 ### 2. Aviation vertical slice
-- [x] Correct all 11 catalogue model paths to the committed passenger (air-001..004), cargo (car-001..002) and military (mil-001..004 plus the dedicated attack-helicopter GLB) assets. Each path is distinct and points to an existing repository asset according to the commit tree; this is implementation evidence, not an import/runtime pass.
-- [x] Strengthen the aviation catalogue regression test to assert that each catalogue model resource exists and is reported available.
-- [ ] Confirm all model imports, licenses, unique thumbnails/previews and runtime instantiation in the final validation pass.
+- [x] Correct all 11 catalogue model paths to committed passenger, cargo and military GLBs; all paths are distinct and present in the repository tree.
+- [x] Strengthen catalogue regression assertions to require actual resource paths.
+- [x] Add `aviation_flight_operations.gd`: airport registration, aircraft registration, origin/destination validation, passenger/cargo capacity, range, flight phases, and save/load.
+- [x] Connect flight state to central treasury: dispatch costs are debited and completed-flight revenue is credited once.
+- [ ] Wire the flight service into the actual 3D airport scene, aircraft placement/movement, UI, passenger/cargo demand and military airbase logistics.
+- [ ] Validate GLB import, provenance, thumbnails, previews and runtime flight visuals in the final pass.
 - Add airport infrastructure prerequisites: runway, taxiway, apron/stands, terminal, hangar, fuel and control tower.
 - Implement airport-to-airport route validation and aircraft states for taxi, takeoff, cruise, approach, landing and parking.
 - Connect passenger/cargo demand, fares/contracts, fuel, maintenance, manufacturing inventory and military non-combat aviation to the central treasury.
 - Persist aircraft, routes, factory orders and inventories in city saves. No aircraft may be shown as available until its dedicated model imports and loads.
 
 ### 3. Connected utility/service simulation
-- Replace proximity-only service overlays with connected network coverage and capacity checks.
-- Model network connectivity, production, consumption, capacity, outages and coverage for power and water; connect service buildings to the relevant road/network access.
-- Preserve old save compatibility and clearly distinguish indicative proximity from actual service coverage.
+- [x] Existing code already performs flood-fill connectivity for power lines, water pipes and sewer lines, and road-connected coverage for health and transit. Do not replace this working foundation.
+- [ ] Complete supply/demand capacity per connected component, transformer/pump throughput, outages, maintenance and recovery.
+- [ ] Connect service buildings to road access and validate disconnected islands, loops, save/load and mobile performance.
+- [ ] Ensure map overlays and service percentages use the same authoritative network calculation.
 
 ### 4. Rail operations
-- Complete block occupancy, signal aspects, switch selection/control, station stopping, multi-train dispatch/timetables and freight handling.
-- Prevent conflicting train occupancy and unsafe movement; persist operational state where required.
-- Capture visual evidence for track alignment, signals, switches, station stops and train spacing.
+- [x] Existing code includes block occupancy, red/green signal decisions, switch routing, station dwell and timetable staggering; main.gd calls the block, switch, signal and dwell helpers.
+- [ ] Audit and close remaining edge cases: opposing-direction conflicts, junction reservation/deadlock recovery, multi-train headway under save/load and derailment prevention.
+- [ ] Implement freight origin/destination, cargo capacity, loading/unloading and treasury/industry settlement.
+- [ ] Capture final visual evidence for track alignment, signals, switches, station stops and train spacing.
 
 ### 5. Catalogue-wide 3D asset audit
 - Audit all 76 building catalogue entries, recording catalogue ID, intended model, source/license, scene/resource path, unique thumbnail and 3D preview.
@@ -62,11 +67,11 @@ For each item above, update the table below as work progresses. Allowed statuses
 
 | Area | Status | Required evidence |
 |---|---|---|
-| TIGRESS rig and animation | not_started | Licensed canonical model, import log, rig/animation runtime capture |
-| Aviation catalogue path repair | implemented_unverified | 11 unique catalogue entries now point to committed GLBs; strengthened resource-existence regression assertions; final import/runtime validation deferred |
-| Connected utilities | not_started | Network graph implementation, save compatibility, coverage tests and screenshot |
-| Rail dispatch and safety | not_started | Block/signal/switch implementation, regression tests and screenshot |
-| 76-entry asset catalogue | not_started | Complete mapping, unique previews, import checkpoint and visual audit |
+| TIGRESS rig and animation | blocked_external_dependency | Canonical reference image not present in current repo/library search; cannot create a matching character without the approved reference |
+| Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; final import/runtime validation deferred |
+| Utility capacity/outage simulation | implementing | Existing connected flood-fill coverage is present; capacity, outages and recovery remain |
+| Rail edge cases and freight operations | implementing | Existing block/signal/switch/dwell/timetable code is wired; freight and adversarial safety validation remain |
+| 76-entry asset catalogue | implementing | Registry has 76 entries but only 39 non-empty source paths and 37 unique paths; one university GLB is assigned three times; 76 registry entries are NOT_VERIFIED. Audit script added. |
 | Android release readiness | not_started | APK artifact, landscape QA, device evidence or explicit external blocker |
 | CI authorization | blocked_external_dependency | Successful workflow dispatch on final head SHA |
 
