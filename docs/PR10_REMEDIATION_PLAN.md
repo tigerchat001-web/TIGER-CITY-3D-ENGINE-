@@ -22,7 +22,9 @@ This is a stacked remediation branch based on PR #9's exact head. It must close 
 - If the approved reference image or required source asset is unavailable in the repository/workspace, record that dependency explicitly; do not fabricate a matching model or claim completion.
 
 ### 2. Aviation vertical slice
-- Replace planned-only aircraft catalogue paths with nine individually sourced, licensed aircraft GLBs and unique thumbnails/previews.
+- [x] Correct all 11 catalogue model paths to the committed passenger (air-001..004), cargo (car-001..002) and military (mil-001..004 plus the dedicated attack-helicopter GLB) assets. Each path is distinct and points to an existing repository asset according to the commit tree; this is implementation evidence, not an import/runtime pass.
+- [x] Strengthen the aviation catalogue regression test to assert that each catalogue model resource exists and is reported available.
+- [ ] Confirm all model imports, licenses, unique thumbnails/previews and runtime instantiation in the final validation pass.
 - Add airport infrastructure prerequisites: runway, taxiway, apron/stands, terminal, hangar, fuel and control tower.
 - Implement airport-to-airport route validation and aircraft states for taxi, takeoff, cruise, approach, landing and parking.
 - Connect passenger/cargo demand, fares/contracts, fuel, maintenance, manufacturing inventory and military non-combat aviation to the central treasury.
