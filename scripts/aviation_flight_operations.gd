@@ -1,7 +1,7 @@
 extends RefCounted
 ## Saveable passenger/cargo flight lifecycle. Uses real catalogue resources only.
 const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
-const STATES := ["parked", "taxi_out", "takeoff", "cruise", "approach", "landing", "taxi_in"]
+const STATES := ["parked", "taxi_out", "takeoff", "cruise", "approach", "landing", "taxi_in", "complete"]
 
 var airports: Dictionary = {}
 var aircraft: Dictionary = {}
@@ -25,7 +25,7 @@ func register_aircraft(aircraft_id: String, aircraft_kind: String, home_airport:
 	aircraft[aircraft_id] = {"kind": aircraft_kind, "airport": home_airport, "state": "parked", "flight_id": ""}
 	return true
 
-func schedule_route(flight_id: String, aircraft_id: String, origin: String, destination: String, passengers: int, cargo_units: int) -> bool:
+func schedule_route(flight_id: String, aircraft_id: String, origin: String, destination: String, passengers: int, cargo_units: int, distance_km: float = 0.0) -> bool:
 	if flight_id.strip_edges().is_empty() or flights.has(flight_id) or not aircraft.has(aircraft_id):
 		return false
 	if origin == destination or not airports.has(origin) or not airports.has(destination):
@@ -36,7 +36,7 @@ func schedule_route(flight_id: String, aircraft_id: String, origin: String, dest
 	var entry := AviationCatalog.get_entry(str(plane.kind))
 	if entry.is_empty() or not AviationCatalog.model_is_available(str(plane.kind)):
 		return false
-	if passengers < 0 or cargo_units < 0 or passengers > int(entry.capacity) or cargo_units > int(entry.get("cargo_capacity", 0)):
+	if passengers < 0 or cargo_units < 0 or distance_km < 0.0 or passengers > int(entry.capacity) or cargo_units > int(entry.get("cargo_capacity", 0)) or (distance_km > 0.0 and distance_km > float(entry.range_km)):
 		return false
 	var active_origin := 0
 	for flight in flights.values():
@@ -47,7 +47,7 @@ func schedule_route(flight_id: String, aircraft_id: String, origin: String, dest
 	flights[flight_id] = {
 		"aircraft_id": aircraft_id, "aircraft_kind": plane.kind,
 		"origin": origin, "destination": destination,
-		"passengers": passengers, "cargo": cargo_units,
+		"passengers": passengers, "cargo": cargo_units, "distance_km": distance_km,
 		"state": "taxi_out", "state_elapsed": 0.0,
 		"state_durations": {"taxi_out": 8.0, "takeoff": 6.0, "cruise": 30.0, "approach": 8.0, "landing": 6.0, "taxi_in": 8.0}
 	}
@@ -70,8 +70,7 @@ func advance(delta: float) -> void:
 			var index := STATES.find(str(flight.state))
 			if index >= 0 and index < STATES.size() - 1:
 				flight.state = STATES[index + 1]
-			if str(flight.state) == "parked":
-				flight.state = "complete"
+			if str(flight.state) == "complete":
 				var plane: Dictionary = aircraft.get(str(flight.aircraft_id), {})
 				if not plane.is_empty():
 					plane.state = "parked"
