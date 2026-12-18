@@ -1,6 +1,8 @@
 extends SceneTree
 
 const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
+const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
+const ShipCatalog = preload("res://scripts/ship_catalog.gd")
 const REQUIRED_MODELS := {
 	"military_infantry":"assets/models/military/personnel/modern_infantry_soldier.glb",
 	"military_special_forces":"assets/models/military/personnel/special_forces_soldier.glb",
@@ -52,6 +54,12 @@ func _run() -> void:
 		_expect(meshes > 0, "model contains no MeshInstance3D: " + resource_path)
 		print("MILITARY_ASSET_MODEL_OK kind=", kind, " meshes=", meshes, " path=", model_path)
 		instance.free()
+	var fighter := AviationCatalog.get_entry("aircraft_military_fighter_jet")
+	_expect(not fighter.is_empty() and str(fighter.get("model", "")) == str(REQUIRED_MODELS["military_fighter_jet"]), "fighter jet must be registered in aviation manufacturing catalogue")
+	var helicopter := AviationCatalog.get_entry("aircraft_military_attack_helicopter")
+	_expect(not helicopter.is_empty() and str(helicopter.get("model", "")) == str(REQUIRED_MODELS["military_attack_helicopter"]), "attack helicopter must be registered in aviation manufacturing catalogue")
+	var frigate := ShipCatalog.get_entry("ship_military_frigate")
+	_expect(not frigate.is_empty() and str(frigate.get("model", "")) == str(REQUIRED_MODELS["military_frigate"]), "frigate must be registered in the ship catalogue")
 	_expect(FileAccess.file_exists("res://assets/models/military/ASSET_SOURCES.md"), "asset source and license register is missing")
 	if failed:
 		push_error("MILITARY_ASSET_CATALOG_TESTS: FAIL")
