@@ -63,7 +63,7 @@ For each item above, update the table below as work progresses. Allowed statuses
 | Area | Status | Required evidence |
 |---|---|---|
 | TIGRESS rig and animation | not_started | Licensed canonical model, import log, rig/animation runtime capture |
-| Aviation models and flight vertical slice | not_started | Nine distinct GLBs, airport scenes, route/flight tests, runtime capture |
+| Aviation catalogue path repair | implemented_unverified | 11 unique catalogue entries now point to committed GLBs; strengthened resource-existence regression assertions; final import/runtime validation deferred |
 | Connected utilities | not_started | Network graph implementation, save compatibility, coverage tests and screenshot |
 | Rail dispatch and safety | not_started | Block/signal/switch implementation, regression tests and screenshot |
 | 76-entry asset catalogue | not_started | Complete mapping, unique previews, import checkpoint and visual audit |
