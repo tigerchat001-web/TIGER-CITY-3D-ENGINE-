@@ -272,16 +272,16 @@ const ASSIGNMENTS := {
   "education_secondary": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/civic/university.glb",
+    "source_path": "res://assets/models/real_city/civic/school.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
+    "reason": "Dedicated civic school GLB candidate; visual identity and runtime manifestation still require validation."
   },
   "education_college": {
-    "source_type": "glb",
-    "builder": "glb",
-    "source_path": "res://assets/models/real_city/civic/university.glb",
+    "source_type": "legacy_builder",
+    "builder": "procedural_fallback",
+    "source_path": "",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
+    "reason": "No distinct college-specific model is currently assigned; do not reuse the university model as a duplicate."
   },
   "university": {
     "source_type": "glb",
@@ -326,18 +326,18 @@ const ASSIGNMENTS := {
     "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
   },
   "transport_airport": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/aviation/buildings/bld-002.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "International passenger terminal asset; CC0-1.0 provenance is recorded in assets/aviation/manifest.json. Import and in-game fit remain unverified."
   },
   "airport": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/aviation/buildings/bld-001.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Domestic passenger terminal asset; CC0-1.0 provenance is recorded in assets/aviation/manifest.json. Import and in-game fit remain unverified."
   },
   "harbor": {
     "source_type": "procedural",
@@ -520,11 +520,11 @@ const ASSIGNMENTS := {
     "reason": "Dedicated maritime builder; source model assignment remains unverified."
   },
   "port_lighthouse": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/coastal_assets/TIGER_CITY_3D_Assets/Waterfront/Lighthouse/lighthouse.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Dedicated lighthouse GLB exists; import, licensing record and in-game manifestation still require verification."
   },
   "port_fish_market": {
     "source_type": "procedural",
