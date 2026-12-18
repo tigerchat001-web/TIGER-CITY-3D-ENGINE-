@@ -17,6 +17,8 @@ func _test_catalogue_has_unique_aircraft_and_models() -> void:
 	for entry in AviationCatalog.entries():
 		assert(not kinds.has(entry.kind), "aircraft kind must be unique")
 		assert(not models.has(entry.model), "each aircraft must reserve a distinct model path")
+		assert(ResourceLoader.exists("res://" + str(entry.model)), "catalogue model asset must exist: " + str(entry.model))
+		assert(AviationCatalog.model_is_available(str(entry.kind)), "aircraft must be available only when its dedicated model exists")
 		kinds[entry.kind] = true
 		models[entry.model] = true
 	assert(AviationCatalog.entries_for_category("passenger").size() == 4)
