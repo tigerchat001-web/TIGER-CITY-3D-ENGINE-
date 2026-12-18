@@ -145,6 +145,17 @@ jobs:
           fi
           grep -q 'REGIONAL_CITY_AI_TESTS: PASS' "$log_file" || { echo "Regional city AI regression did not report success."; exit 1; }
 
+      - name: Run 3D battlefield deployment, movement, weapon and command regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_battlefield_simulation.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|BATTLEFIELD TEST FAILED|BATTLEFIELD_TESTS: FAIL' "$log_file"; then
+            echo "Battlefield regression reported an error."
+            exit 1
+          fi
+          grep -q 'BATTLEFIELD_TESTS: PASS' "$log_file" || { echo "Battlefield regression did not report success."; exit 1; }
+
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
 
