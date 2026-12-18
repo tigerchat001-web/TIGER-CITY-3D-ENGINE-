@@ -1917,7 +1917,7 @@ func _show_military_catalogue() -> void:
 	catalogue.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	build_scroll.add_child(catalogue)
 	var intro := Label.new()
-	intro.text = "MILITARY VEHICLE DEPOT • 7 IMPORTED 3D MODELS\\nChoose a vehicle to inspect its live 3D preview, then tap an owned plot to deploy it at your base."
+	intro.text = "MILITARY ASSET DEPOT • 17 MODEL ENTRIES\\nGround units deploy to the battlefield, structures are built on owned plots, and aircraft/naval assets show their live 3D previews."
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	catalogue.add_child(intro)
 	for entry in MilitaryCatalog.entries():
@@ -1965,14 +1965,41 @@ func _show_military_catalogue() -> void:
 		status.add_theme_color_override("font_color", Color(0.48, 0.92, 0.68) if model_available and unlocked else Color(0.95, 0.65, 0.36))
 		details.add_child(status)
 		var select_button := Button.new()
-		select_button.text = "SELECT & DEPLOY"
+		var deployment := str(entry.get("deployment", "city"))
+		select_button.text = "DEPLOY TO BATTLEFIELD" if deployment == "battlefield" else ("SELECT / BUILD" if deployment == "city" else "VIEW 3D MODEL")
 		select_button.disabled = not (model_available and unlocked)
 		select_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		select_button.pressed.connect(_on_build_tool_selected.bind(kind))
+		select_button.pressed.connect(_on_military_catalogue_entry_selected.bind(kind))
 		details.add_child(select_button)
 		if not model_available or not unlocked:
 			card.modulate = Color(0.52, 0.52, 0.52, 0.86)
-	_set_status("Military catalogue: 7 vehicle models listed; select an unlocked model to preview and deploy.")
+	_set_status("Military catalogue: %d registered model entries." % MilitaryCatalog.entries().size())
+
+func _on_military_catalogue_entry_selected(kind: String) -> void:
+	var entry := MilitaryCatalog.get_entry(kind)
+	if entry.is_empty():
+		_set_status("Military asset registration missing: " + kind)
+		return
+	var deployment := str(entry.get("deployment", "city"))
+	if deployment == "battlefield":
+		if not is_instance_valid(battlefield_controller):
+			_set_status("Battlefield command system is unavailable.")
+			return
+		var unit_kind := str(entry.get("unit_kind", ""))
+		var units: Array = battlefield_controller.state.get("units", [])
+		var spawn_index := units.size()
+		var spawn := Vector3(-28.0 + float(spawn_index % 4) * 5.0, 0.0, -24.0 + float(spawn_index / 4) * 5.0)
+		if battlefield_controller.deploy(unit_kind, "player", spawn):
+			_show_asset_preview(kind)
+			_set_status(str(entry.get("name", kind)) + " deployed to battlefield.")
+		else:
+			_set_status("Deployment rejected: check treasury, personnel and fuel.")
+	elif deployment == "city":
+		_on_build_tool_selected(kind)
+	else:
+		_show_asset_preview(kind)
+		var requirement := "operational military airbase" if deployment == "airbase" else "naval base and navigable water"
+		_set_status(str(entry.get("name", kind)) + " preview loaded. Deployment requires an " + requirement + ".")
 
 func _mount_military_preview(view: SubViewport, model_path: String) -> void:
 	for child in view.get_children():
@@ -2085,6 +2112,26 @@ func _build_military_post(root: Node3D) -> void:
 				vehicle.set_meta("military_vehicle", true)
 				vehicle.set_meta("military_kind", "military_m1a2")
 				vehicle.set_meta("parked_in_military_post", true)
+
+func _build_military_structure(root: Node3D, kind: String) -> void:
+	var entry := MilitaryCatalog.get_entry(kind)
+	var model_path := "res://" + str(entry.get("model", ""))
+	if model_path.is_empty() or not ResourceLoader.exists(model_path):
+		push_error("Military structure model resource missing: " + model_path)
+		return
+	var packed := load(model_path) as PackedScene
+	if packed == null:
+		push_error("Military structure model could not be imported: " + model_path)
+		return
+	var model := packed.instantiate() as Node3D
+	if model == null:
+		push_error("Military structure model root is not Node3D: " + model_path)
+		return
+	root.add_child(model)
+	_fit_military_model(model, float(entry.get("footprint", 7.0)))
+	root.set_meta("military_structure", true)
+	root.set_meta("military_kind", kind)
+	root.set_meta("military_name", str(entry.get("name", kind)))
 
 func _build_military_vehicle(root: Node3D, kind: String) -> void:
 	var entry := MilitaryCatalog.get_entry(kind)
@@ -2641,7 +2688,7 @@ func _place_item(kind: String, point: Vector3) -> void:
 	_set_status(kind.capitalize() + " built • -" + str(cost) + " coins")
 
 func _is_building_kind(kind: String) -> bool:
-	return BuildingCatalog.is_building(kind) or kind in ["military_post", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
+	return BuildingCatalog.is_building(kind) or kind in ["military_post", "military_barracks", "military_headquarters", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
 
 func _has_road_clearance(point: Vector3) -> bool:
 	# Check all eight neighbouring cells: road tiles include wide carriageways,
@@ -2688,6 +2735,8 @@ func _required_level(kind: String) -> int:
 		"power_transformer", "park_fountain":
 			return 25
 		"military_post": return 8
+		"military_barracks": return 6
+		"military_headquarters": return 10
 		"military_m1a2": return 5
 		"military_m777": return 6
 		"military_m109a6": return 7
@@ -2753,6 +2802,8 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 				return false
 		"military_post":
 			_build_military_post(root)
+		"military_barracks", "military_headquarters":
+			_build_military_structure(root, kind)
 		"military_m1a2", "military_m109a6", "military_m777", "military_pac3", "military_hq9", "military_phl03", "military_plz05":
 			_build_military_vehicle(root, kind)
 		"hospital", "school", "police", "fire_station", "water_tower", "sewage_plant", "wind_turbine", "park_fountain":
