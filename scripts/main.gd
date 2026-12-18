@@ -1956,10 +1956,15 @@ func _show_military_catalogue() -> void:
 		role.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		details.add_child(role)
 		var status := Label.new()
+		var deployment := str(entry.get("deployment", "city"))
 		if not model_available:
 			status.text = "MODEL FILE MISSING"
 		elif not unlocked:
 			status.text = "LOCKED • CITY LEVEL %d" % int(entry.level)
+		elif deployment == "airbase":
+			status.text = "PREVIEW READY • MILITARY AIRBASE REQUIRED"
+		elif deployment == "naval":
+			status.text = "PREVIEW READY • NAVAL BASE REQUIRED"
 		else:
 			status.text = "READY • %d COINS" % int(entry.cost)
 		status.add_theme_color_override("font_color", Color(0.48, 0.92, 0.68) if model_available and unlocked else Color(0.95, 0.65, 0.36))
