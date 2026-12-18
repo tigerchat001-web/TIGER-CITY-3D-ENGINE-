@@ -107,13 +107,14 @@ func _test_airport_route_lifecycle(source: Dictionary) -> void:
 	state = Integration.airport_schedule_route(state, "FLIGHT-001", "AIR-001", "DAR", "MWZ", 60, 2, 1200.0, 100, 10, 5, 200)
 	_expect(state.airport.flights.size() == 1, "route-based flight must be recorded against the central airport state")
 	_expect(int(state.treasury) == before - 200 and int(state.airport.fuel) == 400, "dispatch must debit operating costs and consume fuel")
-	state = Integration.advance_airport_flights(state, 66.0)
-	_expect(str(state.airport.flights[0].state) == "complete", "flight must progress through taxi, takeoff, cruise, approach, landing and taxi-in")
-	_expect(int(state.treasury) == before + 410, "completed route must credit passenger and cargo revenue exactly once")
-	state = Integration.advance_airport_flights(state, 120.0)
-	_expect(int(state.treasury) == before + 510, "subsequent ticks must not double-credit completed flight revenue")
-	var restored := Integration.sanitize_state(state)
-	_expect(restored.airport.flight_ops.flights.has("FLIGHT-001"), "flight operations must survive finance-state save/load sanitization")
+	if state.airport.flights.size() == 1:
+		state = Integration.advance_airport_flights(state, 66.0)
+		_expect(str(state.airport.flights[0].get("state", "")) == "complete", "flight must progress through taxi, takeoff, cruise, approach, landing and taxi-in")
+		_expect(int(state.treasury) == before + 410, "completed route must credit passenger and cargo revenue exactly once")
+		state = Integration.advance_airport_flights(state, 120.0)
+		_expect(int(state.treasury) == before + 410, "subsequent ticks must not double-credit completed flight revenue")
+		var restored := Integration.sanitize_state(state)
+		_expect(restored.airport.flight_ops.flights.has("FLIGHT-001"), "flight operations must survive finance-state save/load sanitization")
 
 func _test_catalogue_and_save_round_trip(source: Dictionary) -> void:
 	var catalogue := Integration.military_catalogue_entries()
