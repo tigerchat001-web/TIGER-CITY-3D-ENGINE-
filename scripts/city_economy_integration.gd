@@ -276,7 +276,7 @@ static func military_catalogue_entries() -> Array:
 	for aircraft in AviationCatalog.entries_for_category("military"):
 		result.append({"kind": aircraft.kind, "name": aircraft.name, "role": "Military aircraft • " + str(aircraft.category), "model": aircraft.model, "level": 8, "cost": 0, "category": "military_aircraft"})
 	for ship in ShipCatalog.entries():
-		if str(ship.get("class", "")) in ["patrol", "coast_guard", "military"]:
+		if str(ship.get("class", "")) in ["patrol", "coast_guard", "military", "warship"]:
 			result.append({"kind": ship.kind, "name": ship.name, "role": "Military maritime vessel", "model": ship.model, "level": int(ship.level), "cost": int(ship.cost), "category": "military_vessel"})
 	return result
 
