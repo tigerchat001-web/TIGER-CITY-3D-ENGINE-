@@ -6,6 +6,7 @@ const Port = preload("res://scripts/port_operations.gd")
 const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
 const ShipCatalog = preload("res://scripts/ship_catalog.gd")
 const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
+const AviationFlightOperations = preload("res://scripts/aviation_flight_operations.gd")
 
 static func create_state(starting_treasury: int = 100000) -> Dictionary:
 	return {
@@ -17,7 +18,7 @@ static func create_state(starting_treasury: int = 100000) -> Dictionary:
 		"port": Port.create_state(),
 		"trade": {"imports": 0, "exports": 0, "import_cost": 0, "export_revenue": 0, "stock": {}},
 		"military": {"bases": [], "units": [], "aircraft": [], "personnel": 0, "fuel": 0, "spares": 0, "ammunition": 0, "budget": 0, "upkeep": 0},
-		"airport": {"runways": 0, "taxiways": 0, "terminals": 0, "gates": 0, "staff": 0, "fuel": 0, "aircraft": [], "flights": [], "passengers": 0, "cargo": 0, "revenue": 0, "operating_cost": 0}
+		"airport": {"runways": 0, "taxiways": 0, "terminals": 0, "gates": 0, "staff": 0, "fuel": 0, "aircraft": [], "flights": [], "flight_ops": AviationFlightOperations.new().save_state(), "passengers": 0, "cargo": 0, "revenue": 0, "operating_cost": 0}
 	}
 
 static func sanitize_state(source: Variant) -> Dictionary:
@@ -41,6 +42,8 @@ static func sanitize_state(source: Variant) -> Dictionary:
 	for key in ["aircraft", "flights"]:
 		if typeof(state.airport.get(key, [])) != TYPE_ARRAY:
 			state.airport[key] = []
+	if typeof(state.airport.get("flight_ops", {})) != TYPE_DICTIONARY:
+		state.airport.flight_ops = AviationFlightOperations.new().save_state()
 	return state
 
 
@@ -269,6 +272,70 @@ static func schedule_flight(source: Dictionary, aircraft_kind: String, passenger
 	state.airport.operating_cost += operating_cost
 	state.airport.flights.append({"aircraft": aircraft_kind, "passengers": passengers, "cargo": cargo, "revenue": revenue, "cost": operating_cost})
 	state = post_transaction(state, "airport", "flight_operations", revenue, operating_cost)
+	return state
+
+static func airport_register(source: Dictionary, airport_id: String, runways: int, taxiways: int, gates: int, terminal: bool = true) -> Dictionary:
+	var state := sanitize_state(source)
+	var ops := AviationFlightOperations.new()
+	if not ops.load_state(state.airport.flight_ops) or not ops.register_airport(airport_id, runways, taxiways, gates, terminal):
+		return state
+	state.airport.flight_ops = ops.save_state()
+	state.airport.runways += runways
+	state.airport.taxiways += taxiways
+	state.airport.gates += gates
+	if terminal:
+		state.airport.terminals += 1
+	return state
+
+static func airport_register_aircraft(source: Dictionary, aircraft_id: String, aircraft_kind: String, home_airport: String) -> Dictionary:
+	var state := sanitize_state(source)
+	var ops := AviationFlightOperations.new()
+	if not ops.load_state(state.airport.flight_ops) or not ops.register_aircraft(aircraft_id, aircraft_kind, home_airport):
+		return state
+	state.airport.flight_ops = ops.save_state()
+	return register_aircraft(state, aircraft_kind, 1, false)
+
+static func airport_schedule_route(source: Dictionary, flight_id: String, aircraft_id: String, origin: String, destination: String, passengers: int, cargo_units: int, distance_km: float, fuel_required: int, ticket_price: int, cargo_price: int, operating_cost: int) -> Dictionary:
+	var state := sanitize_state(source)
+	if min(fuel_required, ticket_price, cargo_price, operating_cost) < 0 or int(state.airport.fuel) < fuel_required:
+		return state
+	var revenue := passengers * ticket_price + cargo_units * cargo_price
+	if int(state.treasury) + revenue < operating_cost:
+		return state
+	var ops := AviationFlightOperations.new()
+	if not ops.load_state(state.airport.flight_ops) or not ops.schedule_route(flight_id, aircraft_id, origin, destination, passengers, cargo_units, distance_km):
+		return state
+	var flight: Dictionary = ops.flights[flight_id]
+	flight.economics = {"revenue": revenue, "operating_cost": operating_cost, "fuel_required": fuel_required, "revenue_paid": false}
+	ops.flights[flight_id] = flight
+	state.airport.flight_ops = ops.save_state()
+	state.airport.fuel -= fuel_required
+	state.airport.operating_cost += operating_cost
+	state = post_transaction(state, "airport", "flight_dispatch_and_fuel", 0, operating_cost)
+	return state
+
+static func advance_airport_flights(source: Dictionary, delta: float) -> Dictionary:
+	var state := sanitize_state(source)
+	var ops := AviationFlightOperations.new()
+	if not ops.load_state(state.airport.flight_ops):
+		return state
+	var previous_states: Dictionary = {}
+	for flight_id in ops.flights:
+		previous_states[flight_id] = str(ops.flights[flight_id].get("state", ""))
+	ops.advance(delta)
+	for flight_id in ops.flights:
+		var flight: Dictionary = ops.flights[flight_id]
+		var economics: Dictionary = flight.get("economics", {})
+		if str(flight.get("state", "")) == "complete" and str(previous_states.get(flight_id, "")) != "complete" and not bool(economics.get("revenue_paid", false)):
+			var revenue := maxi(0, int(economics.get("revenue", 0)))
+			economics.revenue_paid = true
+			flight.economics = economics
+			ops.flights[flight_id] = flight
+			state = post_transaction(state, "airport", "completed_flight_revenue", revenue, 0)
+			state.airport.revenue += revenue
+			state.airport.passengers += int(flight.get("passengers", 0))
+			state.airport.cargo += int(flight.get("cargo", 0))
+	state.airport.flight_ops = ops.save_state()
 	return state
 
 static func military_catalogue_entries() -> Array:
