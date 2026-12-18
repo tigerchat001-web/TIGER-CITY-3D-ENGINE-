@@ -28,10 +28,8 @@ This is a stacked remediation branch based on PR #9's exact head. It must close 
 - [x] Connect flight state to central treasury: dispatch costs are debited and completed-flight revenue is credited once.
 - [ ] Wire the flight service into the actual 3D airport scene, aircraft placement/movement, UI, passenger/cargo demand and military airbase logistics.
 - [ ] Validate GLB import, provenance, thumbnails, previews and runtime flight visuals in the final pass.
-- Add airport infrastructure prerequisites: runway, taxiway, apron/stands, terminal, hangar, fuel and control tower.
-- Implement airport-to-airport route validation and aircraft states for taxi, takeoff, cruise, approach, landing and parking.
-- Connect passenger/cargo demand, fares/contracts, fuel, maintenance, manufacturing inventory and military non-combat aviation to the central treasury.
-- Persist aircraft, routes, factory orders and inventories in city saves. No aircraft may be shown as available until its dedicated model imports and loads.
+- [ ] Integrate the service into actual airport 3D placement, aircraft animation/movement, airport UI, passenger/cargo demand, manufacturing inventory and military airbase logistics.
+- [ ] Add runway/taxiway/apron scene wiring, fuel/maintenance loops and full airport save compatibility. Existing asset packs include 12 buildings, 10 runway/infrastructure assets and aircraft GLBs; imports and visual fit remain unverified.
 
 ### 3. Connected utility/service simulation
 - [x] Existing code already performs flood-fill connectivity for power lines, water pipes and sewer lines, and road-connected coverage for health and transit. Do not replace this working foundation.
@@ -68,10 +66,10 @@ For each item above, update the table below as work progresses. Allowed statuses
 | Area | Status | Required evidence |
 |---|---|---|
 | TIGRESS rig and animation | blocked_external_dependency | Canonical reference image not present in current repo/library search; cannot create a matching character without the approved reference |
-| Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; final import/runtime validation deferred |
+| Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; 3D/UI integration and final import/runtime validation deferred |
 | Utility capacity/outage simulation | implementing | Existing connected flood-fill coverage is present; capacity, outages and recovery remain |
 | Rail edge cases and freight operations | implementing | Existing block/signal/switch/dwell/timetable code is wired; freight and adversarial safety validation remain |
-| 76-entry asset catalogue | implementing | Registry has 76 entries but only 39 non-empty source paths and 37 unique paths; one university GLB is assigned three times; 76 registry entries are NOT_VERIFIED. Audit script added. |
+| 76-entry asset catalogue | implementing | Registry has 76 entries, 41 non-empty source paths and 41 unique paths after duplicate removal; 35 entries remain without a dedicated source path. All 76 remain NOT_VERIFIED. Audit script added. |
 | Android release readiness | not_started | APK artifact, landscape QA, device evidence or explicit external blocker |
 | CI authorization | blocked_external_dependency | Successful workflow dispatch on final head SHA |
 
