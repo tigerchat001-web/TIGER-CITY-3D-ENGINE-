@@ -99,10 +99,17 @@ func _test_airport_end_to_end(source: Dictionary) -> void:
 func _test_catalogue_and_save_round_trip(source: Dictionary) -> void:
 	var catalogue := Integration.military_catalogue_entries()
 	var military_aircraft := 0
+	var military_vessels := 0
+	var frigate_registered := false
 	for entry in catalogue:
 		if str(entry.get("category", "")) == "military_aircraft":
 			military_aircraft += 1
-	_expect(military_aircraft == 3, "all three military aircraft must appear in the military catalogue")
+		if str(entry.get("category", "")) == "military_vessel":
+			military_vessels += 1
+			if str(entry.get("kind", "")) == "ship_military_frigate":
+				frigate_registered = str(entry.get("model", "")) == "assets/models/military/naval/military_frigate_type_054a.glb"
+	_expect(military_aircraft == 5, "all five registered military aircraft must appear in the military catalogue")
+	_expect(military_vessels == 1 and frigate_registered, "military frigate must appear in the unified military maritime catalogue")
 	_expect(Integration.military_port_catalogue_entries().size() == 4, "military catalogue must expose coast guard, naval shipyard, tugboat depot and patrol marina facilities")
 	var state := source.duplicate(true)
 	state = Integration.add_bus(state, "SAVE-BUS", 35, 4, 0)
