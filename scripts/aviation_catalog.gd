@@ -11,6 +11,8 @@ const ENTRIES := [
 	{"kind":"aircraft_military_transport","name":"Military transport aircraft","category":"military","factory":"military","model":"assets/models/aviation/military/transport_aircraft.glb","capacity":90,"range_km":5000,"speed_kmh":780,"work_units":220,"metal":220,"electronics":52,"engines":4},
 	{"kind":"aircraft_military_patrol","name":"Maritime patrol aircraft","category":"military","factory":"military","model":"assets/models/aviation/military/patrol_aircraft.glb","capacity":12,"range_km":6500,"speed_kmh":740,"work_units":210,"metal":190,"electronics":88,"engines":2},
 	{"kind":"aircraft_military_trainer","name":"Pilot training aircraft","category":"military","factory":"military","model":"assets/models/aviation/military/trainer_aircraft.glb","capacity":2,"range_km":1200,"speed_kmh":420,"work_units":75,"metal":65,"electronics":24,"engines":1}
+	,{"kind":"aircraft_military_fighter_jet","name":"Military fighter jet","category":"military","factory":"military","model":"assets/aviation/aircraft/military/mil-002.glb","capacity":2,"range_km":2200,"speed_kmh":1800,"work_units":260,"metal":220,"electronics":100,"engines":2}
+	,{"kind":"aircraft_military_attack_helicopter","name":"Military attack helicopter","category":"military","factory":"military","model":"assets/models/military/aircraft/attack_helicopter.glb","capacity":4,"range_km":450,"speed_kmh":280,"work_units":170,"metal":120,"electronics":70,"engines":2}
 ]
 
 static func entries() -> Array:
