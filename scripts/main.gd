@@ -1970,7 +1970,6 @@ func _show_military_catalogue() -> void:
 		status.add_theme_color_override("font_color", Color(0.48, 0.92, 0.68) if model_available and unlocked else Color(0.95, 0.65, 0.36))
 		details.add_child(status)
 		var select_button := Button.new()
-		var deployment := str(entry.get("deployment", "city"))
 		select_button.text = "DEPLOY TO BATTLEFIELD" if deployment == "battlefield" else ("SELECT / BUILD" if deployment == "city" else "VIEW 3D MODEL")
 		select_button.disabled = not (model_available and unlocked)
 		select_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
