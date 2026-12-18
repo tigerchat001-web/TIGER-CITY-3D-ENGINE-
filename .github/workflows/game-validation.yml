@@ -439,8 +439,10 @@ jobs:
         run: |
           set -euo pipefail
           branch="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
-          git fetch origin main "${branch}"
-          git checkout -B "${branch}" "origin/${branch}"
+          # The workflow already checked out the tested commit. Do not switch
+          # branches here: earlier import steps may have generated temporary
+          # normalized GLBs, and checkout would abort on those local changes.
+          git fetch origin main
           archive='assets/buildings/military_post/TIGER_CITY_3D_Military_Post_Godot.zip'
           git show "origin/main:${archive}" > /tmp/military-post.zip
           test -s /tmp/military-post.zip
