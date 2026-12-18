@@ -156,6 +156,17 @@ jobs:
           fi
           grep -q 'BATTLEFIELD_TESTS: PASS' "$log_file" || { echo "Battlefield regression did not report success."; exit 1; }
 
+      - name: Import and validate the first ten military asset models
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_military_asset_catalog.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|MILITARY_ASSET_TEST_FAILED|MILITARY_ASSET_CATALOG_TESTS: FAIL' "$log_file"; then
+            echo "Military asset catalogue import validation reported an error."
+            exit 1
+          fi
+          grep -q 'MILITARY_ASSET_CATALOG_TESTS: PASS models=10' "$log_file" || { echo "Military asset import validation did not report all ten models."; exit 1; }
+
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
 
@@ -391,12 +402,12 @@ jobs:
         run: |
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/visual_audit_capture.gd
 
-      - name: Capture all seven real military catalogue previews
+      - name: Capture all 17 military catalogue previews
         run: |
           set -euo pipefail
           log_file="$(mktemp)"
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/military_catalog_visual_audit.gd 2>&1 | tee "$log_file"
-          grep -q 'MILITARY_AUDIT_PASS models=8' "$log_file" || { echo "Military catalogue did not prove the base plus all seven vehicle previews."; exit 1; }
+          grep -q 'MILITARY_AUDIT_PASS models=17' "$log_file" || { echo "Military catalogue did not prove the base plus all seven vehicle previews."; exit 1; }
 
       - name: Select and deploy all seven military vehicles in gameplay
         run: |
