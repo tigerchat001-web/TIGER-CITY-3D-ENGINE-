@@ -11,6 +11,7 @@ var treasury := 25000
 var personnel := 80
 var fuel := 500
 var _ui: CanvasLayer
+var _ai_elapsed := 0.0
 
 func _ready() -> void:
 	state = Simulation.create_state()
@@ -70,8 +71,12 @@ func select_next_unit() -> void:
 		selected_unit_id = active[(index+1)%active.size()]
 	_refresh_panel()
 
-func _process(delta: float) -> void:
+	_ai_elapsed += delta
+	if _ai_elapsed >= 0.75:
+		_ai_elapsed = 0.0
+		_update_rival_ai()
 	state = Simulation.advance(state,delta)
+
 	for unit in state.units:
 		var node: Node3D = unit_nodes.get(str(unit.id))
 		if not is_instance_valid(node):
@@ -83,6 +88,31 @@ func _process(delta: float) -> void:
 			var direction := target-node.position
 			if direction.length_squared() > 0.01:
 				node.rotation.y = atan2(-direction.z,direction.x)
+
+func _update_rival_ai() -> void:
+	for enemy in state.get("units",[]):
+		if not bool(enemy.active) or str(enemy.owner) == "player":
+			continue
+		var nearest: Dictionary = {}
+		var nearest_distance := INF
+		var enemy_position := Vector3(enemy.position[0],enemy.position[1],enemy.position[2])
+		for candidate in state.units:
+			if not bool(candidate.active) or str(candidate.owner) != "player":
+				continue
+			var candidate_position := Vector3(candidate.position[0],candidate.position[1],candidate.position[2])
+			var distance := enemy_position.distance_to(candidate_position)
+			if distance < nearest_distance:
+				nearest_distance = distance
+				nearest = candidate
+		if nearest.is_empty():
+			continue
+		var weapon: Dictionary = Simulation.WEAPONS.get(str(enemy.weapon),{})
+		var target_id := str(nearest.id)
+		if nearest_distance <= float(weapon.get("range",20.0)):
+			state = Simulation.issue_order(state,str(enemy.id),"attack",Vector3.ZERO,target_id)
+		elif nearest_distance < 65.0:
+			var destination := Vector3(nearest.position[0],nearest.position[1],nearest.position[2])
+			state = Simulation.issue_order(state,str(enemy.id),"move",destination)
 
 func _create_visual(unit: Dictionary) -> void:
 	var id := str(unit.id)
