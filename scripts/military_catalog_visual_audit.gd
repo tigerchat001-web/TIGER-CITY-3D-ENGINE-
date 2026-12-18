@@ -8,7 +8,16 @@ const EXPECTED := [
 	"Patriot PAC-3",
 	"HQ-9",
 	"PHL-03",
-	"PLZ-05"
+	"PLZ-05",
+	"Modern Infantry Soldier",
+	"Special Forces Soldier",
+	"Armored Personnel Carrier",
+	"Military Transport Truck",
+	"Military Fighter Jet",
+	"Attack Helicopter",
+	"Type 054A Military Frigate",
+	"Military Barracks",
+	"Military Headquarters"
 ]
 
 func _initialize() -> void:
@@ -110,7 +119,7 @@ func _capture_military_catalogue() -> void:
 		found.append(model_name)
 		print("MILITARY_AUDIT_MODEL name=", model_name, " mesh_count=", mesh_count, " preview_signature=", preview_signature)
 	if found.size() != EXPECTED.size():
-		push_error("MILITARY_AUDIT_FAIL: expected 8 model previews (base + seven vehicles), found " + str(found.size()) + " names=" + str(found))
+		push_error("MILITARY_AUDIT_FAIL: expected 17 military model previews, found " + str(found.size()) + " names=" + str(found))
 		quit(1)
 		return
 	for expected_name in EXPECTED:
