@@ -134,6 +134,17 @@ jobs:
           fi
           grep -q 'CITY_SYSTEM_INTEGRATION_TESTS: PASS' "$log_file" || { echo "Cross-system integration regression did not report success."; exit 1; }
 
+      - name: Run regional rival-city AI, diplomacy and conquest regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_regional_city_ai.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|REGIONAL CITY AI FAILED|REGIONAL_CITY_AI_TESTS: FAIL' "$log_file"; then
+            echo "Regional city AI regression reported an error."
+            exit 1
+          fi
+          grep -q 'REGIONAL_CITY_AI_TESTS: PASS' "$log_file" || { echo "Regional city AI regression did not report success."; exit 1; }
+
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
 
