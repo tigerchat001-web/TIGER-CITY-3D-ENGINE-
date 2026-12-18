@@ -35,4 +35,7 @@ static func model_is_available(kind: String) -> bool:
 	var entry := get_entry(kind)
 	if entry.is_empty():
 		return false
-	return ResourceLoader.exists("res://" + str(entry.model))
+	var resource_path := "res://" + str(entry.model)
+	# CI regression scripts run before the editor import phase. Check the committed
+	# source file here; runtime instantiation still uses ResourceLoader after import.
+	return FileAccess.file_exists(resource_path) or ResourceLoader.exists(resource_path)
