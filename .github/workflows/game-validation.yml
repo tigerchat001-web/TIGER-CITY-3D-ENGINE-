@@ -156,17 +156,6 @@ jobs:
           fi
           grep -q 'BATTLEFIELD_TESTS: PASS' "$log_file" || { echo "Battlefield regression did not report success."; exit 1; }
 
-      - name: Import and validate the first ten military asset models
-        run: |
-          set -euo pipefail
-          log_file="$(mktemp)"
-          godot --headless --path . --script res://scripts/tests/test_military_asset_catalog.gd 2>&1 | tee "$log_file"
-          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|MILITARY_ASSET_TEST_FAILED|MILITARY_ASSET_CATALOG_TESTS: FAIL' "$log_file"; then
-            echo "Military asset catalogue import validation reported an error."
-            exit 1
-          fi
-          grep -q 'MILITARY_ASSET_CATALOG_TESTS: PASS models=10' "$log_file" || { echo "Military asset import validation did not report all ten models."; exit 1; }
-
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
 
@@ -301,12 +290,32 @@ jobs:
             assets/models/military/vehicles/type_pac3.glb \
             assets/models/military/vehicles/type_m777.glb \
             assets/models/military/vehicles/type_m109a6.glb \
+            assets/models/military/personnel/modern_infantry_soldier.glb \
+            assets/models/military/personnel/special_forces_soldier.glb \
+            assets/models/military/vehicles/armored_personnel_carrier.glb \
+            assets/models/military/vehicles/military_transport_truck.glb \
+            assets/aviation/aircraft/military/mil-002.glb \
+            assets/models/military/aircraft/attack_helicopter.glb \
+            assets/models/military/naval/military_frigate_type_054a.glb \
+            assets/models/military/buildings/military_barracks.glb \
+            assets/models/military/buildings/military_headquarters.glb \
             assets/models/real_city/houses/house_bungalow.glb \
             assets/models/maritime/cargo_ship.glb; do
             [ -f "$file" ] || continue
             test -s "$file.import" || { echo "Missing Godot import metadata: $file.import"; exit 1; }
           done
           echo "seconds=$(( $(date +%s) - import_started ))" >> "$GITHUB_OUTPUT"
+
+      - name: Import and validate the first ten military asset models
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_military_asset_catalog.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|MILITARY_ASSET_TEST_FAILED|MILITARY_ASSET_CATALOG_TESTS: FAIL' "$log_file"; then
+            echo "Military asset catalogue import validation reported an error."
+            exit 1
+          fi
+          grep -q 'MILITARY_ASSET_CATALOG_TESTS: PASS models=10' "$log_file" || { echo "Military asset import validation did not report all ten models."; exit 1; }
 
       - name: Validate imported resources with resumable checkpoint
         id: resource-validation
