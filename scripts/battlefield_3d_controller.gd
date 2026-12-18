@@ -1,5 +1,7 @@
 extends Node3D
 ## Visible battlefield units, animated movement, and touch-friendly command panel.
+signal unit_deployed(cost: int, personnel: int, fuel: int, unit_id: String)
+
 const Simulation = preload("res://scripts/battlefield_simulation.gd")
 const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
 var state: Dictionary = {}
@@ -36,6 +38,7 @@ func deploy(kind: String, owner: String = "player", position: Vector3 = Vector3.
 	personnel -= int(result.personnel)
 	fuel -= int(result.fuel)
 	_create_visual(Simulation.get_unit(state,str(result.unit_id)))
+	unit_deployed.emit(int(result.cost),int(result.personnel),int(result.fuel),str(result.unit_id))
 	selected_unit_id = str(result.unit_id)
 	_refresh_panel()
 	return true
