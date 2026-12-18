@@ -26,6 +26,7 @@ const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
 const CityEconomyIntegration = preload("res://scripts/city_economy_integration.gd")
+const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
 const TigressCityNeeds = preload("res://scripts/tigress_city_needs.gd")
 const PLOT_SIZE := 8.0
@@ -63,6 +64,7 @@ const BUILD_COSTS := {
 
 var money := 25000
 var city_finance_state: Dictionary = {}
+var regional_ai_state: Dictionary = {}
 var population := 0
 var jobs_available := 0
 var employed_citizens := 0
@@ -187,6 +189,7 @@ func _ready() -> void:
 	_setup_ui()
 	_create_traffic()
 	city_finance_state = CityEconomyIntegration.create_state(money)
+	regional_ai_state = RegionalCityAI.create_region(money)
 	_load_city()
 	_industry_rebuild()
 	_create_trains()
@@ -5279,6 +5282,9 @@ func _process(delta: float) -> void:
 		_save_city(false)
 	if economy_elapsed >= 60.0:
 		economy_elapsed = 0.0
+		# Rival cities advance on the same simulation clock as the player's economy.
+		# Their state is persisted independently from the player's city treasury.
+		regional_ai_state = RegionalCityAI.advance_ai(regional_ai_state, 1)
 		var residents := _count_kind("residential")
 		var shops := _count_kind("commercial")
 		var factories := _count_kind("industrial")
@@ -5875,6 +5881,7 @@ func _save_city(show_message := true) -> void:
 		"version": SAVE_VERSION,
 		"money": money,
 		"city_finance_state": city_finance_state,
+		"regional_ai_state": regional_ai_state,
 		"population": population,
 		"player_level": player_level,
 		"player_xp": player_xp,
@@ -5931,6 +5938,8 @@ func _load_city() -> void:
 	rail_switch_routes = parsed.get("rail_switch_routes", {}) if parsed.get("rail_switch_routes", {}) is Dictionary else {}
 	rail_fare_revenue = maxi(0, int(parsed.get("rail_fare_revenue", 0)))
 	money = int(parsed.get("money", 25000))
+	var saved_regional_ai: Variant = parsed.get("regional_ai_state", {})
+	regional_ai_state = RegionalCityAI.sanitize_region(saved_regional_ai) if saved_regional_ai is Dictionary and not saved_regional_ai.is_empty() else RegionalCityAI.create_region(money)
 	var saved_finance: Variant = parsed.get("city_finance_state", {})
 	city_finance_state = CityEconomyIntegration.sanitize_state(saved_finance) if saved_finance is Dictionary and not saved_finance.is_empty() else CityEconomyIntegration.create_state(money)
 	# Finance state is authoritative for saves created after central treasury integration.
