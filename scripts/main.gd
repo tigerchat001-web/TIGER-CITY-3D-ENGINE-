@@ -205,7 +205,11 @@ func _setup_battlefield() -> void:
 	battlefield_controller = BattlefieldController.new()
 	battlefield_controller.name = "Battlefield3D"
 	city_items.add_child(battlefield_controller)
-	battlefield_controller.set_resources(money, 80, 500)
+	if int(city_finance_state.military.get("personnel", 0)) == 0:
+		city_finance_state.military.personnel = 80
+	if int(city_finance_state.military.get("fuel", 0)) == 0:
+		city_finance_state.military.fuel = 500
+	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
 	battlefield_controller.unit_deployed.connect(_on_battlefield_unit_deployed)
 	var saved_battlefield: Variant = {}
 	var save_result: Dictionary = CitySaveStore.read_best(SAVE_PATH, SAVE_BACKUP_PATH)
@@ -219,10 +223,11 @@ func _on_battlefield_unit_deployed(cost: int, personnel: int, fuel: int, unit_id
 		return
 	if city_finance_state.is_empty():
 		city_finance_state = CityEconomyIntegration.create_state(money)
-	city_finance_state.military.personnel = int(city_finance_state.military.get("personnel", 0)) + personnel
-	city_finance_state.military.fuel = int(city_finance_state.military.get("fuel", 0)) + fuel
-	money_label.text = "$%s" % _format_money(money) if is_instance_valid(money_label) else ""
-	battlefield_controller.set_resources(money, 80, 500)
+	city_finance_state.military.personnel = maxi(0, int(city_finance_state.military.get("personnel", 0)) - personnel)
+	city_finance_state.military.fuel = maxi(0, int(city_finance_state.military.get("fuel", 0)) - fuel)
+	if is_instance_valid(money_label):
+		money_label.text = "$%s" % _format_money(money)
+	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
 	_set_status("Military unit deployed: " + unit_id)
 
 func _setup_environment() -> void:
