@@ -9,7 +9,8 @@ const ENTRIES := [
 	{"kind":"ship_fishing","name":"Fishing trawler","description":"Commercial fishing vessel","level":3,"cost":12000,"model":"assets/models/maritime/fishing_trawler.glb","class":"fishing"},
 	{"kind":"ship_tug","name":"Harbor tugboat","description":"Port manoeuvring vessel","level":2,"cost":9000,"model":"assets/models/maritime/tugboat.glb","class":"tug"},
 	{"kind":"ship_yacht","name":"Luxury yacht","description":"Private leisure vessel","level":15,"cost":35000,"model":"assets/models/maritime/luxury_yacht.glb","class":"yacht"},
-	{"kind":"ship_sailing","name":"Dutch sailing vessel","description":"Detailed heritage sailing ship with hull, rigging and sail PBR maps","level":6,"cost":24000,"model":"assets/models/maritime/dutch_ship_medium/dutch_ship_medium.gltf","class":"sailing"}
+	{"kind":"ship_sailing","name":"Dutch sailing vessel","description":"Detailed heritage sailing ship with hull, rigging and sail PBR maps","level":6,"cost":24000,"model":"assets/models/maritime/dutch_ship_medium/dutch_ship_medium.gltf","class":"sailing"},
+	{"kind":"ship_military_frigate","name":"Type 054A Military Frigate","description":"Military naval vessel • requires a naval base and controlled berth","level":15,"cost":85000,"model":"assets/models/military/naval/military_frigate_type_054a.glb","class":"warship","preview_scale":0.34,"hull_length":18.0,"hull_beam":4.5}
 ]
 
 static func entries() -> Array:
