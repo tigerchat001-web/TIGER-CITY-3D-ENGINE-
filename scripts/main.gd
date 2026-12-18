@@ -1588,11 +1588,11 @@ func _format_compact_number(value: int) -> String:
 
 func _format_money(value: int) -> String:
 	var raw := str(absi(value))
-	var formatted := raw
+	var grouped_suffix := ""
 	while raw.length() > 3:
-		formatted = "," + raw.substr(raw.length() - 3, 3) + formatted.substr(0, formatted.length() - 3)
+		grouped_suffix = "," + raw.substr(raw.length() - 3, 3) + grouped_suffix
 		raw = raw.substr(0, raw.length() - 3)
-	return ("-" if value < 0 else "") + formatted
+	return ("-" if value < 0 else "") + raw + grouped_suffix
 
 
 func _catalogue_stylebox(fill: Color, border_color: Color, border_width: int = 1) -> StyleBoxFlat:
