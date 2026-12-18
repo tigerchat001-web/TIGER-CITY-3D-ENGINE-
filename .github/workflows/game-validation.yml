@@ -416,6 +416,13 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/military_deployment_visual_audit.gd 2>&1 | tee "$log_file"
           grep -q 'MILITARY_DEPLOY_AUDIT_PASS deployed=7' "$log_file" || { echo "Military deployment audit did not prove all seven vehicles were placed."; exit 1; }
 
+      - name: Deploy first-wave soldiers and support vehicles using imported models
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/military_battlefield_asset_visual_audit.gd 2>&1 | tee "$log_file"
+          grep -q 'MILITARY_BATTLEFIELD_ASSET_AUDIT_PASS deployed=4' "$log_file" || { echo "First-wave battlefield asset deployment audit did not pass."; exit 1; }
+
       - name: Place Military Post on flat terrain and verify parked M1A2
         run: |
           set -euo pipefail
