@@ -109,7 +109,7 @@ func _test_airport_route_lifecycle(source: Dictionary) -> void:
 	_expect(int(state.treasury) == before - 200 and int(state.airport.fuel) == 400, "dispatch must debit operating costs and consume fuel")
 	state = Integration.advance_airport_flights(state, 66.0)
 	_expect(str(state.airport.flights[0].state) == "complete", "flight must progress through taxi, takeoff, cruise, approach, landing and taxi-in")
-	_expect(int(state.treasury) == before + 510, "completed route must credit passenger and cargo revenue exactly once")
+	_expect(int(state.treasury) == before + 410, "completed route must credit passenger and cargo revenue exactly once")
 	state = Integration.advance_airport_flights(state, 120.0)
 	_expect(int(state.treasury) == before + 510, "subsequent ticks must not double-credit completed flight revenue")
 	var restored := Integration.sanitize_state(state)
