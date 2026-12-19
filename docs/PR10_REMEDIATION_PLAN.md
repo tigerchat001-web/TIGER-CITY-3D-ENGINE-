@@ -76,7 +76,7 @@ For each item above, update the table below as work progresses. Allowed statuses
 | Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; 3D/UI integration and final import/runtime validation deferred |
 | Utility capacity/outage simulation | implementing | Existing connected flood-fill coverage is present; capacity, outages and recovery remain |
 | Rail edge cases and freight operations | implementing | Existing block/signal/switch/dwell/timetable code is wired; freight and adversarial safety validation remain |
-| 76-entry asset catalogue | implementing | Registry has 76 entries, 41 non-empty source paths and 41 unique paths after duplicate removal; 35 entries remain without a dedicated source path. All 76 remain NOT_VERIFIED. Audit script added. |
+| 76-entry asset catalogue | implementing | Registry has 76 entries, 43 non-empty source paths and 43 unique paths after duplicate removal; 33 entries remain without a dedicated source path. Two additional semantically matched candidates were assigned: stadium (MIT-provenance GLB) and power plant (CC0 GLB, 17.7 MB). All 76 remain NOT_VERIFIED pending import, PackedScene/Node3D load, visual fit, unique thumbnail and runtime evidence. Audit script added. |
 | Android release readiness | not_started | APK artifact, landscape QA, device evidence or explicit external blocker |
 | CI authorization | blocked_external_dependency | Successful workflow dispatch on final head SHA |
 
