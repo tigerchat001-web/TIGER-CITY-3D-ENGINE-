@@ -5339,7 +5339,7 @@ func _apply_waterborne_motion(vessel: Node3D, base_height: float, hull_length: f
 func _process(delta: float) -> void:
 	var previous_utility_state := utility_network_state.duplicate(true)
 	utility_network_state = UtilityNetworkSimulation.advance_outages(utility_network_state, delta)
-	if utility_network_state != previous_utility_state:
+	if utility_network_state.outages.keys() != previous_utility_state.outages.keys():
 		_refresh_stats()
 	_update_traffic(delta)
 	_update_trains(delta)
@@ -5477,7 +5477,11 @@ func _update_city_services() -> void:
 	var school_capacity := _count_kind("school") * 100
 	var police_capacity := _count_kind("police") * 120
 	var fire_capacity := _count_kind("fire_station") * 120
-	var waste_capacity := _count_kind("waste") * 120
+	var waste_facilities := placed_items.duplicate(true)
+	for facility in waste_facilities:
+		if str(facility.get("kind", "")) == "sewage_plant":
+			facility.kind = "waste"
+	var waste_capacity := UtilityNetworkSimulation.active_capacity(waste_facilities, "waste", utility_network_state)
 	var power_network_score := 100 if homes == 0 else mini(100, int(float(connected_power_homes) / float(homes) * 100.0))
 	power_coverage = UtilityNetworkSimulation.coverage(power_capacity, people, connected_power_homes, homes)
 	water_coverage = UtilityNetworkSimulation.coverage(water_capacity, people, connected_water_homes, homes)
