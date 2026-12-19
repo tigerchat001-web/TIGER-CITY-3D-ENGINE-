@@ -16,6 +16,7 @@ const CitySaveStore = preload("res://scripts/city_save_store.gd")
 const RoadRouter = preload("res://scripts/road_router.gd")
 const BusTransit = preload("res://scripts/bus_transit.gd")
 const RailOperations = preload("res://scripts/rail_operations.gd")
+const RailFreightOperations = preload("res://scripts/rail_freight_operations.gd")
 const RailPassengers = preload("res://scripts/rail_passengers.gd")
 const RailTimetable = preload("res://scripts/rail_timetable.gd")
 const BuildingCatalog = preload("res://scripts/building_catalog.gd")
@@ -105,6 +106,8 @@ var rail_signal_materials: Dictionary = {}
 var rail_switch_mode := false
 var rail_station_waiting: Dictionary = {}
 var rail_fare_revenue: int = 0
+var rail_freight_revenue: int = 0
+var rail_freight_deliveries: int = 0
 var trains: Array[Node3D] = []
 var ships: Array[Node3D] = []
 var ship_navigation: ShipNavigation
@@ -4949,6 +4952,8 @@ func _create_trains() -> void:
 		train.set_meta("next_rail_key", "")
 		train.set_meta("rail_progress", float(index) * 20.0)
 		train.set_meta("dispatch_wait_remaining", RailTimetable.scheduled_delay(index, 2.0))
+		train.set_meta("freight_cargo", {})
+		train.set_meta("freight_last_station", "")
 		# Each consist has a powered locomotive at its head; the express uses the
 		# higher-detail variant while passenger/freight use the standard model.
 		# Passenger and freight use the detailed standard locomotive; express
@@ -5026,6 +5031,37 @@ func _build_metro_train(parent: Node3D) -> void:
 func _choose_next_rail_key(current_key: String, previous_key: String, train_index: int) -> String:
 	return RailOperations.choose_next_key(rail_network, current_key, previous_key, train_index, rail_switch_routes)
 
+func _process_rail_freight_stop(train: Node3D, station_key: String) -> void:
+	if str(train.get_meta("freight_last_station", "")) == station_key:
+		return
+	train.set_meta("freight_last_station", station_key)
+	var cargo: Dictionary = train.get_meta("freight_cargo", {})
+	if not cargo.is_empty():
+		var delivery := RailFreightOperations.unload_to_market(cargo)
+		var revenue := maxi(0, int(delivery.get("revenue", 0)))
+		if revenue > 0:
+			_credit_city_treasury(revenue, "rail_freight", "market_delivery")
+			rail_freight_revenue += revenue
+			rail_freight_deliveries += int(delivery.get("units", 0))
+			train.set_meta("freight_cargo", {})
+			_set_status("Rail freight delivered: %d units • $%s" % [int(delivery.units), _format_money(revenue)])
+			_save_city(false)
+		return
+	if industry_simulation == null:
+		return
+	var inventory: Dictionary = industry_simulation.inventory.duplicate(true)
+	var load_result := RailFreightOperations.load_from_inventory(inventory, {}, "food", 40)
+	if int(load_result.get("loaded", 0)) <= 0:
+		load_result = RailFreightOperations.load_from_inventory(inventory, {}, "electronics", 40)
+	if int(load_result.get("loaded", 0)) <= 0:
+		load_result = RailFreightOperations.load_from_inventory(inventory, {}, "metal", 40)
+	if int(load_result.get("loaded", 0)) <= 0:
+		return
+	industry_simulation.inventory = load_result.inventory
+	train.set_meta("freight_cargo", load_result.cargo)
+	_save_city(false)
+
+
 func _update_trains(delta: float) -> void:
 	# Reserve occupied track blocks and identify station cells before moving any consist.
 	const TRAIN_SAFE_GAP := 44.0
@@ -5084,6 +5120,8 @@ func _update_trains(delta: float) -> void:
 				train.set_meta("last_boarded", int(exchange.boarded))
 				train.set_meta("last_alighted", int(exchange.alighted))
 				rail_fare_revenue += int(exchange.fare_revenue)
+				if index == 1:
+					_process_rail_freight_stop(train, current_key)
 			station_dwell = RailOperations.station_dwell_remaining(station_dwell, delta)
 		else:
 			station_stop_key = ""
@@ -6017,6 +6055,8 @@ func _save_city(show_message := true) -> void:
 		"rail_station_waiting": rail_station_waiting,
 		"rail_switch_routes": rail_switch_routes,
 		"rail_fare_revenue": rail_fare_revenue,
+		"rail_freight_revenue": rail_freight_revenue,
+		"rail_freight_deliveries": rail_freight_deliveries,
 		"ship_navigation": ship_navigation.save_state() if ship_navigation != null else {},
 		"city_industry": industry_simulation.save_state() if industry_simulation != null else {},
 		"owned_plots": owned_plots.keys(),
@@ -6057,6 +6097,8 @@ func _load_city() -> void:
 	rail_station_waiting = parsed.get("rail_station_waiting", {}) if parsed.get("rail_station_waiting", {}) is Dictionary else {}
 	rail_switch_routes = parsed.get("rail_switch_routes", {}) if parsed.get("rail_switch_routes", {}) is Dictionary else {}
 	rail_fare_revenue = maxi(0, int(parsed.get("rail_fare_revenue", 0)))
+	rail_freight_revenue = maxi(0, int(parsed.get("rail_freight_revenue", 0)))
+	rail_freight_deliveries = maxi(0, int(parsed.get("rail_freight_deliveries", 0)))
 	money = int(parsed.get("money", 25000))
 	var saved_regional_ai: Variant = parsed.get("regional_ai_state", {})
 	regional_ai_state = RegionalCityAI.sanitize_region(saved_regional_ai) if saved_regional_ai is Dictionary and not saved_regional_ai.is_empty() else RegionalCityAI.create_region(money)
