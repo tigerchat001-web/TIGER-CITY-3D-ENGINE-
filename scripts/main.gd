@@ -2902,6 +2902,7 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 		root.queue_free()
 		return false
 	if kind == "airport":
+		_build_airport_infrastructure(root)
 		var airport_id := _aviation_airport_id(point)
 		if not aviation_operations.airports.has(airport_id):
 			aviation_operations.register_airport(airport_id, 1, 2, 4, true)
@@ -2944,6 +2945,37 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 		placed_items.append({"kind": kind, "x": point.x, "z": point.z})
 		_check_tigress_mission()
 	return true
+
+func _build_airport_infrastructure(root: Node3D) -> void:
+	# Procedural runway/taxiway/apron geometry complements the imported terminal
+	# asset and gives aircraft a visible ground route on the flat city map.
+	var shoulder := _material(Color(0.24, 0.27, 0.29), 0.0, 0.96)
+	var asphalt := _material(Color(0.075, 0.085, 0.095), 0.0, 0.98)
+	var concrete := _material(Color(0.43, 0.45, 0.46), 0.0, 0.92)
+	var runway_paint := _material(Color(0.92, 0.94, 0.91), 0.0, 0.72)
+	var taxi_paint := _material(Color(0.98, 0.72, 0.12), 0.0, 0.72)
+	_box_material(root, Vector3(17.0, 0.20, 102.0), Vector3(0.0, 0.03, -34.0), shoulder)
+	_box_material(root, Vector3(13.0, 0.24, 98.0), Vector3(0.0, 0.15, -34.0), asphalt)
+	# Dashed runway centreline and threshold piano-key markings.
+	for segment in range(9):
+		_box_material(root, Vector3(0.32, 0.025, 4.0), Vector3(0.0, 0.285, -76.0 + float(segment) * 10.0), runway_paint)
+	for side in [-1.0, 1.0]:
+		for stripe in range(6):
+			_box_material(root, Vector3(0.65, 0.028, 5.0), Vector3(side * (1.0 + float(stripe) * 1.65), 0.29, -78.0), runway_paint)
+			_box_material(root, Vector3(0.65, 0.028, 5.0), Vector3(side * (1.0 + float(stripe) * 1.65), 0.29, 10.0), runway_paint)
+	# Parallel taxiway, runway connector and terminal-side aircraft apron.
+	_box_material(root, Vector3(7.0, 0.18, 88.0), Vector3(15.0, 0.12, -34.0), concrete)
+	_box_material(root, Vector3(5.8, 0.20, 84.0), Vector3(15.0, 0.23, -34.0), asphalt)
+	_box_material(root, Vector3(8.0, 0.18, 7.0), Vector3(9.0, 0.12, 7.0), concrete)
+	_box_material(root, Vector3(6.0, 0.20, 7.0), Vector3(9.0, 0.23, 7.0), asphalt)
+	_box_material(root, Vector3(32.0, 0.18, 22.0), Vector3(18.0, 0.12, 22.0), concrete)
+	# Yellow taxiway centreline and four clearly separated gate lead-ins.
+	_box_material(root, Vector3(0.22, 0.03, 78.0), Vector3(15.0, 0.35, -34.0), taxi_paint)
+	for gate in range(4):
+		var gate_z := 14.0 + float(gate) * 5.0
+		_box_material(root, Vector3(0.22, 0.03, 7.0), Vector3(18.0, 0.35, gate_z), taxi_paint)
+		_box_material(root, Vector3(4.0, 0.035, 0.22), Vector3(20.0, 0.36, gate_z + 3.0), runway_paint)
+
 
 func _build_ship_vessel(root: Node3D, kind: String) -> void:
 	var entry := ShipCatalog.get_entry(kind)
