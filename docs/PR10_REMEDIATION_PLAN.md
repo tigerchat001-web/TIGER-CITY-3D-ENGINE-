@@ -95,3 +95,17 @@ For each item above, update the table below as work progresses. Allowed statuses
 - This is a test-harness reliability change only; no test suite has been run manually during the implementation phase. The final consolidated pass remains deferred as specified above.
 - Latest implementation commits: `bc58c89156888bb00369d25001a9d55d142eeae9`, `fb2a2e3c13a573cec88ef7334021bd089ae41d86`, and `9bc922559f71795021b8bce602be95ae2362e877`.
 - Still blocked: canonical TIGRESS reference, true airport scene/UI/aircraft integration, utility capacity/outage simulation, rail freight settlement, the remaining 33 catalogue source assignments, visual/import evidence for all 76 entries, and Android/device QA.
+
+
+## Gameplay validation failure remediation — 2026-12-19
+
+The completed Android build passed on `42f349720871be67a80d9d930673a80ae9e8f6e1`. Gameplay validation reached the building-catalogue regression and failed on two concrete assertions:
+
+1. `port_lighthouse` was assigned directly to a GLB builder while the maritime catalogue contract requires the dedicated maritime facility builder for both preview and placement. It now uses the maritime builder; the GLB is retained only as an unverified candidate path until its import, license and visual fit are reviewed.
+2. The catalogue test incorrectly expected exactly one duplicate GLB group (the prior university family), while the registry now has no shared GLB source groups. The test now enforces the stronger invariant that every GLB assignment has a unique source path.
+
+Changes committed:
+- `598d31bc7da75c8557a55552f49b0196878090e8` — lighthouse preview/placement builder consistency.
+- `168ec4050319cf4eb8b90692595b08d24007e9a1` — unique GLB assignment regression assertion.
+
+These fixes are implementation changes only; the new head must pass the complete Godot gameplay workflow before this failure can be considered resolved. The other gameplay regression steps in the failed run passed through the catalogue stage. Thumbnail generation, dashboard capture, gameplay smoke test and 3D screenshots were skipped because the catalogue stage failed.
