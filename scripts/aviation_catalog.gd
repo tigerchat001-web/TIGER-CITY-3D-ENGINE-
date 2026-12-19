@@ -39,4 +39,22 @@ static func model_is_available(kind: String) -> bool:
 	# CI regression scripts run before the editor import phase. Check the committed
 	# source file here; runtime instantiation still uses ResourceLoader after import.
 	return FileAccess.file_exists(resource_path) or ResourceLoader.exists(resource_path)
-\n\nstatic func model_is_instantiable(kind: String) -> bool:\n\tvar entry := get_entry(kind)\n\tif entry.is_empty() or not model_is_available(kind):\n\t\treturn false\n\tvar resource_path := "res://" + str(entry.model)\n\tif not ResourceLoader.exists(resource_path):\n\t\treturn false\n\tvar packed := load(resource_path) as PackedScene\n\tif packed == null:\n\t\treturn false\n\tvar instance := packed.instantiate()\n\tif instance == null:\n\t\treturn false\n\tvar valid_root := instance is Node3D\n\tvar has_mesh := instance is MeshInstance3D or not instance.find_children("*", "MeshInstance3D", true, false).is_empty()\n\tinstance.free()\n\treturn valid_root and has_mesh\n
+
+ 
+static func model_is_instantiable(kind: String) -> bool:
+	var entry := get_entry(kind)
+	if entry.is_empty() or not model_is_available(kind):
+		return false
+	var resource_path := "res://" + str(entry.model)
+	if not ResourceLoader.exists(resource_path):
+		return false
+	var packed := load(resource_path) as PackedScene
+	if packed == null:
+		return false
+	var instance := packed.instantiate()
+	if instance == null:
+		return false
+	var valid_root := instance is Node3D
+	var has_mesh := instance is MeshInstance3D or not instance.find_children("*", "MeshInstance3D", true, false).is_empty()
+	instance.free()
+	return valid_root and has_mesh
