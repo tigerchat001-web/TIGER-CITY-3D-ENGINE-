@@ -155,6 +155,9 @@ func _select_metadata(control: OptionButton, preferred_id: String) -> void:
 func _dispatch_flight() -> void:
 	if operations == null or origin_select.item_count < 2 or destination_select.item_count < 2:
 		return
+	if aircraft_select.item_count == 0 or str(aircraft_select.get_item_metadata(aircraft_select.selected)) == "":
+		status_label.text = "Dispatch unavailable: no imported aircraft model is ready."
+		return
 	var origin := str(origin_select.get_item_metadata(origin_select.selected))
 	var destination := str(destination_select.get_item_metadata(destination_select.selected))
 	if origin == destination:
