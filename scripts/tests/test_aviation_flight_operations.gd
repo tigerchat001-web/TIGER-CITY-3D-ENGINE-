@@ -24,8 +24,8 @@ func _initialize() -> void:
 	# MWZ has one runway and two gates: its inbound capacity is two flights.
 	_expect(ops.register_aircraft("plane-02", "aircraft_passenger_turboprop", "DAR"))
 	_expect(ops.register_aircraft("plane-03", "aircraft_passenger_turboprop", "DAR"))
-	_expect(ops.schedule_route("flight-02", "plane-02", "DAR", "MWZ", 20, 0, 100.0))
-	_expect(not ops.schedule_route("flight-03", "plane-03", "DAR", "MWZ", 20, 0, 100.0))
+	_expect(ops.schedule_route("flight-02", "plane-02", "DAR", "MWZ", 20, 0, 1.0))
+	_expect(not ops.schedule_route("flight-03", "plane-03", "DAR", "MWZ", 20, 0, 1.0))
 	ops.advance(8.0)
 	_expect(str(ops.get_flight("flight-01").state) == "takeoff", "taxi-out phase must transition to takeoff")
 	ops.advance(6.0)
