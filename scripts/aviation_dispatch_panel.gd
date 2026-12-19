@@ -10,6 +10,7 @@ var aircraft_select: OptionButton
 var passengers_input: SpinBox
 var cargo_input: SpinBox
 var status_label: Label
+var operations_summary_label: Label
 var flight_sequence := 1
 signal dispatch_requested(origin: String, destination: String, aircraft_kind: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String)
 var cargo_resource_select: OptionButton
@@ -85,6 +86,10 @@ func configure(service: RefCounted) -> void:
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status_label.text = "Build two airports to open an air route."
 	add_child(status_label)
+	operations_summary_label = Label.new()
+	operations_summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	operations_summary_label.text = "FLEET: 0 • ACTIVE FLIGHTS: 0"
+	add_child(operations_summary_label)
 	refresh()
 
 func refresh() -> void:
@@ -159,3 +164,30 @@ func _on_aircraft_type_changed(_index: int) -> void:
 	cargo_input.max_value = int(entry.get("cargo_capacity", 0))
 	passengers_input.value = minf(passengers_input.value, passengers_input.max_value)
 	cargo_input.value = minf(cargo_input.value, cargo_input.max_value)
+
+
+func update_operations_status(aviation_revenue: int, completed_flights: int) -> void:
+	if operations == null or not is_instance_valid(operations_summary_label):
+		return
+	var active_flights := 0
+	var parked_aircraft := 0
+	for flight in operations.flights.values():
+		if str(flight.get("state", "")) not in ["complete", "cancelled"]:
+			active_flights += 1
+	for plane in operations.aircraft.values():
+		if str(plane.get("state", "")) == "parked":
+			parked_aircraft += 1
+	operations_summary_label.text = "ACTIVE FLIGHTS: %d • PARKED AIRCRAFT: %d\nCOMPLETED: %d • AIR REVENUE: $%s" % [
+		active_flights, parked_aircraft, completed_flights, _format_amount(aviation_revenue)
+	]
+
+
+func _format_amount(amount: int) -> String:
+	var raw := str(maxi(0, amount))
+	var formatted := ""
+	for index in raw.length():
+		formatted += raw[index]
+		var remaining := raw.length() - index - 1
+		if remaining > 0 and remaining % 3 == 0:
+			formatted += ","
+	return formatted
