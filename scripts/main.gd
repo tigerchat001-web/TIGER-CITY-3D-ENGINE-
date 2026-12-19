@@ -5628,7 +5628,10 @@ func _on_aviation_dispatch_requested(origin: String, destination: String, passen
 	if cargo_units > 0 and available_cargo < cargo_units:
 		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: only %d units of %s are in city stock." % [available_cargo, cargo_resource])
 		return
-	if not aviation_operations.schedule_route(flight_id, aircraft_id, origin, destination, passengers, cargo_units, 0.0):
+	var origin_position := _aviation_airport_world_position(origin)
+	var destination_position := _aviation_airport_world_position(destination)
+	var route_distance_km := origin_position.distance_to(destination_position) * 0.025
+	if not aviation_operations.schedule_route(flight_id, aircraft_id, origin, destination, passengers, cargo_units, route_distance_km):
 		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: aircraft, runway, gate, route or passenger capacity is unavailable.")
 		return
 	var flight: Dictionary = aviation_operations.flights.get(flight_id, {})
