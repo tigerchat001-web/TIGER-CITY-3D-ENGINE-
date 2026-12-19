@@ -196,13 +196,8 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 	for variant_path in glb_owners_by_path:
 		if glb_owners_by_path[variant_path].size() > 1:
 			duplicate_glb_groups[variant_path] = glb_owners_by_path[variant_path]
-	assert(duplicate_glb_groups.size() == 1,
-		"Unexpected shared GLB assignment group; review semantic identity before allowing reuse: " + str(duplicate_glb_groups))
-	var known_university_path := "res://assets/models/real_city/civic/university.glb"
-	assert(duplicate_glb_groups.has(known_university_path),
-		"The only unresolved shared GLB assignment must remain the documented university family")
-	assert(duplicate_glb_groups[known_university_path].size() == 3,
-		"University GLB reuse group changed; update semantic review and acceptance criteria")
+	assert(duplicate_glb_groups.is_empty(),
+		"Catalogue entries must not share a GLB source; assign a distinct model or an explicit non-GLB builder: " + str(duplicate_glb_groups))
 	var main_source := FileAccess.get_file_as_string("res://scripts/main.gd")
 	var card_preview_start := main_source.find("func _add_catalog_tool(")
 	var card_preview_end := main_source.find("\nfunc ", card_preview_start + 10)
