@@ -5729,30 +5729,21 @@ func _update_city_services() -> void:
 	employed_citizens = mini(workforce, jobs_available)
 	unemployed_citizens = maxi(0, workforce - employed_citizens)
 	employment_coverage = 100 if workforce == 0 else mini(100, int(float(employed_citizens) / float(workforce) * 100.0))
-	var power_capacity := UtilityNetworkSimulation.active_capacity(placed_items, "power", utility_network_state)
-	var connected_power_homes := _count_connected_homes("power_line", "power")
-	var water_facilities := placed_items.duplicate(true)
-	for facility in water_facilities:
-		if str(facility.get("kind", "")) == "water_tower":
-			facility.kind = "water"
-	var water_capacity := UtilityNetworkSimulation.active_capacity(water_facilities, "water", utility_network_state)
-	var connected_water_homes := _count_connected_homes("water_pipe", "water")
-	var connected_sewer_homes := _count_connected_homes("sewer", "waste")
-	var water_network_score := 100 if homes == 0 else mini(100, int(float(connected_water_homes) / float(homes) * 100.0))
-	var sewer_network_score := 100 if homes == 0 else mini(100, int(float(connected_sewer_homes) / float(homes) * 100.0))
+	var power_network := UtilityNetworkSimulation.network_coverage(placed_items, "power_line", ["power", "solar_plant", "wind_turbine"], people, homes, utility_network_state)
+	var water_network := UtilityNetworkSimulation.network_coverage(placed_items, "water_pipe", ["water", "water_tower"], people, homes, utility_network_state)
+	var sewer_network := UtilityNetworkSimulation.network_coverage(placed_items, "sewer", ["waste", "sewage_plant"], people, homes, utility_network_state)
+	var connected_power_homes := int(power_network.get("connected_homes", 0))
+	var connected_water_homes := int(water_network.get("connected_homes", 0))
+	var connected_sewer_homes := int(sewer_network.get("connected_homes", 0))
+	var water_network_score := int(water_network.get("coverage", 100))
+	var sewer_network_score := int(sewer_network.get("coverage", 100))
 	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 260
 	var health_network_score := _count_road_connected_homes(["clinic", "hospital"])
 	var school_capacity := _count_kind("school") * 100
 	var police_capacity := _count_kind("police") * 120
 	var fire_capacity := _count_kind("fire_station") * 120
-	var waste_facilities := placed_items.duplicate(true)
-	for facility in waste_facilities:
-		if str(facility.get("kind", "")) == "sewage_plant":
-			facility.kind = "waste"
-	var waste_capacity := UtilityNetworkSimulation.active_capacity(waste_facilities, "waste", utility_network_state)
-	var power_network_score := 100 if homes == 0 else mini(100, int(float(connected_power_homes) / float(homes) * 100.0))
-	power_coverage = UtilityNetworkSimulation.coverage(power_capacity, people, connected_power_homes, homes)
-	water_coverage = UtilityNetworkSimulation.coverage(water_capacity, people, connected_water_homes, homes)
+	power_coverage = int(power_network.get("coverage", 100))
+	water_coverage = int(water_network.get("coverage", 100))
 	sewer_coverage = sewer_network_score
 	transit_coverage = _count_transit_connected_homes() if homes > 0 else 100
 	var scores: Array[int] = [power_coverage, water_coverage, sewer_network_score]
@@ -5763,7 +5754,7 @@ func _update_city_services() -> void:
 		scores.append(mini(100, int(float(school_capacity) / float(people) * 100.0)))
 		scores.append(mini(100, int(float(police_capacity) / float(people) * 100.0)))
 		scores.append(mini(100, int(float(fire_capacity) / float(people) * 100.0)))
-		scores.append(mini(100, int(float(waste_capacity) / float(people) * 100.0)))
+		scores.append(sewer_coverage)
 	var total_score := 0
 	for score in scores:
 		total_score += score
