@@ -26,6 +26,7 @@ const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
 const CityEconomyIntegration = preload("res://scripts/city_economy_integration.gd")
+const UtilityNetworkSimulation = preload("res://scripts/utility_network_simulation.gd")
 const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
 const BattlefieldController = preload("res://scripts/battlefield_3d_controller.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
@@ -65,6 +66,7 @@ const BUILD_COSTS := {
 
 var money := 25000
 var city_finance_state: Dictionary = {}
+var utility_network_state: Dictionary = UtilityNetworkSimulation.create_state()
 var regional_ai_state: Dictionary = {}
 var battlefield_controller: Node3D
 var population := 0
@@ -5335,6 +5337,10 @@ func _apply_waterborne_motion(vessel: Node3D, base_height: float, hull_length: f
 
 
 func _process(delta: float) -> void:
+	var previous_utility_state := utility_network_state.duplicate(true)
+	utility_network_state = UtilityNetworkSimulation.advance_outages(utility_network_state, delta)
+	if utility_network_state != previous_utility_state:
+		_refresh_stats()
 	_update_traffic(delta)
 	_update_trains(delta)
 	_animate_city(delta)
@@ -5455,9 +5461,13 @@ func _update_city_services() -> void:
 	employed_citizens = mini(workforce, jobs_available)
 	unemployed_citizens = maxi(0, workforce - employed_citizens)
 	employment_coverage = 100 if workforce == 0 else mini(100, int(float(employed_citizens) / float(workforce) * 100.0))
-	var power_capacity := _count_kind("power") * 120
+	var power_capacity := UtilityNetworkSimulation.active_capacity(placed_items, "power", utility_network_state)
 	var connected_power_homes := _count_connected_homes("power_line", "power")
-	var water_capacity := _count_kind("water") * 120
+	var water_facilities := placed_items.duplicate(true)
+	for facility in water_facilities:
+		if str(facility.get("kind", "")) == "water_tower":
+			facility.kind = "water"
+	var water_capacity := UtilityNetworkSimulation.active_capacity(water_facilities, "water", utility_network_state)
 	var connected_water_homes := _count_connected_homes("water_pipe", "water")
 	var connected_sewer_homes := _count_connected_homes("sewer", "waste")
 	var water_network_score := 100 if homes == 0 else mini(100, int(float(connected_water_homes) / float(homes) * 100.0))
@@ -5469,8 +5479,8 @@ func _update_city_services() -> void:
 	var fire_capacity := _count_kind("fire_station") * 120
 	var waste_capacity := _count_kind("waste") * 120
 	var power_network_score := 100 if homes == 0 else mini(100, int(float(connected_power_homes) / float(homes) * 100.0))
-	power_coverage = 100 if people == 0 else mini(100, mini(int(float(power_capacity) / float(people) * 100.0), power_network_score))
-	water_coverage = 100 if people == 0 else mini(100, mini(int(float(water_capacity) / float(people) * 100.0), water_network_score))
+	power_coverage = UtilityNetworkSimulation.coverage(power_capacity, people, connected_power_homes, homes)
+	water_coverage = UtilityNetworkSimulation.coverage(water_capacity, people, connected_water_homes, homes)
 	sewer_coverage = sewer_network_score
 	transit_coverage = _count_transit_connected_homes() if homes > 0 else 100
 	var scores: Array[int] = [power_coverage, water_coverage, sewer_network_score]
@@ -5980,6 +5990,7 @@ func _save_city(show_message := true) -> void:
 		"version": SAVE_VERSION,
 		"money": money,
 		"city_finance_state": city_finance_state,
+		"utility_network_state": utility_network_state,
 		"regional_ai_state": regional_ai_state,
 		"battlefield_state": battlefield_controller.save_state() if is_instance_valid(battlefield_controller) else {},
 		"population": population,
@@ -6040,6 +6051,8 @@ func _load_city() -> void:
 	money = int(parsed.get("money", 25000))
 	var saved_regional_ai: Variant = parsed.get("regional_ai_state", {})
 	regional_ai_state = RegionalCityAI.sanitize_region(saved_regional_ai) if saved_regional_ai is Dictionary and not saved_regional_ai.is_empty() else RegionalCityAI.create_region(money)
+	var saved_utility_state: Variant = parsed.get("utility_network_state", {})
+	utility_network_state = UtilityNetworkSimulation.sanitize_state(saved_utility_state)
 	var saved_finance: Variant = parsed.get("city_finance_state", {})
 	city_finance_state = CityEconomyIntegration.sanitize_state(saved_finance) if saved_finance is Dictionary and not saved_finance.is_empty() else CityEconomyIntegration.create_state(money)
 	# Finance state is authoritative for saves created after central treasury integration.
