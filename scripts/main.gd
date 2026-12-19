@@ -28,6 +28,8 @@ const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
 const CityEconomyIntegration = preload("res://scripts/city_economy_integration.gd")
 const UtilityNetworkSimulation = preload("res://scripts/utility_network_simulation.gd")
+const AviationFlightOperations = preload("res://scripts/aviation_flight_operations.gd")
+const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
 const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
 const BattlefieldController = preload("res://scripts/battlefield_3d_controller.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
@@ -68,6 +70,9 @@ const BUILD_COSTS := {
 var money := 25000
 var city_finance_state: Dictionary = {}
 var utility_network_state: Dictionary = UtilityNetworkSimulation.create_state()
+var aviation_operations: AviationFlightOperations = AviationFlightOperations.new()
+var aviation_revenue := 0
+var aviation_completed_flights := 0
 var regional_ai_state: Dictionary = {}
 var battlefield_controller: Node3D
 var population := 0
@@ -2887,6 +2892,10 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 		push_error("City placement aborted because catalogue assignment failed: " + kind)
 		root.queue_free()
 		return false
+	if kind == "airport":
+		var airport_id := _aviation_airport_id(point)
+		if not aviation_operations.airports.has(airport_id):
+			aviation_operations.register_airport(airport_id, 1, 2, 4, true)
 	occupied[_cell_key(point)] = true
 	if kind in ["road", "road_2lane", "road_4lane", "dirt_road", "bridge", "roundabout"]:
 		var road_key := _cell_key(point)
@@ -5383,6 +5392,7 @@ func _apply_waterborne_motion(vessel: Node3D, base_height: float, hull_length: f
 func _process(delta: float) -> void:
 	var previous_utility_state := utility_network_state.duplicate(true)
 	utility_network_state = UtilityNetworkSimulation.advance_outages(utility_network_state, delta)
+	_advance_aviation_operations(delta)
 	if utility_network_state.outages.keys() != previous_utility_state.outages.keys():
 		_refresh_stats()
 	_update_traffic(delta)
@@ -5459,6 +5469,32 @@ func _process(delta: float) -> void:
 		money = int(city_finance_state.treasury)
 		_refresh_stats()
 	_update_daylight()
+
+
+func _aviation_airport_id(point: Vector3) -> String:
+	return "AIRPORT_%d_%d" % [roundi(point.x / GRID), roundi(point.z / GRID)]
+
+
+func _advance_aviation_operations(delta: float) -> void:
+	if aviation_operations == null:
+		return
+	aviation_operations.advance(delta)
+	for flight_id in aviation_operations.flights.keys():
+		var flight: Dictionary = aviation_operations.flights[flight_id]
+		if str(flight.get("state", "")) != "complete" or bool(flight.get("treasury_settled", false)):
+			continue
+		# Passenger and cargo receipts are posted once when the aircraft reaches
+		# its destination; persisting the settlement flag prevents reload replay.
+		var passenger_receipts := int(flight.get("passengers", 0)) * 12
+		var cargo_receipts := int(flight.get("cargo", 0)) * 25
+		var revenue := passenger_receipts + cargo_receipts
+		if revenue > 0:
+			_credit_city_treasury(revenue, "aviation", "flight_passenger_and_cargo_receipts")
+		aviation_revenue += revenue
+		aviation_completed_flights += 1
+		flight["treasury_settled"] = true
+		aviation_operations.flights[flight_id] = flight
+
 
 func _update_daylight() -> void:
 	var sun_height := sin(day_clock * TAU)
@@ -6064,6 +6100,9 @@ func _save_city(show_message := true) -> void:
 		"rail_freight_revenue": rail_freight_revenue,
 		"rail_freight_deliveries": rail_freight_deliveries,
 		"rail_freight_train_state": rail_freight_train_state,
+		"aviation_operations": aviation_operations.save_state(),
+		"aviation_revenue": aviation_revenue,
+		"aviation_completed_flights": aviation_completed_flights,
 		"ship_navigation": ship_navigation.save_state() if ship_navigation != null else {},
 		"city_industry": industry_simulation.save_state() if industry_simulation != null else {},
 		"owned_plots": owned_plots.keys(),
@@ -6111,6 +6150,13 @@ func _load_city() -> void:
 	money = int(parsed.get("money", 25000))
 	var saved_regional_ai: Variant = parsed.get("regional_ai_state", {})
 	regional_ai_state = RegionalCityAI.sanitize_region(saved_regional_ai) if saved_regional_ai is Dictionary and not saved_regional_ai.is_empty() else RegionalCityAI.create_region(money)
+	var saved_aviation_state: Variant = parsed.get("aviation_operations", {})
+	if saved_aviation_state is Dictionary and not saved_aviation_state.is_empty():
+		if not aviation_operations.load_state(saved_aviation_state):
+			push_warning("Saved aviation operations were invalid; airport registrations will be rebuilt from city assets.")
+			aviation_operations = AviationFlightOperations.new()
+	aviation_revenue = maxi(0, int(parsed.get("aviation_revenue", 0)))
+	aviation_completed_flights = maxi(0, int(parsed.get("aviation_completed_flights", 0)))
 	var saved_utility_state: Variant = parsed.get("utility_network_state", {})
 	utility_network_state = UtilityNetworkSimulation.sanitize_state(saved_utility_state)
 	var saved_finance: Variant = parsed.get("city_finance_state", {})
