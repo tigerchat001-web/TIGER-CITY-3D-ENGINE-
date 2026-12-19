@@ -21,7 +21,9 @@ func _test_catalogue_has_unique_aircraft_and_models() -> void:
 		models[entry.model] = true
 	assert(AviationCatalog.entries_for_category("passenger").size() == 4)
 	assert(AviationCatalog.entries_for_category("cargo").size() == 2)
-	assert(AviationCatalog.entries_for_category("military").size() == 3)
+	assert(AviationCatalog.entries_for_category("military").size() == 5)
+	assert(AviationCatalog.get_entry("aircraft_military_fighter_jet").model == "assets/aviation/aircraft/military/mil-002.glb")
+	assert(AviationCatalog.get_entry("aircraft_military_attack_helicopter").model == "assets/models/military/aircraft/attack_helicopter.glb")
 	assert(AviationCatalog.get_entry("unknown_aircraft").is_empty())
 	assert(not AviationCatalog.model_is_available("unknown_aircraft"))
 

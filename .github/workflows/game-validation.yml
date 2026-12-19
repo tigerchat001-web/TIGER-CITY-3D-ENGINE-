@@ -58,7 +58,7 @@ jobs:
         run: |
           npm install --global @gltf-transform/cli
           set -e
-          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/maritime/*.glb; do
+          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb; do
             [ -f "$file" ] || continue
             decoded="${file%.glb}.decoded.glb"
             temp="${file%.glb}.godot-ready.glb"
@@ -123,6 +123,38 @@ jobs:
 
       - name: Run bus transit route and passenger regression tests
         run: godot --headless --path . --script res://scripts/tests/test_bus_transit.gd
+      - name: Run cross-system transport, port, military and airport integration tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_city_system_integration.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|Assertion failed|CITY SYSTEM INTEGRATION FAILED' "$log_file"; then
+            echo "Cross-system integration regression reported an error."
+            exit 1
+          fi
+          grep -q 'CITY_SYSTEM_INTEGRATION_TESTS: PASS' "$log_file" || { echo "Cross-system integration regression did not report success."; exit 1; }
+
+      - name: Run regional rival-city AI, diplomacy and conquest regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_regional_city_ai.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|REGIONAL CITY AI FAILED|REGIONAL_CITY_AI_TESTS: FAIL' "$log_file"; then
+            echo "Regional city AI regression reported an error."
+            exit 1
+          fi
+          grep -q 'REGIONAL_CITY_AI_TESTS: PASS' "$log_file" || { echo "Regional city AI regression did not report success."; exit 1; }
+
+      - name: Run 3D battlefield deployment, movement, rival AI, weapon and command regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_battlefield_simulation.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|BATTLEFIELD TEST FAILED|BATTLEFIELD_TESTS: FAIL' "$log_file"; then
+            echo "Battlefield regression reported an error."
+            exit 1
+          fi
+          grep -q 'BATTLEFIELD_TESTS: PASS' "$log_file" || { echo "Battlefield regression did not report success."; exit 1; }
 
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
@@ -254,16 +286,37 @@ jobs:
             assets/models/transit_real/train_coach.glb \
             assets/models/transit_real/train_locomotive.glb \
             assets/models/military/vehicles/type_plz05.glb \
+            assets/models/military/vehicles/type_m1a2.glb \
             assets/models/military/vehicles/type_phl03.glb \
             assets/models/military/vehicles/type_pac3.glb \
             assets/models/military/vehicles/type_m777.glb \
             assets/models/military/vehicles/type_m109a6.glb \
+            assets/models/military/personnel/modern_infantry_soldier.glb \
+            assets/models/military/personnel/special_forces_soldier.glb \
+            assets/models/military/vehicles/armored_personnel_carrier.glb \
+            assets/models/military/vehicles/military_transport_truck.glb \
+            assets/aviation/aircraft/military/mil-002.glb \
+            assets/models/military/aircraft/attack_helicopter.glb \
+            assets/models/military/naval/military_frigate_type_054a.glb \
+            assets/models/military/buildings/military_barracks.glb \
+            assets/models/military/buildings/military_headquarters.glb \
             assets/models/real_city/houses/house_bungalow.glb \
             assets/models/maritime/cargo_ship.glb; do
             [ -f "$file" ] || continue
             test -s "$file.import" || { echo "Missing Godot import metadata: $file.import"; exit 1; }
           done
           echo "seconds=$(( $(date +%s) - import_started ))" >> "$GITHUB_OUTPUT"
+
+      - name: Import and validate the first ten military asset models
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_military_asset_catalog.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|MILITARY_ASSET_TEST_FAILED|MILITARY_ASSET_CATALOG_TESTS: FAIL' "$log_file"; then
+            echo "Military asset catalogue import validation reported an error."
+            exit 1
+          fi
+          grep -q 'MILITARY_ASSET_CATALOG_TESTS: PASS models=10' "$log_file" || { echo "Military asset import validation did not report all ten models."; exit 1; }
 
       - name: Validate imported resources with resumable checkpoint
         id: resource-validation
@@ -359,12 +412,12 @@ jobs:
         run: |
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/visual_audit_capture.gd
 
-      - name: Capture all seven real military catalogue previews
+      - name: Capture all 17 military catalogue previews
         run: |
           set -euo pipefail
           log_file="$(mktemp)"
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/military_catalog_visual_audit.gd 2>&1 | tee "$log_file"
-          grep -q 'MILITARY_AUDIT_PASS models=8' "$log_file" || { echo "Military catalogue did not prove the base plus all seven vehicle previews."; exit 1; }
+          grep -q 'MILITARY_AUDIT_PASS models=17' "$log_file" || { echo "Military catalogue did not prove the base plus all seven vehicle previews."; exit 1; }
 
       - name: Select and deploy all seven military vehicles in gameplay
         run: |
@@ -372,6 +425,13 @@ jobs:
           log_file="$(mktemp)"
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/military_deployment_visual_audit.gd 2>&1 | tee "$log_file"
           grep -q 'MILITARY_DEPLOY_AUDIT_PASS deployed=7' "$log_file" || { echo "Military deployment audit did not prove all seven vehicles were placed."; exit 1; }
+
+      - name: Deploy first-wave soldiers and support vehicles using imported models
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/military_battlefield_asset_visual_audit.gd 2>&1 | tee "$log_file"
+          grep -q 'MILITARY_BATTLEFIELD_ASSET_AUDIT_PASS deployed=4' "$log_file" || { echo "First-wave battlefield asset deployment audit did not pass."; exit 1; }
 
       - name: Place Military Post on flat terrain and verify parked M1A2
         run: |
@@ -407,8 +467,10 @@ jobs:
         run: |
           set -euo pipefail
           branch="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
-          git fetch origin main "${branch}"
-          git checkout -B "${branch}" "origin/${branch}"
+          # The workflow already checked out the tested commit. Do not switch
+          # branches here: earlier import steps may have generated temporary
+          # normalized GLBs, and checkout would abort on those local changes.
+          git fetch origin main
           archive='assets/buildings/military_post/TIGER_CITY_3D_Military_Post_Godot.zip'
           git show "origin/main:${archive}" > /tmp/military-post.zip
           test -s /tmp/military-post.zip
@@ -468,7 +530,7 @@ jobs:
               git push origin "HEAD:${branch}"
             fi
           else
-            git reset
+            echo "Pull request validation: extracted assets were audited without staging or changing the branch."
           fi
 
       - name: Upload visual audit evidence and machine report

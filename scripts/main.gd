@@ -25,6 +25,9 @@ const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
 const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
+const CityEconomyIntegration = preload("res://scripts/city_economy_integration.gd")
+const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
+const BattlefieldController = preload("res://scripts/battlefield_3d_controller.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
 const TigressCityNeeds = preload("res://scripts/tigress_city_needs.gd")
 const PLOT_SIZE := 8.0
@@ -61,6 +64,9 @@ const BUILD_COSTS := {
 }
 
 var money := 25000
+var city_finance_state: Dictionary = {}
+var regional_ai_state: Dictionary = {}
+var battlefield_controller: Node3D
 var population := 0
 var jobs_available := 0
 var employed_citizens := 0
@@ -184,13 +190,45 @@ func _ready() -> void:
 	_setup_camera()
 	_setup_ui()
 	_create_traffic()
+	city_finance_state = CityEconomyIntegration.create_state(money)
+	regional_ai_state = RegionalCityAI.create_region(money)
 	_load_city()
+	_setup_battlefield()
 	_industry_rebuild()
 	_create_trains()
 	_refresh_stats()
 	if is_instance_valid(level_label):
 		level_label.text = "LEVEL %d / %d - XP %d" % [player_level, MAX_LEVEL, player_xp]
 	_show_tigress_mission()
+
+func _setup_battlefield() -> void:
+	battlefield_controller = BattlefieldController.new()
+	battlefield_controller.name = "Battlefield3D"
+	city_items.add_child(battlefield_controller)
+	if int(city_finance_state.military.get("personnel", 0)) == 0:
+		city_finance_state.military.personnel = 80
+	if int(city_finance_state.military.get("fuel", 0)) == 0:
+		city_finance_state.military.fuel = 500
+	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
+	battlefield_controller.unit_deployed.connect(_on_battlefield_unit_deployed)
+	var saved_battlefield: Variant = {}
+	var save_result: Dictionary = CitySaveStore.read_best(SAVE_PATH, SAVE_BACKUP_PATH)
+	if bool(save_result.get("ok", false)):
+		saved_battlefield = save_result.get("data", {}).get("battlefield_state", {})
+	battlefield_controller.load_state(saved_battlefield if saved_battlefield is Dictionary else {})
+
+func _on_battlefield_unit_deployed(cost: int, personnel: int, fuel: int, unit_id: String) -> void:
+	if not _charge_city_treasury(cost, "military", "battlefield_unit_deployment"):
+		push_warning("Battlefield deployment was rejected by the city treasury: " + unit_id)
+		return
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	city_finance_state.military.personnel = maxi(0, int(city_finance_state.military.get("personnel", 0)) - personnel)
+	city_finance_state.military.fuel = maxi(0, int(city_finance_state.military.get("fuel", 0)) - fuel)
+	if is_instance_valid(money_label):
+		money_label.text = "$%s" % _format_money(money)
+	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
+	_set_status("Military unit deployed: " + unit_id)
 
 func _setup_environment() -> void:
 	var environment := Environment.new()
@@ -611,7 +649,9 @@ func _buy_plot(point: Vector3) -> void:
 		_play_sound("error")
 		_set_status("Not enough coins. Plot price: " + str(PLOT_PRICE))
 		return
-	money -= PLOT_PRICE
+	if not _charge_city_treasury(PLOT_PRICE, "land_management", "plot_purchase"):
+		_set_status("Treasury balance changed; land purchase cancelled.")
+		return
 	owned_plots[key] = true
 	_update_plot_overlay()
 	_play_sound("build")
@@ -1546,6 +1586,15 @@ func _format_compact_number(value: int) -> String:
 	return str(value)
 
 
+func _format_money(value: int) -> String:
+	var raw := str(absi(value))
+	var grouped_suffix := ""
+	while raw.length() > 3:
+		grouped_suffix = "," + raw.substr(raw.length() - 3, 3) + grouped_suffix
+		raw = raw.substr(0, raw.length() - 3)
+	return ("-" if value < 0 else "") + raw + grouped_suffix
+
+
 func _catalogue_stylebox(fill: Color, border_color: Color, border_width: int = 1) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
@@ -1806,7 +1855,7 @@ func _show_industries_catalogue() -> void:
 			model = Node3D.new()
 			_build_building(model, 4, Color(0.59, 0.61, 0.62), "factory")
 		else:
-			model.scale = Vector3.ONE * 0.34
+			model.scale = Vector3.ONE * float(entry.get("preview_scale", 0.34))
 			_enhance_model_materials(model)
 		thumb_root.add_child(model)
 		var thumb_bounds := _collect_preview_bounds(model)
@@ -1867,7 +1916,7 @@ func _show_military_catalogue() -> void:
 	catalogue.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	build_scroll.add_child(catalogue)
 	var intro := Label.new()
-	intro.text = "MILITARY VEHICLE DEPOT • 7 IMPORTED 3D MODELS\\nChoose a vehicle to inspect its live 3D preview, then tap an owned plot to deploy it at your base."
+	intro.text = "MILITARY ASSET DEPOT • 17 MODEL ENTRIES\\nGround units deploy to the battlefield, structures are built on owned plots, and aircraft/naval assets show their live 3D previews."
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	catalogue.add_child(intro)
 	for entry in MilitaryCatalog.entries():
@@ -1906,23 +1955,56 @@ func _show_military_catalogue() -> void:
 		role.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		details.add_child(role)
 		var status := Label.new()
+		var deployment := str(entry.get("deployment", "city"))
 		if not model_available:
 			status.text = "MODEL FILE MISSING"
 		elif not unlocked:
 			status.text = "LOCKED • CITY LEVEL %d" % int(entry.level)
+		elif deployment == "airbase":
+			status.text = "PREVIEW READY • MILITARY AIRBASE REQUIRED"
+		elif deployment == "naval":
+			status.text = "PREVIEW READY • NAVAL BASE REQUIRED"
 		else:
 			status.text = "READY • %d COINS" % int(entry.cost)
 		status.add_theme_color_override("font_color", Color(0.48, 0.92, 0.68) if model_available and unlocked else Color(0.95, 0.65, 0.36))
 		details.add_child(status)
 		var select_button := Button.new()
-		select_button.text = "SELECT & DEPLOY"
+		select_button.text = "DEPLOY TO BATTLEFIELD" if deployment == "battlefield" else ("SELECT / BUILD" if deployment == "city" else "VIEW 3D MODEL")
 		select_button.disabled = not (model_available and unlocked)
 		select_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		select_button.pressed.connect(_on_build_tool_selected.bind(kind))
+		select_button.pressed.connect(_on_military_catalogue_entry_selected.bind(kind))
 		details.add_child(select_button)
 		if not model_available or not unlocked:
 			card.modulate = Color(0.52, 0.52, 0.52, 0.86)
-	_set_status("Military catalogue: 7 vehicle models listed; select an unlocked model to preview and deploy.")
+	_set_status("Military catalogue: %d registered model entries." % MilitaryCatalog.entries().size())
+
+func _on_military_catalogue_entry_selected(kind: String) -> void:
+	var entry := MilitaryCatalog.get_entry(kind)
+	if entry.is_empty():
+		_set_status("Military asset registration missing: " + kind)
+		return
+	var deployment := str(entry.get("deployment", "city"))
+	if deployment == "battlefield":
+		if not is_instance_valid(battlefield_controller):
+			_set_status("Battlefield command system is unavailable.")
+			return
+		var unit_kind := str(entry.get("unit_kind", ""))
+		var battlefield_state_value: Variant = battlefield_controller.get("state")
+		var battlefield_state: Dictionary = battlefield_state_value if battlefield_state_value is Dictionary else {}
+		var units: Array = battlefield_state.get("units", [])
+		var spawn_index := units.size()
+		var spawn := Vector3(-28.0 + float(spawn_index % 4) * 5.0, 0.0, -24.0 + float(spawn_index / 4) * 5.0)
+		if bool(battlefield_controller.call("deploy", unit_kind, "player", spawn)):
+			_show_asset_preview(kind)
+			_set_status(str(entry.get("name", kind)) + " deployed to battlefield.")
+		else:
+			_set_status("Deployment rejected: check treasury, personnel and fuel.")
+	elif deployment == "city":
+		_on_build_tool_selected(kind)
+	else:
+		_show_asset_preview(kind)
+		var requirement := "operational military airbase" if deployment == "airbase" else "naval base and navigable water"
+		_set_status(str(entry.get("name", kind)) + " preview loaded. Deployment requires an " + requirement + ".")
 
 func _mount_military_preview(view: SubViewport, model_path: String) -> void:
 	for child in view.get_children():
@@ -2035,6 +2117,26 @@ func _build_military_post(root: Node3D) -> void:
 				vehicle.set_meta("military_vehicle", true)
 				vehicle.set_meta("military_kind", "military_m1a2")
 				vehicle.set_meta("parked_in_military_post", true)
+
+func _build_military_structure(root: Node3D, kind: String) -> void:
+	var entry := MilitaryCatalog.get_entry(kind)
+	var model_path := "res://" + str(entry.get("model", ""))
+	if model_path.is_empty() or not ResourceLoader.exists(model_path):
+		push_error("Military structure model resource missing: " + model_path)
+		return
+	var packed := load(model_path) as PackedScene
+	if packed == null:
+		push_error("Military structure model could not be imported: " + model_path)
+		return
+	var model := packed.instantiate() as Node3D
+	if model == null:
+		push_error("Military structure model root is not Node3D: " + model_path)
+		return
+	root.add_child(model)
+	_fit_military_model(model, float(entry.get("footprint", 7.0)))
+	root.set_meta("military_structure", true)
+	root.set_meta("military_kind", kind)
+	root.set_meta("military_name", str(entry.get("name", kind)))
 
 func _build_military_vehicle(root: Node3D, kind: String) -> void:
 	var entry := MilitaryCatalog.get_entry(kind)
@@ -2190,12 +2292,14 @@ func _spawn_catalog_ship(kind: String) -> void:
 		_set_status("Not enough coins to purchase this vessel.")
 		return
 	if not creative_mode:
-		money -= cost
+		if not _charge_city_treasury(cost, "port", "vessel_purchase"):
+			_set_status("Treasury balance changed; vessel purchase cancelled.")
+			return
 	var lane_z := 350.0 + float(ships.size() % 3) * 18.0
 	var lane_x := -180.0 + float(ships.size() % 8) * 42.0
 	if not _add_city_item(kind, Vector3(lane_x, 0.0, lane_z), true):
 		if not creative_mode:
-			money += cost
+			_credit_city_treasury(cost, "port", "failed_vessel_deployment_refund")
 			_refresh_stats()
 		_set_status("%s could not be deployed; no coins charged." % str(entry.get("name", kind)))
 		return
@@ -2573,9 +2677,13 @@ func _place_item(kind: String, point: Vector3) -> void:
 		_play_sound("error")
 		_set_status("Not enough coins")
 		return
-	money -= cost
+	if cost > 0:
+		if not _charge_city_treasury(cost, "construction", "building_or_infrastructure_purchase"):
+			_set_status("Treasury balance changed; construction cancelled.")
+			return
 	if not _add_city_item(kind, point, true):
-		money += cost
+		if cost > 0:
+			_credit_city_treasury(cost, "construction", "failed_build_refund")
 		_play_sound("error")
 		_refresh_stats()
 		_set_status(kind.capitalize() + " could not be built • no coins charged")
@@ -2585,7 +2693,7 @@ func _place_item(kind: String, point: Vector3) -> void:
 	_set_status(kind.capitalize() + " built • -" + str(cost) + " coins")
 
 func _is_building_kind(kind: String) -> bool:
-	return BuildingCatalog.is_building(kind) or kind in ["military_post", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
+	return BuildingCatalog.is_building(kind) or kind in ["military_post", "military_barracks", "military_headquarters", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
 
 func _has_road_clearance(point: Vector3) -> bool:
 	# Check all eight neighbouring cells: road tiles include wide carriageways,
@@ -2632,6 +2740,8 @@ func _required_level(kind: String) -> int:
 		"power_transformer", "park_fountain":
 			return 25
 		"military_post": return 8
+		"military_barracks": return 6
+		"military_headquarters": return 10
 		"military_m1a2": return 5
 		"military_m777": return 6
 		"military_m109a6": return 7
@@ -2697,6 +2807,8 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 				return false
 		"military_post":
 			_build_military_post(root)
+		"military_barracks", "military_headquarters":
+			_build_military_structure(root, kind)
 		"military_m1a2", "military_m109a6", "military_m777", "military_pac3", "military_hq9", "military_phl03", "military_plz05":
 			_build_military_vehicle(root, kind)
 		"hospital", "school", "police", "fire_station", "water_tower", "sewage_plant", "wind_turbine", "park_fountain":
@@ -2751,8 +2863,9 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 				root.set_meta("ship_kind", kind)
 				root.set_meta("ocean_lane_z", point.z)
 				root.set_meta("water_base_y", root.position.y)
-				root.set_meta("water_hull_length", 16.0)
-				root.set_meta("water_hull_beam", 4.2)
+				var ship_entry := ShipCatalog.get_entry(kind)
+				root.set_meta("water_hull_length", float(ship_entry.get("hull_length", 16.0)))
+				root.set_meta("water_hull_beam", float(ship_entry.get("hull_beam", 4.2)))
 				ships.append(root)
 			elif BuildingCatalog.is_building(kind):
 				if not _build_catalogue_placement_building(root, kind, item_level, assignment_overrides):
@@ -4522,7 +4635,7 @@ func _erase_at(point: Vector3) -> void:
 	for index in range(placed_items.size() - 1, -1, -1):
 		var entry: Dictionary = placed_items[index]
 		if _cell_key(Vector3(float(entry.x), 0, float(entry.z))) == key:
-			money += int(float(BUILD_COSTS.get(str(entry.kind), 0)) * 0.5)
+			_credit_city_treasury(int(float(BUILD_COSTS.get(str(entry.kind), 0)) * 0.5), "construction", "demolition_refund")
 			placed_items.remove_at(index)
 			break
 	_rebuild_city()
@@ -5140,7 +5253,7 @@ func _update_traffic(delta: float) -> void:
 					var service: Dictionary = BusTransit.serve_stop(route, waiting, int(onboard / 3))
 					route = service["route"]
 					bus_fare_revenue += int(service["revenue"])
-					money += int(service["revenue"])
+					_credit_city_treasury(int(service["revenue"]), "public_transit", "bus_fares")
 					vehicle.set_meta("bus_passengers", int(service["passengers"]))
 					route = BusTransit.advance_stop(route)
 					bus_routes[0] = route
@@ -5268,6 +5381,9 @@ func _process(delta: float) -> void:
 		_save_city(false)
 	if economy_elapsed >= 60.0:
 		economy_elapsed = 0.0
+		# Rival cities advance on the same simulation clock as the player's economy.
+		# Their state is persisted independently from the player's city treasury.
+		regional_ai_state = RegionalCityAI.advance_ai(regional_ai_state, 1)
 		var residents := _count_kind("residential")
 		var shops := _count_kind("commercial")
 		var factories := _count_kind("industrial")
@@ -5286,7 +5402,11 @@ func _process(delta: float) -> void:
 		var utility_cost := _count_kind("power") * 55 + _count_kind("water") * 38 + _count_kind("waste") * 42 + _count_kind("sewer") * 3 + _count_kind("water_pipe") * 2
 		var public_service_cost := _count_kind("clinic") * 28 + _count_kind("school") * 24 + _count_kind("police") * 30 + _count_kind("fire_station") * 32
 		expenses_per_minute = road_cost + transit_cost + utility_cost + public_service_cost
-		money += income_per_minute - expenses_per_minute
+		_sync_city_finance()
+		var paid_expense := mini(expenses_per_minute, int(city_finance_state.get("treasury", money)) + income_per_minute)
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_taxation", "district_and_household_taxes", income_per_minute, 0)
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_services", "roads_transit_utilities_and_services", 0, paid_expense)
+		money = int(city_finance_state.treasury)
 		_refresh_stats()
 	_update_daylight()
 
@@ -5576,7 +5696,9 @@ func _upgrade_selected_building() -> void:
 		_set_status("Not enough coins to upgrade. Required: %d" % cost)
 		return
 	if not creative_mode:
-		money -= cost
+		if not _charge_city_treasury(cost, "construction", "building_upgrade"):
+			_set_status("Treasury balance changed; upgrade cancelled.")
+			return
 	item["level"] = level + 1
 	placed_items[selected_item_index] = item
 	_rebuild_city()
@@ -5593,7 +5715,7 @@ func _demolish_selected_building() -> void:
 		return
 	var item: Dictionary = placed_items[selected_item_index]
 	var refund := int(float(BUILD_COSTS.get(str(item.kind), 0)) * 0.5 * float(int(item.get("level", 1))))
-	money += refund
+	_credit_city_treasury(refund, "construction", "selected_building_demolition_refund")
 	placed_items.remove_at(selected_item_index)
 	selected_item_index = -1
 	_rebuild_city()
@@ -5820,10 +5942,46 @@ func _refresh_stats() -> void:
 	if happiness_node is Label:
 		happiness_node.text = "HAPPINESS " + str(city_happiness) + "%"
 
+func _charge_city_treasury(amount: int, system: String, category: String) -> bool:
+	_sync_city_finance()
+	if amount < 0 or money < amount:
+		return false
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, system, category, 0, amount)
+	if int(city_finance_state.get("treasury", money)) != money - amount:
+		return false
+	money = int(city_finance_state.treasury)
+	return true
+
+func _credit_city_treasury(amount: int, system: String, category: String) -> void:
+	_sync_city_finance()
+	if amount <= 0:
+		return
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, system, category, amount, 0)
+	money = int(city_finance_state.get("treasury", money))
+
+func _sync_city_finance() -> void:
+	if city_finance_state.is_empty():
+		city_finance_state = CityEconomyIntegration.create_state(money)
+	var recorded_balance := int(city_finance_state.get("treasury", money))
+	var difference := money - recorded_balance
+	if difference > 0:
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_operations", "construction_or_other_income", difference, 0)
+	elif difference < 0:
+		city_finance_state = CityEconomyIntegration.post_transaction(city_finance_state, "city_operations", "construction_or_other_expense", 0, -difference)
+	money = int(city_finance_state.get("treasury", money))
+
 func _save_city(show_message := true) -> void:
+	_sync_city_finance()
 	var payload := {
 		"version": SAVE_VERSION,
 		"money": money,
+		"city_finance_state": city_finance_state,
+		"regional_ai_state": regional_ai_state,
+		"battlefield_state": battlefield_controller.save_state() if is_instance_valid(battlefield_controller) else {},
 		"population": population,
 		"player_level": player_level,
 		"player_xp": player_xp,
@@ -5880,6 +6038,13 @@ func _load_city() -> void:
 	rail_switch_routes = parsed.get("rail_switch_routes", {}) if parsed.get("rail_switch_routes", {}) is Dictionary else {}
 	rail_fare_revenue = maxi(0, int(parsed.get("rail_fare_revenue", 0)))
 	money = int(parsed.get("money", 25000))
+	var saved_regional_ai: Variant = parsed.get("regional_ai_state", {})
+	regional_ai_state = RegionalCityAI.sanitize_region(saved_regional_ai) if saved_regional_ai is Dictionary and not saved_regional_ai.is_empty() else RegionalCityAI.create_region(money)
+	var saved_finance: Variant = parsed.get("city_finance_state", {})
+	city_finance_state = CityEconomyIntegration.sanitize_state(saved_finance) if saved_finance is Dictionary and not saved_finance.is_empty() else CityEconomyIntegration.create_state(money)
+	# Finance state is authoritative for saves created after central treasury integration.
+	if saved_finance is Dictionary and not saved_finance.is_empty():
+		money = int(city_finance_state.treasury)
 	player_level = clampi(int(parsed.get("player_level", 1)), 1, MAX_LEVEL)
 	player_xp = maxi(0, int(parsed.get("player_xp", 0)))
 	mission_index = clampi(int(parsed.get("mission_index", 0)), 0, 49)
@@ -6062,7 +6227,7 @@ func _claim_tigress_mission() -> void:
 		return
 	var mission: Dictionary = evaluation.get("mission", {})
 	var reward := int(mission.get("reward", 500 + mission_index * 75))
-	money += reward
+	_credit_city_treasury(reward, "tigress_campaign", "mission_reward")
 	player_xp += int(mission.get("xp", 1000 + mission_index * 25))
 	while player_level < MAX_LEVEL and player_xp >= player_level * 30:
 		player_xp -= player_level * 30
