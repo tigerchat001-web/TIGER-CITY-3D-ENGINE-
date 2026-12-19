@@ -1145,6 +1145,7 @@ func _setup_ui() -> void:
 	side_col.add_child(service_map_button)
 	aviation_dispatch_panel = AviationDispatchPanel.new()
 	aviation_dispatch_panel.configure(aviation_operations)
+	aviation_dispatch_panel.dispatch_requested.connect(_on_aviation_dispatch_requested)
 	side_col.add_child(aviation_dispatch_panel)
 	var switch_mode_button := Button.new()
 	switch_mode_button.name = "RailSwitchModeButton"
@@ -5574,6 +5575,29 @@ func _aviation_flight_visual_progress(flight: Dictionary) -> float:
 		"landing": return lerpf(0.94, 0.98, stage_progress)
 		"taxi_in": return lerpf(0.98, 1.0, stage_progress)
 	return 0.0
+
+
+func _on_aviation_dispatch_requested(origin: String, destination: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String) -> void:
+	if industry_simulation == null:
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: city industry inventory is unavailable.")
+		return
+	var aircraft_id := "AIRCRAFT_" + origin + "_TURBOPROP"
+	var available_cargo := int(industry_simulation.inventory.get(cargo_resource, 0))
+	if cargo_units > 0 and available_cargo < cargo_units:
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: only %d units of %s are in city stock." % [available_cargo, cargo_resource])
+		return
+	if not aviation_operations.schedule_route(flight_id, aircraft_id, origin, destination, passengers, cargo_units, 0.0):
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: aircraft, runway, gate, route or passenger capacity is unavailable.")
+		return
+	var flight: Dictionary = aviation_operations.flights.get(flight_id, {})
+	flight["cargo_resource"] = cargo_resource if cargo_units > 0 else ""
+	aviation_operations.flights[flight_id] = flight
+	if cargo_units > 0:
+		industry_simulation.inventory[cargo_resource] = available_cargo - cargo_units
+		_save_city(false)
+	aviation_dispatch_panel.set_dispatch_result(true, "Flight %s dispatched. Loaded %d passengers and %d %s units from city stock." % [
+		flight_id, passengers, cargo_units, cargo_resource if cargo_units > 0 else "cargo"
+	])
 
 
 func _update_daylight() -> void:
