@@ -30,6 +30,10 @@ func _initialize() -> void:
 	_expect(str(ops.get_flight("flight-01").state) == "complete")
 	_expect(str(ops.aircraft["plane-01"].airport) == "MWZ")
 	_expect(str(ops.aircraft["plane-01"].state) == "parked")
+	var receipts := ops.collect_completed_flight_receipts()
+	_expect(receipts.size() == 2)
+	_expect(int(receipts[0].revenue) + int(receipts[1].revenue) == 1240)
+	_expect(ops.collect_completed_flight_receipts().is_empty())
 	# A completed arrival releases destination capacity for a new inbound flight.
 	_expect(ops.schedule_route("flight-03", "plane-03", "DAR", "MWZ", 20, 0, 100.0))
 	var restored := FlightOperations.new()
