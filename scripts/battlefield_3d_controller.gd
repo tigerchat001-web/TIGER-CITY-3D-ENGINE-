@@ -1,6 +1,7 @@
 extends Node3D
 ## Visible battlefield units, animated movement, and touch-friendly command panel.
 signal unit_deployed(cost: int, personnel: int, fuel: int, unit_id: String)
+signal defense_incident_requested(domain: String, severity: int, position: Vector3)
 
 const Simulation = preload("res://scripts/battlefield_simulation.gd")
 const MilitaryCatalog = preload("res://scripts/military_catalog.gd")
@@ -12,6 +13,8 @@ var personnel := 80
 var fuel := 500
 var _ui: CanvasLayer
 var _ai_elapsed := 0.0
+var _defense_status := "DEFENCE • NOT SCANNED"
+var deployment_authorizer: Callable
 
 func _ready() -> void:
 	state = Simulation.create_state()
@@ -30,14 +33,34 @@ func set_resources(balance: int, available_personnel: int, available_fuel: int) 
 	personnel = maxi(0,available_personnel)
 	fuel = maxi(0,available_fuel)
 
+func set_deployment_authorizer(callback: Callable) -> void:
+	deployment_authorizer = callback
+
+func set_defense_status(value: String) -> void:
+	_defense_status = value
+	_refresh_panel()
+
+func _request_defense_incident(domain: String, severity: int) -> void:
+	var incident_position := Vector3.ZERO
+	if domain == "sea":
+		# The playable coastline sits on the southern/eastern edge of the city map.
+		incident_position = Vector3(0.0, 0.0, 270.0)
+	defense_incident_requested.emit(domain,severity,incident_position)
+	_refresh_panel()
+
 func deploy(kind: String, owner: String = "player", position: Vector3 = Vector3.ZERO) -> bool:
 	var result := Simulation.deploy_unit(state,owner,kind,position,treasury,{"personnel":personnel,"fuel":fuel})
 	if not bool(result.ok):
 		return false
+	# The city ledger authorizes and books the charge before the unit is committed.
+	if deployment_authorizer.is_valid():
+		if not bool(deployment_authorizer.call(int(result.cost),int(result.personnel),int(result.fuel))):
+			return false
+	else:
+		treasury -= int(result.cost)
+		personnel -= int(result.personnel)
+		fuel -= int(result.fuel)
 	state = result.state
-	treasury -= int(result.cost)
-	personnel -= int(result.personnel)
-	fuel -= int(result.fuel)
 	_create_visual(Simulation.get_unit(state,str(result.unit_id)))
 	unit_deployed.emit(int(result.cost),int(result.personnel),int(result.fuel),str(result.unit_id))
 	selected_unit_id = str(result.unit_id)
@@ -241,8 +264,8 @@ func _build_command_panel() -> void:
 	add_child(_ui)
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	panel.position = Vector2(-365,-255)
-	panel.size = Vector2(350,240)
+	panel.position = Vector2(-365,-305)
+	panel.size = Vector2(350,290)
 	_ui.add_child(panel)
 	var column := VBoxContainer.new()
 	panel.add_child(column)
@@ -270,6 +293,11 @@ func _build_command_panel() -> void:
 	_add_button(row5,"SPECIAL FORCES",func(): deploy("special_forces","player",Vector3(-18,0,-24)))
 	_add_button(row5,"DEPLOY APC",func(): deploy("apc","player",Vector3(-18,0,-30)))
 	_add_button(row5,"SUPPLY TRUCK",func(): deploy("military_truck","player",Vector3(-18,0,-36)))
+	var row6 := HBoxContainer.new()
+	column.add_child(row6)
+	_add_button(row6,"AIR ALERT",func(): _request_defense_incident("air",70))
+	_add_button(row6,"GROUND ALERT",func(): _request_defense_incident("ground",55))
+	_add_button(row6,"SEA ALERT",func(): _request_defense_incident("sea",60))
 	var status := Label.new()
 	status.name = "BattleStatus"
 	column.add_child(status)
@@ -304,4 +332,4 @@ func _refresh_panel() -> void:
 		return
 	var status := _ui.find_child("BattleStatus",true,false) as Label
 	if is_instance_valid(status):
-		status.text = "Selected: %s | Units: %d | Balance: %d" % [selected_unit_id if not selected_unit_id.is_empty() else "none",state.units.size(),treasury]
+		status.text = "Selected: %s | Units: %d | Balance: %d\n%s" % [selected_unit_id if not selected_unit_id.is_empty() else "none",state.units.size(),treasury,_defense_status]

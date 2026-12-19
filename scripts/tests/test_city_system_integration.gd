@@ -19,6 +19,7 @@ func _run() -> void:
 	_test_port_trade_and_treasury(state)
 	_test_military_base_supply_and_aircraft(state)
 	_test_airport_end_to_end(state)
+	_test_airport_route_lifecycle(state)
 	_test_catalogue_and_save_round_trip(state)
 	_test_central_treasury_ledger(state)
 	if _failed:
@@ -95,6 +96,25 @@ func _test_airport_end_to_end(source: Dictionary) -> void:
 	no_gate = Integration.register_aircraft(no_gate, "aircraft_passenger_turboprop", 1)
 	no_gate = Integration.schedule_flight(no_gate, "aircraft_passenger_turboprop", 20, 0, 10, 10, 0, 1)
 	_expect(no_gate.airport.flights.is_empty(), "airport cannot operate flights without gates")
+
+func _test_airport_route_lifecycle(source: Dictionary) -> void:
+	var state := source.duplicate(true)
+	state = Integration.add_airport_infrastructure(state, 2, 3, 2, 4, 20, 500)
+	state = Integration.airport_register(state, "DAR", 1, 2, 2, true)
+	state = Integration.airport_register(state, "MWZ", 1, 1, 2, true)
+	state = Integration.airport_register_aircraft(state, "AIR-001", "aircraft_passenger_turboprop", "DAR")
+	var before := int(state.treasury)
+	state = Integration.airport_schedule_route(state, "FLIGHT-001", "AIR-001", "DAR", "MWZ", 60, 2, 1.0, 100, 10, 5, 200)
+	_expect(state.airport.flights.size() == 1, "route-based flight must be recorded against the central airport state")
+	_expect(int(state.treasury) == before - 200 and int(state.airport.fuel) == 400, "dispatch must debit operating costs and consume fuel")
+	if state.airport.flights.size() == 1:
+		state = Integration.advance_airport_flights(state, 66.0)
+		_expect(str(state.airport.flights[0].get("state", "")) == "complete", "flight must progress through taxi, takeoff, cruise, approach, landing and taxi-in")
+		_expect(int(state.treasury) == before + 410, "completed route must credit passenger and cargo revenue exactly once")
+		state = Integration.advance_airport_flights(state, 120.0)
+		_expect(int(state.treasury) == before + 410, "subsequent ticks must not double-credit completed flight revenue")
+		var restored := Integration.sanitize_state(state)
+		_expect(restored.airport.flight_ops.flights.has("FLIGHT-001"), "flight operations must survive finance-state save/load sanitization")
 
 func _test_catalogue_and_save_round_trip(source: Dictionary) -> void:
 	var catalogue := Integration.military_catalogue_entries()

@@ -227,11 +227,14 @@ const ASSIGNMENTS := {
     "reason": "Existing placement scene wrapper; procedural geometry until semantic GLB assignment is verified."
   },
   "stadium": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/buildings_hd/stadium.glb",
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ASSET-LICENSE.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated stadium GLB and repository-level MIT provenance are recorded; Godot import, scene load, visual fit and thumbnail remain unverified."
   },
   "museum": {
     "source_type": "legacy_builder",
@@ -272,16 +275,16 @@ const ASSIGNMENTS := {
   "education_secondary": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/civic/university.glb",
+    "source_path": "res://assets/models/real_city/civic/school.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
+    "reason": "Dedicated civic school GLB candidate; visual identity and runtime manifestation still require validation."
   },
   "education_college": {
-    "source_type": "glb",
-    "builder": "glb",
-    "source_path": "res://assets/models/real_city/civic/university.glb",
+    "source_type": "legacy_builder",
+    "builder": "procedural_fallback",
+    "source_path": "",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
+    "reason": "No distinct college-specific model is currently assigned; do not reuse the university model as a duplicate."
   },
   "university": {
     "source_type": "glb",
@@ -326,18 +329,18 @@ const ASSIGNMENTS := {
     "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
   },
   "transport_airport": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/aviation/buildings/bld-002.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "International passenger terminal asset; CC0-1.0 provenance is recorded in assets/aviation/manifest.json. Import and in-game fit remain unverified."
   },
   "airport": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/aviation/buildings/bld-001.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Domestic passenger terminal asset; CC0-1.0 provenance is recorded in assets/aviation/manifest.json. Import and in-game fit remain unverified."
   },
   "harbor": {
     "source_type": "procedural",
@@ -420,11 +423,14 @@ const ASSIGNMENTS := {
     "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
   },
   "power": {
-    "source_type": "procedural",
-    "builder": "service",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/catalogue_verified/models/utilities/power-plant-innerscene.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/catalogue_verified/ASSET_CREDITS.md",
+    "source_url": "https://www.innerscene.com/tools/library/3d-parts/power-plant-with-cooling-towers-5c41b0c9",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing service gameplay builder; candidate GLB is not yet approved for placement."
+    "reason": "Dedicated power-plant GLB with CC0 provenance is recorded; the 17.7 MB source needs import, visual-fit and Android memory/size validation before availability."
   },
   "solar_plant": {
     "source_type": "legacy_builder",
@@ -523,8 +529,9 @@ const ASSIGNMENTS := {
     "source_type": "procedural",
     "builder": "maritime",
     "source_path": "",
+    "candidate_model_path": "res://assets/models/coastal_assets/TIGER_CITY_3D_Assets/Waterfront/Lighthouse/lighthouse.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Use the dedicated maritime lighthouse builder for preview and placement consistency; candidate GLB remains unverified pending import, license review and visual fit."
   },
   "port_fish_market": {
     "source_type": "procedural",

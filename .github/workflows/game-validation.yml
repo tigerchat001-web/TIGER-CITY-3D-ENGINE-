@@ -156,8 +156,36 @@ jobs:
           fi
           grep -q 'BATTLEFIELD_TESTS: PASS' "$log_file" || { echo "Battlefield regression did not report success."; exit 1; }
 
+      - name: Run battlefield treasury authorization regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_battlefield_controller_authorization.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|BATTLEFIELD AUTH TEST FAILED|BATTLEFIELD_AUTH_TESTS: FAIL' "$log_file"; then
+            echo "Battlefield authorization regression reported a failure."
+            exit 1
+          fi
+          grep -q 'BATTLEFIELD_AUTH_TESTS: PASS' "$log_file" || { echo "Battlefield authorization regression did not report success."; exit 1; }
+
+      - name: Run city defence detection, alerts, interception and save-state regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_city_defense_simulation.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|CITY DEFENCE TEST FAILED|CITY_DEFENCE_TESTS: FAIL' "$log_file"; then
+            echo "City defence regression reported a failure."
+            exit 1
+          fi
+          grep -q 'CITY_DEFENCE_TESTS: PASS' "$log_file" || { echo "City defence regression did not report success."; exit 1; }
+
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
+
+      - name: Run rail freight capacity and treasury settlement rules
+        run: godot --headless --path . --script res://scripts/tests/test_rail_freight_operations.gd
+
+      - name: Run utility capacity, outage and recovery regression tests
+        run: godot --headless --path . --script res://scripts/tests/test_utility_network_simulation.gd
 
       - name: Run continuous rail overpass geometry regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_geometry.gd
@@ -194,6 +222,28 @@ jobs:
             exit 1
           fi
           grep -q 'AVIATION_INDUSTRY_TESTS_PASSED' "$log_file" || { echo "Aviation industry regression did not report success."; exit 1; }
+
+      - name: Validate dispatch panel exposes only imported aircraft
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_aviation_dispatch_panel.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:|Compile Error:|Failed to load script|AVIATION_DISPATCH_PANEL_TESTS_FAILED' "$log_file"; then
+            echo "Aviation dispatch panel regression reported a failure."
+            exit 1
+          fi
+          grep -q 'AVIATION_DISPATCH_PANEL_TESTS_PASSED' "$log_file" || { echo "Aviation dispatch panel regression did not report success."; exit 1; }
+
+      - name: Run aviation flight capacity and lifecycle regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          timeout --signal=TERM --kill-after=10s 120s godot --headless --path . --script res://scripts/tests/test_aviation_flight_operations.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Assertion failed|ASSERTION FAILED|Parse Error:|Compile Error:|Failed to load script|AVIATION_FLIGHT_OPERATIONS_TESTS_FAILED' "$log_file"; then
+            echo "Aviation flight operations regression reported a failure."
+            exit 1
+          fi
+          grep -q 'AVIATION_FLIGHT_OPERATIONS_TESTS_PASSED' "$log_file" || { echo "Aviation flight operations regression did not report success."; exit 1; }
 
       - name: Run live raw-material and factory production regression tests
         run: |
@@ -519,19 +569,10 @@ jobs:
             test -s "assets/models/military/vehicles/${model}.glb"
           done
           find assets/buildings/military_post/runtime -type f -printf '%P\\n' | sort > assets/buildings/military_post/EXTRACTION_MANIFEST.txt
-          # Do not mutate a pull-request branch from validation. The extracted
-          # runtime is audited in-place; a bot push would retrigger all checks.
-          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/buildings/military_post/runtime assets/buildings/military_post/EXTRACTION_MANIFEST.txt
-            if ! git diff --cached --quiet; then
-              git commit -m "Extract Military Post model and dependencies"
-              git push origin "HEAD:${branch}"
-            fi
-          else
-            echo "Pull request validation: extracted assets were audited without staging or changing the branch."
-          fi
+          # Validation must be read-only for every event type. Keep extracted
+          # assets and the manifest in the job workspace/artifacts; never push
+          # from CI, which can race with developer commits and reject the run.
+          echo "Military Post assets audited in the job workspace; no branch mutation performed."
 
       - name: Upload visual audit evidence and machine report
         uses: actions/upload-artifact@v4
