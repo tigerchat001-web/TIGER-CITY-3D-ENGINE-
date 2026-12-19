@@ -96,6 +96,7 @@ func refresh() -> void:
 	var previous_destination := str(destination_select.get_item_metadata(destination_select.selected)) if destination_select.item_count > 0 and destination_select.selected >= 0 else ""
 	var previous_aircraft := str(aircraft_select.get_item_metadata(aircraft_select.selected)) if aircraft_select.item_count > 0 and aircraft_select.selected >= 0 else ""
 	_populate_aircraft_options(previous_aircraft)
+	_on_aircraft_type_changed(aircraft_select.selected)
 	origin_select.clear()
 	destination_select.clear()
 	var airport_ids: Array = operations.airports.keys()
