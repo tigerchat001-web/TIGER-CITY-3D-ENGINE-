@@ -5656,7 +5656,7 @@ func _on_aviation_dispatch_requested(origin: String, destination: String, aircra
 			aircraft_id = str(candidate_id)
 			break
 	if aircraft_id.is_empty():
-		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: no parked passenger aircraft is available at the origin airport.")
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: no parked aircraft of the selected type is available at the origin airport.")
 		return
 	var available_cargo := int(industry_simulation.inventory.get(cargo_resource, 0))
 	if cargo_units > 0 and available_cargo < cargo_units:
