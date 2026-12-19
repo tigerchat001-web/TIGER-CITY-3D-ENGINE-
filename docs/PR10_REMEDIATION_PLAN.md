@@ -109,3 +109,5 @@ Changes committed:
 - `168ec4050319cf4eb8b90692595b08d24007e9a1` — unique GLB assignment regression assertion.
 
 These fixes are implementation changes only; the new head must pass the complete Godot gameplay workflow before this failure can be considered resolved. The other gameplay regression steps in the failed run passed through the catalogue stage. Thumbnail generation, dashboard capture, gameplay smoke test and 3D screenshots were skipped because the catalogue stage failed.
+
+- Hardened `scripts/tests/test_building_catalog.gd` as well: every catalogue/terrain assertion now contributes to an explicit failure count, emits an error, and exits with status 1 instead of printing a success marker after failed assertions. Commit: `7c11b71ba2a3ff90d02fc073f9c5e40b3b95b6a2`.
