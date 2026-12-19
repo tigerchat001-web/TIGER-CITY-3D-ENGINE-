@@ -210,6 +210,7 @@ func _ready() -> void:
 	_load_city()
 	if is_instance_valid(aviation_dispatch_panel):
 		aviation_dispatch_panel.set_operations(aviation_operations)
+		aviation_dispatch_panel.update_operations_status(aviation_revenue, aviation_completed_flights)
 	_setup_battlefield()
 	_industry_rebuild()
 	_create_trains()
