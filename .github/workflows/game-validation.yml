@@ -201,6 +201,17 @@ jobs:
           fi
           grep -q 'AVIATION_INDUSTRY_TESTS_PASSED' "$log_file" || { echo "Aviation industry regression did not report success."; exit 1; }
 
+      - name: Run aviation flight capacity and lifecycle regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          timeout --signal=TERM --kill-after=10s 120s godot --headless --path . --script res://scripts/tests/test_aviation_flight_operations.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Assertion failed|ASSERTION FAILED|Parse Error:|Compile Error:|Failed to load script|AVIATION_FLIGHT_OPERATIONS_TESTS_FAILED' "$log_file"; then
+            echo "Aviation flight operations regression reported a failure."
+            exit 1
+          fi
+          grep -q 'AVIATION_FLIGHT_OPERATIONS_TESTS_PASSED' "$log_file" || { echo "Aviation flight operations regression did not report success."; exit 1; }
+
       - name: Run live raw-material and factory production regression tests
         run: |
           set -euo pipefail
