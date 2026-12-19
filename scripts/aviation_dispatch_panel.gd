@@ -12,6 +12,10 @@ var flight_sequence := 1
 signal dispatch_requested(origin: String, destination: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String)
 var cargo_resource_select: OptionButton
 
+func set_operations(service: RefCounted) -> void:
+	operations = service
+	refresh()
+
 func configure(service: RefCounted) -> void:
 	operations = service
 	name = "AviationDispatchPanel"
