@@ -526,11 +526,12 @@ const ASSIGNMENTS := {
     "reason": "Dedicated maritime builder; source model assignment remains unverified."
   },
   "port_lighthouse": {
-    "source_type": "glb",
-    "builder": "glb",
-    "source_path": "res://assets/models/coastal_assets/TIGER_CITY_3D_Assets/Waterfront/Lighthouse/lighthouse.glb",
+    "source_type": "procedural",
+    "builder": "maritime",
+    "source_path": "",
+    "candidate_model_path": "res://assets/models/coastal_assets/TIGER_CITY_3D_Assets/Waterfront/Lighthouse/lighthouse.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated lighthouse GLB exists; import, licensing record and in-game manifestation still require verification."
+    "reason": "Use the dedicated maritime lighthouse builder for preview and placement consistency; candidate GLB remains unverified pending import, license review and visual fit."
   },
   "port_fish_market": {
     "source_type": "procedural",
