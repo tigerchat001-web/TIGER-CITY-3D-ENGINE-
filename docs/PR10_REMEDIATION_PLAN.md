@@ -33,7 +33,8 @@ This is the remediation branch building on the PR #9 integration layer, now merg
 
 ### 3. Connected utility/service simulation
 - [x] Existing code already performs flood-fill connectivity for power lines, water pipes and sewer lines, and road-connected coverage for health and transit. Do not replace this working foundation.
-- [ ] Complete supply/demand capacity per connected component, transformer/pump throughput, outages, maintenance and recovery.
+- [x] Add active facility capacity accounting, persistent facility outage timers and automatic recovery; integrate capacity limits into power, water and sewage coverage in main.gd.
+- [ ] Complete per-connected-component supply routing, transformer/pump throughput, maintenance costs and road-access validation.
 - [ ] Connect service buildings to road access and validate disconnected islands, loops, save/load and mobile performance.
 - [ ] Ensure map overlays and service percentages use the same authoritative network calculation.
 
@@ -74,7 +75,7 @@ For each item above, update the table below as work progresses. Allowed statuses
 |---|---|---|
 | TIGRESS rig and animation | blocked_external_dependency | Canonical reference image not present in current repo/library search; cannot create a matching character without the approved reference |
 | Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; 3D/UI integration and final import/runtime validation deferred |
-| Utility capacity/outage simulation | implementing | Existing connected flood-fill coverage is present; capacity, outages and recovery remain |
+| Utility capacity/outage simulation | implemented_unverified | New utility simulation accounts for active power/water/sewage facility capacity, persisted outage timers, expiry/recovery and service coverage limits; integrated in main.gd and covered by a focused test script. Must pass Godot final validation and runtime outage scenario. |
 | Rail edge cases and freight operations | implementing | Existing block/signal/switch/dwell/timetable code is wired; freight and adversarial safety validation remain |
 | 76-entry asset catalogue | implementing | Registry has 76 entries, 43 non-empty source paths and 43 unique paths after duplicate removal; 33 entries remain without a dedicated source path. Two additional semantically matched candidates were assigned: stadium (MIT-provenance GLB) and power plant (CC0 GLB, 17.7 MB). All 76 remain NOT_VERIFIED pending import, PackedScene/Node3D load, visual fit, unique thumbnail and runtime evidence. Audit script added. |
 | Android release readiness | not_started | APK artifact, landscape QA, device evidence or explicit external blocker |
@@ -111,3 +112,11 @@ Changes committed:
 These fixes are implementation changes only; the new head must pass the complete Godot gameplay workflow before this failure can be considered resolved. The other gameplay regression steps in the failed run passed through the catalogue stage. Thumbnail generation, dashboard capture, gameplay smoke test and 3D screenshots were skipped because the catalogue stage failed.
 
 - Hardened `scripts/tests/test_building_catalog.gd` as well: every catalogue/terrain assertion now contributes to an explicit failure count, emits an error, and exits with status 1 instead of printing a success marker after failed assertions. Commit: `7c11b71ba2a3ff90d02fc073f9c5e40b3b95b6a2`.
+
+
+## Utility network implementation — 2026-12-19
+
+- Added `scripts/utility_network_simulation.gd` with sanitized, save-compatible outage state; facility-level outage activation/clearing; elapsed-time recovery; active generation/treatment capacity; and demand/network-limited service coverage.
+- Integrated utility state into `scripts/main.gd`: outage timers advance with simulation time, saved cities persist active outages, legacy saves default to no outages, and power/water/sewage capacity now limits service coverage. Water towers and sewage plants are mapped to their respective utility facility capacity classes without changing their catalogue IDs.
+- Added `scripts/tests/test_utility_network_simulation.gd` for multi-facility capacity, outage activation, partial-duration behavior, recovery, clearing and zero-demand behavior. As required by the implementation-first policy, this test has not yet been run manually; current-head CI is the source of validation evidence.
+- Exposed `_set_utility_facility_outage(facility_id, duration_seconds)` as the internal integration point for future failure/maintenance events. Automatic probabilistic failures, maintenance cost scheduling and per-component transformer/pump flow remain outstanding.
