@@ -60,6 +60,7 @@ func configure(service: RefCounted) -> void:
 	for resource_id in ["food", "electronics", "metal", "bricks", "fuel", "vehicle_parts", "aircraft_parts"]:
 		cargo_resource_select.add_item(str(resource_id).replace("_", " ").to_upper())
 		cargo_resource_select.set_item_metadata(cargo_resource_select.item_count - 1, str(resource_id))
+	cargo_resource_select.select(0)
 	add_child(cargo_resource_select)
 	var dispatch := Button.new()
 	dispatch.text = "DISPATCH FLIGHT"
@@ -75,8 +76,8 @@ func configure(service: RefCounted) -> void:
 func refresh() -> void:
 	if operations == null or not is_instance_valid(origin_select):
 		return
-	var previous_origin := origin_select.get_item_id(origin_select.selected) if origin_select.item_count > 0 and origin_select.selected >= 0 else -1
-	var previous_destination := destination_select.get_item_id(destination_select.selected) if destination_select.item_count > 0 and destination_select.selected >= 0 else -1
+	var previous_origin := str(origin_select.get_item_metadata(origin_select.selected)) if origin_select.item_count > 0 and origin_select.selected >= 0 else ""
+	var previous_destination := str(destination_select.get_item_metadata(destination_select.selected)) if destination_select.item_count > 0 and destination_select.selected >= 0 else ""
 	origin_select.clear()
 	destination_select.clear()
 	var airport_ids: Array = operations.airports.keys()
@@ -102,11 +103,11 @@ func refresh() -> void:
 	elif status_label.text == "Build two airports to open an air route.":
 		status_label.text = "%d airport(s) registered. Select a route and dispatch." % airport_ids.size()
 
-func _select_metadata(control: OptionButton, preferred_id: int) -> void:
+func _select_metadata(control: OptionButton, preferred_id: String) -> void:
 	if control.item_count == 0:
 		return
 	for index in control.item_count:
-		if str(control.get_item_metadata(index)) == str(preferred_id):
+		if str(control.get_item_metadata(index)) == preferred_id:
 			control.select(index)
 			return
 	control.select(0)
