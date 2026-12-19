@@ -141,3 +141,13 @@ These fixes are implementation changes only; the new head must pass the complete
 - Added the focused flight-operations regression to `.github/workflows/game-validation.yml` with timeout, error-log detection and an explicit PASS marker requirement.
 - Commits: `adc62dc0f4bec664744651a2a2223ba37fbdc179` (dispatch capacity), `9afefc7beba8858d9614831eae6fe0e8bceb3156` (regression), `f70fe1c12ad2781eaa115c425a4a1130b3ddd9b8` (CI wiring).
 - This closes only the dispatch-capacity logic gap. Airport scene/aircraft visual integration, passenger/cargo demand, treasury settlement, and runtime validation remain open. No tests were run manually; final validation remains deferred until implementation is complete.
+
+
+## Airport runtime-state integration — 2026-12-19
+
+- Connected `AviationFlightOperations` to `scripts/main.gd`: placed airports register unique operational airport IDs derived from their grid coordinates (one runway, two taxiways, four gates).
+- Flight operations state, cumulative aviation revenue and completed-flight count are included in city save data and restored on load. Existing city saves without aviation state remain compatible; placed airport assets register during their normal reconstruction.
+- The main simulation now advances flight phases and posts passenger/cargo receipts to the central treasury exactly once per completed flight. A persisted `treasury_settled` marker prevents revenue replay after save/load.
+- Added a lifecycle regression asserting that a completed arrival releases destination capacity for a subsequent flight.
+- Implementation commit: `4e8b98023c750ee5c3490c4be5f0a21e938850ed`; regression commit: `44f52a4c690c4f8bcddf78187bdae4e9d25c4980`.
+- Scope still open: no player-facing dispatch/route UI, aircraft 3D spawning/movement, live airport runway/taxiway scene geometry, demand generation, cargo inventory linkage or fuel/maintenance expense model has been implemented. Flight receipts are currently deterministic per passenger/cargo unit and need balancing against the final economy design. CI validation is still pending; no manual tests were run.
