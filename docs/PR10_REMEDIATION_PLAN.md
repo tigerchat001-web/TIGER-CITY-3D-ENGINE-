@@ -130,3 +130,5 @@ These fixes are implementation changes only; the new head must pass the complete
 - Integrated the live freight consist (train index 1) in `scripts/main.gd`: it loads available food, electronics or metal from `CityIndustry` inventory at a station, unloads at a later station, credits the central treasury exactly once per cargo batch, records freight revenue/delivered units, and saves cargo plus last-station state so reload does not duplicate a delivery.
 - Added the freight regression command to `.github/workflows/game-validation.yml`. The focused test has not been run manually; validation is deferred to the authorized final CI pass.
 - Remaining rail work: explicit freight contracts/origin-destination scheduling, station stockpiles and demand-based contract pricing; opposing-direction/junction reservation/deadlock edge-case validation and final track screenshots.
+
+- Additional treasury audit: passenger rail fares are now posted to the central treasury at the same one-time station-arrival exchange point, rather than being counted only in the rail revenue statistic.
