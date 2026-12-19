@@ -162,3 +162,13 @@ These fixes are implementation changes only; the new head must pass the complete
 - No tests have been run manually. The latest head must pass the final Godot workflow before the settlement logic can be called verified.
 
 - Follow-up regression commit `ce04e2d2da383944198a99be68be5c68f6408609` also verifies that the one-time treasury settlement marker survives serialization and reload, and that restored completed flights emit no second receipt.
+
+
+## Player-facing aviation dispatch, aircraft visuals and cargo stock — 2026-12-19
+
+- Added `scripts/aviation_dispatch_panel.gd` and mounted it in the live city-control dashboard. Players can select registered origin/destination airports, passenger count, cargo quantity and cargo resource, then request dispatch.
+- The panel registers one regional passenger turboprop per airport only when the catalogue confirms its source model is present. The flight-operations service remains authoritative for aircraft state, airport capacity, passenger capacity and dispatch acceptance.
+- Main simulation now instantiates the catalogue GLB for each active flight and animates it along the origin-to-destination corridor through taxi, takeoff, cruise, approach, landing and taxi-in phases. Completed/cancelled flight visuals are removed.
+- Cargo dispatch is now tied to the city industry's live inventory: dispatch is rejected when the selected resource stock is insufficient; accepted cargo is deducted at dispatch and its resource identity is stored on the flight for save/load continuity. Passenger/cargo receipts still settle once on arrival through the existing treasury receipt service.
+- Commits: `82a42c6c48cddbc98351b61474b62c79b7003678` (dispatch panel), `91550a820a4ac78363ea322e52bb50d75d30468c` (dashboard wiring), `ba74a0b0d3ab364c9b4703ff30d072deec6123a6` (3D flight visuals), `f7e84f9d1f1b9794aa4d9a223beac9bd18981a8e` (cargo selection and request signal), `5b9178d5b1d9a26fedac53fcda70bc4eaca7867f` (inventory reservation).
+- Still open: runway/taxiway physical scene geometry and airport ground-service vehicles; demand generation, explicit passenger/cargo contracts, distance-based flight times, fuel/maintenance costs, and robust balancing; full runtime/device proof that each aircraft GLB imports and appears at correct scale/orientation. These additions are implementation only until the final validation workflow passes. No manual tests have been run; final consolidated validation remains deferred.
