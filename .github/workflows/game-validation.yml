@@ -159,6 +159,9 @@ jobs:
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
 
+      - name: Run rail freight capacity and treasury settlement rules
+        run: godot --headless --path . --script res://scripts/tests/test_rail_freight_operations.gd
+
       - name: Run utility capacity, outage and recovery regression tests
         run: godot --headless --path . --script res://scripts/tests/test_utility_network_simulation.gd
 
