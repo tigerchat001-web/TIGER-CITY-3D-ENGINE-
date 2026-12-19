@@ -35,12 +35,20 @@ func _initialize() -> void:
 	_expect(int(receipts[0].revenue) + int(receipts[1].revenue) == 1010)
 	_expect(ops.collect_completed_flight_receipts().is_empty())
 	# A completed arrival releases destination capacity for a new inbound flight.
-	_expect(ops.schedule_route("flight-03", "plane-03", "DAR", "MWZ", 20, 0, 100.0))
+	_expect(ops.schedule_route("flight-03", "plane-03", "DAR", "MWZ", 0, 2, 100.0))
+	var cargo_flight: Dictionary = ops.flights["flight-03"]
+	cargo_flight["cargo_resource"] = "electronics"
+	ops.flights["flight-03"] = cargo_flight
 	var restored := FlightOperations.new()
 	_expect(restored.load_state(ops.save_state()))
 	_expect(str(restored.get_flight("flight-01").state) == "complete")
 	_expect(restored.collect_completed_flight_receipts().is_empty())
 	_expect(str(restored.get_flight("flight-01").get("treasury_settled", false)) == "true")
+	restored.advance(66.0)
+	var cargo_receipts := restored.collect_completed_flight_receipts()
+	_expect(cargo_receipts.size() == 1)
+	_expect(int(cargo_receipts[0].revenue) == 48, "electronics cargo must use market price 24 per unit")
+	_expect(restored.collect_completed_flight_receipts().is_empty())
 	_expect(not restored.load_state({"airports": [], "aircraft": {}, "flights": {}}))
 	if _failures == 0:
 		print("AVIATION_FLIGHT_OPERATIONS_TESTS_PASSED")
