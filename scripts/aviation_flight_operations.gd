@@ -38,11 +38,20 @@ func schedule_route(flight_id: String, aircraft_id: String, origin: String, dest
 		return false
 	if passengers < 0 or cargo_units < 0 or distance_km < 0.0 or passengers > int(entry.capacity) or cargo_units > int(entry.get("cargo_capacity", 0)) or (distance_km > 0.0 and distance_km > float(entry.range_km)):
 		return false
+	# Reserve capacity at both ends before dispatch. A destination with no
+	# available runway/gate slot must not accept another inbound flight.
 	var active_origin := 0
+	var active_destination := 0
 	for flight in flights.values():
-		if str(flight.origin) == origin and str(flight.state) not in ["parked", "complete", "cancelled"]:
+		if str(flight.state) in ["complete", "cancelled"]:
+			continue
+		if str(flight.origin) == origin:
 			active_origin += 1
-	if active_origin >= int(airports[origin].runways) * int(airports[origin].gates):
+		if str(flight.destination) == destination:
+			active_destination += 1
+	var origin_capacity := int(airports[origin].runways) * int(airports[origin].gates)
+	var destination_capacity := int(airports[destination].runways) * int(airports[destination].gates)
+	if active_origin >= origin_capacity or active_destination >= destination_capacity:
 		return false
 	flights[flight_id] = {
 		"aircraft_id": aircraft_id, "aircraft_kind": plane.kind,
