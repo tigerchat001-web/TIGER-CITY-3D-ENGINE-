@@ -30,7 +30,7 @@ func _initialize() -> void:
 		{"kind":"power","id":"plant_a","x":0.0,"z":0.0},
 		{"kind":"power_line","x":4.0,"z":0.0},
 		{"kind":"residential","x":8.0,"z":0.0},
-		{"kind":"power","id":"isolated_plant","x":100.0,"z":0.0},
+		{"kind":"power","id":"isolated_plant","x":96.0,"z":0.0},
 		{"kind":"power_line","x":104.0,"z":0.0},
 		{"kind":"residential","x":108.0,"z":0.0}
 	]
@@ -38,7 +38,7 @@ func _initialize() -> void:
 	_expect(int(isolated_result.coverage) == 50, "isolated plant capacity must not subsidize a disconnected residential district")
 	_expect(int(isolated_result.connected_homes) == 1, "only homes attached to a live facility component count as connected")
 	var fully_linked_district := disconnected_district.duplicate(true)
-	fully_linked_district[3].x = 96.0
+	fully_linked_district[3].x = 100.0
 	var linked_result := UtilityNetwork.network_coverage(fully_linked_district, "power_line", ["power"], 240, 2, UtilityNetwork.create_state())
 	_expect(int(linked_result.coverage) == 100, "each connected district must receive its own local plant capacity")
 	var outage_state := UtilityNetwork.set_outage(UtilityNetwork.create_state(), "plant_a", 30.0)
