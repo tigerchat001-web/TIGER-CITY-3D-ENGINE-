@@ -207,6 +207,8 @@ func _ready() -> void:
 	city_finance_state = CityEconomyIntegration.create_state(money)
 	regional_ai_state = RegionalCityAI.create_region(money)
 	_load_city()
+	if is_instance_valid(aviation_dispatch_panel):
+		aviation_dispatch_panel.set_operations(aviation_operations)
 	_setup_battlefield()
 	_industry_rebuild()
 	_create_trains()
