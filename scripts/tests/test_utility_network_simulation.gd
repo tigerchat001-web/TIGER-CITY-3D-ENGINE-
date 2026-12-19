@@ -43,7 +43,7 @@ func _initialize() -> void:
 	_expect(int(linked_result.coverage) == 100, "each connected district must receive its own local plant capacity")
 	var outage_state := UtilityNetwork.set_outage(UtilityNetwork.create_state(), "plant_a", 30.0)
 	var outage_result := UtilityNetwork.network_coverage(disconnected_district, "power_line", ["power"], 240, 2, outage_state)
-	_expect(int(outage_result.coverage) == 0, "an outage must remove the affected component's supply");
+	_expect(int(outage_result.coverage) == 0, "an outage must remove the affected component's supply")
 
 	if _failures == 0:
 		print("UTILITY_NETWORK_SIMULATION_TESTS_PASSED")
