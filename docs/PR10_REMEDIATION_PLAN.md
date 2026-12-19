@@ -160,3 +160,5 @@ These fixes are implementation changes only; the new head must pass the complete
 - Regression now checks the combined passenger/cargo receipt total across two completed flights and confirms a second collection returns no transactions.
 - Commits: `fb6ad651f6a98f873b98177df77c3d99b1410854` (service), `cb5663be0603f51a67f8174e96d87d8ca4f94c53` (test), `4c8f2a23534c8eceb1278f78c4ec8c20d1868a84` (main integration), `1f61c2c5ec615314abb9e5988131d21146987d9b` (expected-value correction).
 - No tests have been run manually. The latest head must pass the final Godot workflow before the settlement logic can be called verified.
+
+- Follow-up regression commit `ce04e2d2da383944198a99be68be5c68f6408609` also verifies that the one-time treasury settlement marker survives serialization and reload, and that restored completed flights emit no second receipt.
