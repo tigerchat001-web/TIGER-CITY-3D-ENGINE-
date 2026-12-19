@@ -5732,10 +5732,6 @@ func _update_city_services() -> void:
 	var power_network := UtilityNetworkSimulation.network_coverage(placed_items, "power_line", ["power", "solar_plant", "wind_turbine"], people, homes, utility_network_state)
 	var water_network := UtilityNetworkSimulation.network_coverage(placed_items, "water_pipe", ["water", "water_tower"], people, homes, utility_network_state)
 	var sewer_network := UtilityNetworkSimulation.network_coverage(placed_items, "sewer", ["waste", "sewage_plant"], people, homes, utility_network_state)
-	var connected_power_homes := int(power_network.get("connected_homes", 0))
-	var connected_water_homes := int(water_network.get("connected_homes", 0))
-	var connected_sewer_homes := int(sewer_network.get("connected_homes", 0))
-	var water_network_score := int(water_network.get("coverage", 100))
 	var sewer_network_score := int(sewer_network.get("coverage", 100))
 	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 260
 	var health_network_score := _count_road_connected_homes(["clinic", "hospital"])
