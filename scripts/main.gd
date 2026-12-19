@@ -5124,6 +5124,8 @@ func _update_trains(delta: float) -> void:
 				train.set_meta("last_boarded", int(exchange.boarded))
 				train.set_meta("last_alighted", int(exchange.alighted))
 				rail_fare_revenue += int(exchange.fare_revenue)
+				if int(exchange.fare_revenue) > 0:
+					_credit_city_treasury(int(exchange.fare_revenue), "rail_transit", "passenger_fares")
 				if index == 1:
 					_process_rail_freight_stop(train, current_key)
 			station_dwell = RailOperations.station_dwell_remaining(station_dwell, delta)
