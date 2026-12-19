@@ -189,3 +189,12 @@ These fixes are implementation changes only; the new head must pass the complete
 - Added disconnected-vs-connected district regression cases and a facility-outage coverage case in `scripts/tests/test_utility_network_simulation.gd`; the existing workflow already runs this test.
 - Commits: `b6b29bb88b239f8e618c374c76c4ea431a5fbb80` (component allocator), `b2e6eb10302a592961b2224cd7273b6a991a05f1` (main integration), `72ca2a5f5e7ea0a56bd998bfa4bc385a8a4be567` and `3df3514cc2bc159ec54afe7423e41c0932bf78bd` (regression cases), `aacd7254c2a451785099267662286127ac7da686` (cleanup), `428c66164fe5236047e3a63a8dc5383a65daba95` (test syntax cleanup).
 - Remaining utility scope: explicit transformer/pump throughput, network pressure/voltage loss, maintenance costs, road access, and visual overlays. This allocator models population supply by connected component; it is not a full hydraulic/electrical solver. No manual tests have been run.
+
+
+## Aviation cargo valuation follow-up — 2026-12-19
+
+- Player-dispatched cargo receipts now use the same per-resource market values as rail freight: food 8, electronics 24, vehicle parts 32, aircraft parts 55, metal 14, bricks 5 and fuel 10 per unit. Legacy flights without a resource tag retain the previous flat tariff for backward-compatible test/save behavior.
+- Extended `scripts/tests/test_aviation_flight_operations.gd` with a save/load case for an electronics cargo flight, verifying the resource tag survives persistence, the receipt equals 48 for two units, and repeated collection cannot pay twice.
+- Clarified the UI rejection message to name the selected aircraft type rather than incorrectly claiming every rejected aircraft was a passenger plane.
+- Commits: `ee704d58b559ef6189e1d575d37f5333495fc34b` (resource-priced receipts), `e71db02e3bccf3f3700e383a9a45ca3a38651ae3` (regression coverage), `607e21faeec6bae5dc6fd8c0a2211d31b4c8f37e` (dispatch feedback).
+- Final consolidated validation remains deferred. Do not treat the new regression as passed until the current PR head's Godot workflow completes successfully.
