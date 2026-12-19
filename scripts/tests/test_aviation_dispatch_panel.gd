@@ -19,7 +19,7 @@ func _initialize() -> void:
 	var expected: Array[String] = []
 	for entry in AviationCatalog.entries():
 		var kind := str(entry.get("kind", ""))
-		if AviationCatalog.model_is_instantiable(kind):
+		if str(entry.get("category", "")) != "military" and AviationCatalog.model_is_instantiable(kind):
 			expected.append(kind)
 
 	var actual: Array[String] = []
