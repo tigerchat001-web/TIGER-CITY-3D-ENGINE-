@@ -109,7 +109,7 @@ func refresh() -> void:
 		destination_select.set_item_metadata(destination_select.item_count - 1, str(airport_id))
 		for aircraft_entry in AviationCatalog.entries():
 			var aircraft_kind := str(aircraft_entry.get("kind", ""))
-			if aircraft_kind.is_empty() or not AviationCatalog.model_is_instantiable(aircraft_kind):
+			if aircraft_kind.is_empty() or str(aircraft_entry.get("category", "")) == "military" or not AviationCatalog.model_is_instantiable(aircraft_kind):
 				continue
 			var aircraft_id := "AIRCRAFT_" + str(airport_id) + "_" + aircraft_kind
 			if not operations.aircraft.has(aircraft_id):
@@ -133,7 +133,7 @@ func _populate_aircraft_options(preferred_kind: String) -> void:
 	aircraft_select.clear()
 	for entry in AviationCatalog.entries():
 		var kind := str(entry.get("kind", ""))
-		if kind.is_empty() or not AviationCatalog.model_is_instantiable(kind):
+		if kind.is_empty() or str(entry.get("category", "")) == "military" or not AviationCatalog.model_is_instantiable(kind):
 			continue
 		aircraft_select.add_item(str(entry.get("name", kind)))
 		aircraft_select.set_item_metadata(aircraft_select.item_count - 1, kind)
