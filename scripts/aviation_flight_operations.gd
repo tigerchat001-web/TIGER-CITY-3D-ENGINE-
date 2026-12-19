@@ -124,3 +124,18 @@ func load_state(data: Dictionary) -> bool:
 	flights = candidate_flights
 	next_flight_number = maxi(1, int(data.get("next_flight_number", 1)))
 	return true
+
+
+func collect_completed_flight_receipts() -> Array[Dictionary]:
+	var receipts: Array[Dictionary] = []
+	for flight_id in flights.keys():
+		var flight: Dictionary = flights[flight_id]
+		if str(flight.get("state", "")) != "complete" or bool(flight.get("treasury_settled", false)):
+			continue
+		var passenger_receipts := maxi(0, int(flight.get("passengers", 0))) * 12
+		var cargo_receipts := maxi(0, int(flight.get("cargo", 0))) * 25
+		var revenue := passenger_receipts + cargo_receipts
+		flight["treasury_settled"] = true
+		flights[flight_id] = flight
+		receipts.append({"flight_id": str(flight_id), "revenue": revenue})
+	return receipts
