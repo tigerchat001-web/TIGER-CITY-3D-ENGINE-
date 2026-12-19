@@ -137,6 +137,9 @@ func _dispatch_flight() -> void:
 		status_label.text = "Choose two different airports."
 		return
 	var flight_id := "PLAYER_FLIGHT_%04d" % flight_sequence
+	while operations.flights.has(flight_id):
+		flight_sequence += 1
+		flight_id = "PLAYER_FLIGHT_%04d" % flight_sequence
 	var cargo_resource := str(cargo_resource_select.get_item_metadata(cargo_resource_select.selected))
 	var aircraft_kind := str(aircraft_select.get_item_metadata(aircraft_select.selected))
 	dispatch_requested.emit(origin, destination, aircraft_kind, int(passengers_input.value), int(cargo_input.value), cargo_resource, flight_id)
