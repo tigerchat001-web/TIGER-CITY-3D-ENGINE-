@@ -151,3 +151,12 @@ These fixes are implementation changes only; the new head must pass the complete
 - Added a lifecycle regression asserting that a completed arrival releases destination capacity for a subsequent flight.
 - Implementation commit: `4e8b98023c750ee5c3490c4be5f0a21e938850ed`; regression commit: `44f52a4c690c4f8bcddf78187bdae4e9d25c4980`.
 - Scope still open: no player-facing dispatch/route UI, aircraft 3D spawning/movement, live airport runway/taxiway scene geometry, demand generation, cargo inventory linkage or fuel/maintenance expense model has been implemented. Flight receipts are currently deterministic per passenger/cargo unit and need balancing against the final economy design. CI validation is still pending; no manual tests were run.
+
+
+## Idempotent aviation treasury settlement — 2026-12-19
+
+- Moved completed-flight receipt calculation into `AviationFlightOperations.collect_completed_flight_receipts()`. The service marks each flight settled before returning its receipt, so repeated frames and save/reload cannot replay the same payment.
+- Main simulation posts returned receipts to the central treasury and tracks aviation revenue/completed flights.
+- Regression now checks the combined passenger/cargo receipt total across two completed flights and confirms a second collection returns no transactions.
+- Commits: `fb6ad651f6a98f873b98177df77c3d99b1410854` (service), `cb5663be0603f51a67f8174e96d87d8ca4f94c53` (test), `4c8f2a23534c8eceb1278f78c4ec8c20d1868a84` (main integration), `1f61c2c5ec615314abb9e5988131d21146987d9b` (expected-value correction).
+- No tests have been run manually. The latest head must pass the final Godot workflow before the settlement logic can be called verified.
