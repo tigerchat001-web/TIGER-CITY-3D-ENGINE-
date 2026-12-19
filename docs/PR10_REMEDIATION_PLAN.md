@@ -179,3 +179,13 @@ These fixes are implementation changes only; the new head must pass the complete
 
 
 - Regional flight timing: dispatch now derives a scaled regional route distance from airport separation, validates that distance against the aircraft's catalogue range, and computes cruise duration from the aircraft's listed speed (with a minimum cruise segment). This replaces the previous fixed cruise duration for player-created flights. Commits: `cd34aaa4b7ad2fdac5f8c7491a19622a390b4058`, `6d3cffc5d07039bf95da84496214932d45c46073`. The world-to-kilometre scale is a game-balance approximation, not real-world route data.
+
+
+## Per-component utility supply — 2026-12-19
+
+- Added `UtilityNetworkSimulation.network_coverage()`, which discovers connected power, water and sewage components from the placed pipe/facility graph, then applies each component's own active plant capacity to the population it can reach.
+- Disconnected plants no longer contribute spare capacity to a separate district. Water towers, sewage plants, solar plants and wind turbines are normalized to their corresponding utility capacity class. Outage timers are applied to the individual facility before component supply is calculated.
+- Integrated the new calculation into live city service coverage and happiness. The previous city-wide aggregate capacity calculation is no longer used for these three services.
+- Added disconnected-vs-connected district regression cases and a facility-outage coverage case in `scripts/tests/test_utility_network_simulation.gd`; the existing workflow already runs this test.
+- Commits: `b6b29bb88b239f8e618c374c76c4ea431a5fbb80` (component allocator), `b2e6eb10302a592961b2224cd7273b6a991a05f1` (main integration), `72ca2a5f5e7ea0a56bd998bfa4bc385a8a4be567` and `3df3514cc2bc159ec54afe7423e41c0932bf78bd` (regression cases), `aacd7254c2a451785099267662286127ac7da686` (cleanup), `428c66164fe5236047e3a63a8dc5383a65daba95` (test syntax cleanup).
+- Remaining utility scope: explicit transformer/pump throughput, network pressure/voltage loss, maintenance costs, road access, and visual overlays. This allocator models population supply by connected component; it is not a full hydraulic/electrical solver. No manual tests have been run.
