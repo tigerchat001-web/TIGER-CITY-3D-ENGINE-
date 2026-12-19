@@ -75,6 +75,7 @@ var aviation_operations: AviationFlightOperations = AviationFlightOperations.new
 var aviation_revenue := 0
 var aviation_completed_flights := 0
 var aviation_dispatch_panel: VBoxContainer
+var aviation_dispatch_shell: PanelContainer
 var aviation_visuals: Dictionary = {}
 var regional_ai_state: Dictionary = {}
 var battlefield_controller: Node3D
@@ -1450,7 +1451,8 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 		["HEALTH","✚",Callable(self,"_on_build_tool_selected").bind("hospital")],
 		["EDUCATION","◇",Callable(self,"_on_build_tool_selected").bind("school")],
 		["POLICE","★",Callable(self,"_on_build_tool_selected").bind("police")],
-		["MISSIONS","⚑",Callable(self,"_show_tigress_mission")]
+		["MISSIONS","⚑",Callable(self,"_show_tigress_mission")],
+		["AIRPORT OPS","✈",Callable(self,"_toggle_aviation_dispatch_panel")]
 	]
 	for item in nav_items:
 		var nav_button := Button.new()
@@ -1502,6 +1504,33 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 		tax_label.reparent(right_col)
 	if is_instance_valid(tax_slider):
 		tax_slider.reparent(right_col)
+
+
+	var aviation_panel := PanelContainer.new()
+	aviation_panel.name = "AviationOperationsOverlay"
+	aviation_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	aviation_panel.offset_left = -310
+	aviation_panel.offset_top = 96
+	aviation_panel.offset_right = -10
+	aviation_panel.offset_bottom = -250
+	aviation_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
+	aviation_panel.visible = false
+	layer.add_child(aviation_panel)
+	aviation_dispatch_shell = aviation_panel
+	var aviation_overlay_col := VBoxContainer.new()
+	aviation_panel.add_child(aviation_overlay_col)
+	var aviation_overlay_heading := _dashboard_label("AIRPORT OPERATIONS", 15, Color(0.45,0.82,1.0))
+	aviation_overlay_col.add_child(aviation_overlay_heading)
+	var aviation_close := Button.new()
+	aviation_close.text = "CLOSE AIRPORT OPERATIONS"
+	aviation_close.pressed.connect(_toggle_aviation_dispatch_panel)
+	aviation_overlay_col.add_child(aviation_close)
+	if is_instance_valid(aviation_dispatch_panel):
+		var aviation_scroll := ScrollContainer.new()
+		aviation_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		aviation_overlay_col.add_child(aviation_scroll)
+		aviation_dispatch_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		aviation_dispatch_panel.reparent(aviation_scroll)
 
 	var bottom_panel := PanelContainer.new()
 	bottom_panel.name = "ReferenceBuildingCatalogue"
@@ -1575,6 +1604,11 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 		new_status.reparent(status_row)
 	status_row.add_child(_dashboard_label("14:30  •  28°C  ☀", 12, Color(1.0,0.83,0.25)))
 	_update_reference_dashboard_metrics()
+
+
+func _toggle_aviation_dispatch_panel() -> void:
+	if is_instance_valid(aviation_dispatch_shell):
+		aviation_dispatch_shell.visible = not aviation_dispatch_shell.visible
 
 
 func _update_reference_dashboard_metrics() -> void:
