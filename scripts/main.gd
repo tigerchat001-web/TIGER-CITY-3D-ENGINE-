@@ -5583,7 +5583,15 @@ func _on_aviation_dispatch_requested(origin: String, destination: String, passen
 	if industry_simulation == null:
 		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: city industry inventory is unavailable.")
 		return
-	var aircraft_id := "AIRCRAFT_" + origin + "_TURBOPROP"
+	var aircraft_id := ""
+	for candidate_id in aviation_operations.aircraft.keys():
+		var candidate: Dictionary = aviation_operations.aircraft[candidate_id]
+		if str(candidate.get("airport", "")) == origin and str(candidate.get("state", "")) == "parked":
+			aircraft_id = str(candidate_id)
+			break
+	if aircraft_id.is_empty():
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: no parked passenger aircraft is available at the origin airport.")
+		return
 	var available_cargo := int(industry_simulation.inventory.get(cargo_resource, 0))
 	if cargo_units > 0 and available_cargo < cargo_units:
 		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: only %d units of %s are in city stock." % [available_cargo, cargo_resource])
