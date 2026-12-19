@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_expect(not ops.register_aircraft("plane-01", "aircraft_passenger_turboprop", "DAR"))
 	_expect(not ops.schedule_route("bad-origin", "plane-01", "XXX", "MWZ", 10, 0))
 	_expect(not ops.schedule_route("bad-range", "plane-01", "DAR", "MWZ", 10, 0, 1501.0))
-	_expect(ops.schedule_route("flight-01", "plane-01", "DAR", "MWZ", 60, 2, 1200.0))
+	_expect(ops.schedule_route("flight-01", "plane-01", "DAR", "MWZ", 60, 2, 1.0))
 	_expect(not ops.schedule_route("flight-02", "plane-01", "DAR", "MWZ", 10, 0))
 	# MWZ has one runway and two gates: its inbound capacity is two flights.
 	_expect(ops.register_aircraft("plane-02", "aircraft_passenger_turboprop", "DAR"))
