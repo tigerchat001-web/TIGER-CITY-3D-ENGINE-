@@ -9,6 +9,8 @@ var passengers_input: SpinBox
 var cargo_input: SpinBox
 var status_label: Label
 var flight_sequence := 1
+signal dispatch_requested(origin: String, destination: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String)
+var cargo_resource_select: OptionButton
 
 func configure(service: RefCounted) -> void:
 	operations = service
@@ -47,6 +49,14 @@ func configure(service: RefCounted) -> void:
 	cargo_input.value = 0
 	cargo_input.step = 1
 	add_child(cargo_input)
+	var cargo_type_label := Label.new()
+	cargo_type_label.text = "CARGO TYPE FROM CITY INDUSTRY STOCK"
+	add_child(cargo_type_label)
+	cargo_resource_select = OptionButton.new()
+	for resource_id in ["food", "electronics", "metal", "bricks", "fuel", "vehicle_parts", "aircraft_parts"]:
+		cargo_resource_select.add_item(str(resource_id).replace("_", " ").to_upper())
+		cargo_resource_select.set_item_metadata(cargo_resource_select.item_count - 1, str(resource_id))
+	add_child(cargo_resource_select)
 	var dispatch := Button.new()
 	dispatch.text = "DISPATCH FLIGHT"
 	dispatch.custom_minimum_size = Vector2(0, 40)
@@ -105,16 +115,12 @@ func _dispatch_flight() -> void:
 	if origin == destination:
 		status_label.text = "Choose two different airports."
 		return
-	var aircraft_id := "AIRCRAFT_" + origin + "_TURBOPROP"
 	var flight_id := "PLAYER_FLIGHT_%04d" % flight_sequence
-	var accepted := operations.schedule_route(
-		flight_id, aircraft_id, origin, destination,
-		int(passengers_input.value), int(cargo_input.value), 0.0
-	)
-	if accepted:
-		flight_sequence += 1
-		status_label.text = "Flight %s dispatched: %d passengers, %d cargo units. Revenue is settled on arrival." % [
-			flight_id, int(passengers_input.value), int(cargo_input.value)
-		]
-	else:
-		status_label.text = "Dispatch rejected: check aircraft availability, model import and airport capacity."
+	var cargo_resource := str(cargo_resource_select.get_item_metadata(cargo_resource_select.selected))
+	dispatch_requested.emit(origin, destination, int(passengers_input.value), int(cargo_input.value), cargo_resource, flight_id)
+	flight_sequence += 1
+
+
+func set_dispatch_result(accepted: bool, message: String) -> void:
+	if is_instance_valid(status_label):
+		status_label.text = message
