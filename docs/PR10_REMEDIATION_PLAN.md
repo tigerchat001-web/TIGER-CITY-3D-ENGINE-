@@ -198,3 +198,12 @@ These fixes are implementation changes only; the new head must pass the complete
 - Clarified the UI rejection message to name the selected aircraft type rather than incorrectly claiming every rejected aircraft was a passenger plane.
 - Commits: `ee704d58b559ef6189e1d575d37f5333495fc34b` (resource-priced receipts), `e71db02e3bccf3f3700e383a9a45ca3a38651ae3` (regression coverage), `607e21faeec6bae5dc6fd8c0a2211d31b4c8f37e` (dispatch feedback).
 - Final consolidated validation remains deferred. Do not treat the new regression as passed until the current PR head's Godot workflow completes successfully.
+
+
+## Aviation flight presentation and live fleet dashboard — 2026-12-19
+
+- Aircraft now remain at terrain-relative ground height during taxi, climb through takeoff, cruise at altitude, descend on approach, and settle back to terrain-relative height during landing/taxi-in. This removes the previous sinusoidal altitude behavior that caused aircraft to float above the airport while taxiing.
+- Added phase-transition assertions for taxi-out → takeoff → cruise → completed arrival in the flight lifecycle regression.
+- The dispatch panel now reports live active-flight count, parked fleet count, completed flights and cumulative aviation revenue. The summary is refreshed after city-load restoration and during the simulation.
+- Commits: `66eeeeb045196ef0bccee918613a8d697f67ea51` (terrain-relative flight phases), `552c74a20d953fc6b7e348766f812b12d91ef25b` (phase regression), `ff636a98ba07ed3be6e8d7b8da1ac76441725ba9` (dashboard metrics), `3ae1802c57a064c4f35f37c54ac0f7789be5ff5f` and `285d64a1e191b400ece126e3f4ce2ece0010e1ab` (main integration).
+- Airport runway/taxiway geometry, ground-service operations and final GLB fit/orientation evidence remain outstanding. No manual tests have been run; the implementation is not verified until the final current-head Godot and Android workflows pass.
