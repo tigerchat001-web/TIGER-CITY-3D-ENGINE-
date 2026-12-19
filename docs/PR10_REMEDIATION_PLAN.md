@@ -41,7 +41,8 @@ This is the remediation branch building on the PR #9 integration layer, now merg
 ### 4. Rail operations
 - [x] Existing code includes block occupancy, red/green signal decisions, switch routing, station dwell and timetable staggering; main.gd calls the block, switch, signal and dwell helpers.
 - [ ] Audit and close remaining edge cases: opposing-direction conflicts, junction reservation/deadlock recovery, multi-train headway under save/load and derailment prevention.
-- [ ] Implement freight origin/destination, cargo capacity, loading/unloading and treasury/industry settlement.
+- [x] Implement freight cargo capacity, industry-inventory loading, market unloading and central-treasury revenue settlement on the live freight consist; persist onboard cargo across save/load.
+- [ ] Add explicit freight origin/destination contracts, route scheduling, cargo-specific demand/contract pricing and station stockpiles.
 - [ ] Capture final visual evidence for track alignment, signals, switches, station stops and train spacing.
 
 ### 5. Catalogue-wide 3D asset audit
@@ -76,7 +77,7 @@ For each item above, update the table below as work progresses. Allowed statuses
 | TIGRESS rig and animation | blocked_external_dependency | Canonical reference image not present in current repo/library search; cannot create a matching character without the approved reference |
 | Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; 3D/UI integration and final import/runtime validation deferred |
 | Utility capacity/outage simulation | implemented_unverified | New utility simulation accounts for active power/water/sewage facility capacity, persisted outage timers, expiry/recovery and service coverage limits; integrated in main.gd and covered by a focused test script. Must pass Godot final validation and runtime outage scenario. |
-| Rail edge cases and freight operations | implementing | Existing block/signal/switch/dwell/timetable code is wired; freight and adversarial safety validation remain |
+| Rail edge cases and freight operations | implemented_unverified | Live freight consist now loads food/electronics/metal from industry inventory, respects an 80-unit capacity, unloads at a subsequent station, credits treasury and persists cargo/last-station state. Dedicated freight rules test is wired into gameplay CI. Explicit freight contracts and adversarial block/deadlock tests remain. |
 | 76-entry asset catalogue | implementing | Registry has 76 entries, 43 non-empty source paths and 43 unique paths after duplicate removal; 33 entries remain without a dedicated source path. Two additional semantically matched candidates were assigned: stadium (MIT-provenance GLB) and power plant (CC0 GLB, 17.7 MB). All 76 remain NOT_VERIFIED pending import, PackedScene/Node3D load, visual fit, unique thumbnail and runtime evidence. Audit script added. |
 | Android release readiness | not_started | APK artifact, landscape QA, device evidence or explicit external blocker |
 | CI authorization | blocked_external_dependency | Successful workflow dispatch on final head SHA |
@@ -120,3 +121,12 @@ These fixes are implementation changes only; the new head must pass the complete
 - Integrated utility state into `scripts/main.gd`: outage timers advance with simulation time, saved cities persist active outages, legacy saves default to no outages, and power/water/sewage capacity now limits service coverage. Water towers and sewage plants are mapped to their respective utility facility capacity classes without changing their catalogue IDs.
 - Added `scripts/tests/test_utility_network_simulation.gd` for multi-facility capacity, outage activation, partial-duration behavior, recovery, clearing and zero-demand behavior. As required by the implementation-first policy, this test has not yet been run manually; current-head CI is the source of validation evidence.
 - Exposed `_set_utility_facility_outage(facility_id, duration_seconds)` as the internal integration point for future failure/maintenance events. Automatic probabilistic failures, maintenance cost scheduling and per-component transformer/pump flow remain outstanding.
+
+
+## Rail freight implementation — 2026-12-19
+
+- Added `scripts/rail_freight_operations.gd` with bounded cargo loading, inventory debits, per-resource market prices and deterministic unloading settlement.
+- Added `scripts/tests/test_rail_freight_operations.gd` covering inventory debit, 80-unit capacity, partial loading and settlement totals.
+- Integrated the live freight consist (train index 1) in `scripts/main.gd`: it loads available food, electronics or metal from `CityIndustry` inventory at a station, unloads at a later station, credits the central treasury exactly once per cargo batch, records freight revenue/delivered units, and saves cargo plus last-station state so reload does not duplicate a delivery.
+- Added the freight regression command to `.github/workflows/game-validation.yml`. The focused test has not been run manually; validation is deferred to the authorized final CI pass.
+- Remaining rail work: explicit freight contracts/origin-destination scheduling, station stockpiles and demand-based contract pricing; opposing-direction/junction reservation/deadlock edge-case validation and final track screenshots.
