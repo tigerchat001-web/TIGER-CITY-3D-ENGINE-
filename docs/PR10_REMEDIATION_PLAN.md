@@ -132,3 +132,12 @@ These fixes are implementation changes only; the new head must pass the complete
 - Remaining rail work: explicit freight contracts/origin-destination scheduling, station stockpiles and demand-based contract pricing; opposing-direction/junction reservation/deadlock edge-case validation and final track screenshots.
 
 - Additional treasury audit: passenger rail fares are now posted to the central treasury at the same one-time station-arrival exchange point, rather than being counted only in the rail revenue statistic.
+
+
+## Aviation dispatch-capacity remediation — 2026-12-19
+
+- Flight dispatch now reserves both origin departure capacity and destination arrival capacity. Active inbound flights cannot exceed the destination's runway × gate slots; completed/cancelled flights release their reservations.
+- Extended `scripts/tests/test_aviation_flight_operations.gd` with a multi-aircraft scenario that fills the destination's two arrival slots and verifies that a third inbound flight is rejected.
+- Added the focused flight-operations regression to `.github/workflows/game-validation.yml` with timeout, error-log detection and an explicit PASS marker requirement.
+- Commits: `adc62dc0f4bec664744651a2a2223ba37fbdc179` (dispatch capacity), `9afefc7beba8858d9614831eae6fe0e8bceb3156` (regression), `f70fe1c12ad2781eaa115c425a4a1130b3ddd9b8` (CI wiring).
+- This closes only the dispatch-capacity logic gap. Airport scene/aircraft visual integration, passenger/cargo demand, treasury settlement, and runtime validation remain open. No tests were run manually; final validation remains deferred until implementation is complete.
