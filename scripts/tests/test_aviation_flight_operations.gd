@@ -39,6 +39,8 @@ func _initialize() -> void:
 	var restored := FlightOperations.new()
 	_expect(restored.load_state(ops.save_state()))
 	_expect(str(restored.get_flight("flight-01").state) == "complete")
+	_expect(restored.collect_completed_flight_receipts().is_empty())
+	_expect(str(restored.get_flight("flight-01").get("treasury_settled", false)) == "true")
 	_expect(not restored.load_state({"airports": [], "aircraft": {}, "flights": {}}))
 	if _failures == 0:
 		print("AVIATION_FLIGHT_OPERATIONS_TESTS_PASSED")
