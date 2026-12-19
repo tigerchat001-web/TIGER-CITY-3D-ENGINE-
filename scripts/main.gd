@@ -5565,6 +5565,8 @@ func _advance_aviation_operations(delta: float) -> void:
 			_credit_city_treasury(revenue, "aviation", "flight_passenger_and_cargo_receipts")
 		aviation_revenue += revenue
 		aviation_completed_flights += 1
+	if is_instance_valid(aviation_dispatch_panel):
+		aviation_dispatch_panel.update_operations_status(aviation_revenue, aviation_completed_flights)
 
 
 func _update_aviation_aircraft_visuals() -> void:
