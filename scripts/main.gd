@@ -30,6 +30,7 @@ const CityEconomyIntegration = preload("res://scripts/city_economy_integration.g
 const UtilityNetworkSimulation = preload("res://scripts/utility_network_simulation.gd")
 const AviationFlightOperations = preload("res://scripts/aviation_flight_operations.gd")
 const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
+const AviationDispatchPanel = preload("res://scripts/aviation_dispatch_panel.gd")
 const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
 const BattlefieldController = preload("res://scripts/battlefield_3d_controller.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
@@ -73,6 +74,7 @@ var utility_network_state: Dictionary = UtilityNetworkSimulation.create_state()
 var aviation_operations: AviationFlightOperations = AviationFlightOperations.new()
 var aviation_revenue := 0
 var aviation_completed_flights := 0
+var aviation_dispatch_panel: VBoxContainer
 var regional_ai_state: Dictionary = {}
 var battlefield_controller: Node3D
 var population := 0
@@ -1140,6 +1142,9 @@ func _setup_ui() -> void:
 	service_map_button.pressed.connect(_cycle_service_map)
 	_set_dashboard_icon(service_map_button, "chart-bar")
 	side_col.add_child(service_map_button)
+	aviation_dispatch_panel = AviationDispatchPanel.new()
+	aviation_dispatch_panel.configure(aviation_operations)
+	side_col.add_child(aviation_dispatch_panel)
 	var switch_mode_button := Button.new()
 	switch_mode_button.name = "RailSwitchModeButton"
 	switch_mode_button.text = "RAIL SWITCH MODE: OFF"
@@ -2896,6 +2901,8 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 		var airport_id := _aviation_airport_id(point)
 		if not aviation_operations.airports.has(airport_id):
 			aviation_operations.register_airport(airport_id, 1, 2, 4, true)
+		if is_instance_valid(aviation_dispatch_panel):
+			aviation_dispatch_panel.refresh()
 	occupied[_cell_key(point)] = true
 	if kind in ["road", "road_2lane", "road_4lane", "dirt_road", "bridge", "roundabout"]:
 		var road_key := _cell_key(point)
