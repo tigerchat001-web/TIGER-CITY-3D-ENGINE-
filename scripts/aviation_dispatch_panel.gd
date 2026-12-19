@@ -42,10 +42,7 @@ func configure(service: RefCounted) -> void:
 	aircraft_label.text = "AIRCRAFT TYPE"
 	add_child(aircraft_label)
 	aircraft_select = OptionButton.new()
-	for aircraft_kind in ["aircraft_passenger_turboprop", "aircraft_passenger_regional_jet", "aircraft_cargo_turboprop", "aircraft_cargo_jet"]:
-		var aircraft_entry := AviationCatalog.get_entry(aircraft_kind)
-		aircraft_select.add_item(str(aircraft_entry.get("name", aircraft_kind)))
-		aircraft_select.set_item_metadata(aircraft_select.item_count - 1, aircraft_kind)
+	_populate_aircraft_options("")
 	aircraft_select.item_selected.connect(_on_aircraft_type_changed)
 	aircraft_select.select(0)
 	add_child(aircraft_select)
@@ -97,6 +94,8 @@ func refresh() -> void:
 		return
 	var previous_origin := str(origin_select.get_item_metadata(origin_select.selected)) if origin_select.item_count > 0 and origin_select.selected >= 0 else ""
 	var previous_destination := str(destination_select.get_item_metadata(destination_select.selected)) if destination_select.item_count > 0 and destination_select.selected >= 0 else ""
+	var previous_aircraft := str(aircraft_select.get_item_metadata(aircraft_select.selected)) if aircraft_select.item_count > 0 and aircraft_select.selected >= 0 else ""
+	_populate_aircraft_options(previous_aircraft)
 	origin_select.clear()
 	destination_select.clear()
 	var airport_ids: Array = operations.airports.keys()
@@ -107,24 +106,43 @@ func refresh() -> void:
 		origin_select.set_item_metadata(origin_select.item_count - 1, str(airport_id))
 		destination_select.add_item(readable)
 		destination_select.set_item_metadata(destination_select.item_count - 1, str(airport_id))
-		for aircraft_kind in ["aircraft_passenger_turboprop", "aircraft_passenger_regional_jet", "aircraft_cargo_turboprop", "aircraft_cargo_jet"]:
-			var aircraft_id := "AIRCRAFT_" + str(airport_id) + "_" + str(aircraft_kind)
+		for aircraft_entry in AviationCatalog.entries():
+			var aircraft_kind := str(aircraft_entry.get("kind", ""))
+			if aircraft_kind.is_empty() or not AviationCatalog.model_is_instantiable(aircraft_kind):
+				continue
+			var aircraft_id := "AIRCRAFT_" + str(airport_id) + "_" + aircraft_kind
 			if not operations.aircraft.has(aircraft_id):
-				operations.register_aircraft(aircraft_id, str(aircraft_kind), str(airport_id))
+				operations.register_aircraft(aircraft_id, aircraft_kind, str(airport_id))
 	_select_metadata(origin_select, previous_origin)
 	_select_metadata(destination_select, previous_destination)
 	var has_pair := airport_ids.size() >= 2
 	origin_select.disabled = not has_pair
 	destination_select.disabled = not has_pair
-	aircraft_select.disabled = not has_pair
-	passengers_input.editable = has_pair
-	cargo_input.editable = has_pair
+	aircraft_select.disabled = not has_pair or aircraft_select.item_count == 0 or str(aircraft_select.get_item_metadata(aircraft_select.selected)) == ""
+	passengers_input.editable = has_pair and aircraft_select.item_count > 0
+	cargo_input.editable = has_pair and aircraft_select.item_count > 0
 	if not has_pair:
 		status_label.text = "Build at least two airports with a valid aircraft model."
 	elif status_label.text == "Build two airports to open an air route.":
 		status_label.text = "%d airport(s) registered. Select a route and dispatch." % airport_ids.size()
 
-func _populate_aircraft_options(preferred_kind: String) -> void:\n\tif not is_instance_valid(aircraft_select):\n\t\treturn\n\taircraft_select.clear()\n\tfor entry in AviationCatalog.entries():\n\t\tvar kind := str(entry.get("kind", ""))\n\t\tif kind.is_empty() or not AviationCatalog.model_is_instantiable(kind):\n\t\t\tcontinue\n\t\taircraft_select.add_item(str(entry.get("name", kind)))\n\t\taircraft_select.set_item_metadata(aircraft_select.item_count - 1, kind)\n\tif aircraft_select.item_count == 0:\n\t\taircraft_select.add_item("No imported aircraft models available")\n\t\taircraft_select.set_item_metadata(0, "")\n\t\treturn\n\t_select_metadata(aircraft_select, preferred_kind)\n\t_on_aircraft_type_changed(aircraft_select.selected)\n\nfunc _select_metadata(control: OptionButton, preferred_id: String) -> void:
+func _populate_aircraft_options(preferred_kind: String) -> void:
+	if not is_instance_valid(aircraft_select):
+		return
+	aircraft_select.clear()
+	for entry in AviationCatalog.entries():
+		var kind := str(entry.get("kind", ""))
+		if kind.is_empty() or not AviationCatalog.model_is_instantiable(kind):
+			continue
+		aircraft_select.add_item(str(entry.get("name", kind)))
+		aircraft_select.set_item_metadata(aircraft_select.item_count - 1, kind)
+	if aircraft_select.item_count == 0:
+		aircraft_select.add_item("No imported aircraft models available")
+		aircraft_select.set_item_metadata(0, "")
+		return
+	_select_metadata(aircraft_select, preferred_kind)
+
+func _select_metadata(control: OptionButton, preferred_id: String) -> void:
 	if control.item_count == 0:
 		return
 	for index in control.item_count:
@@ -160,6 +178,12 @@ func _on_aircraft_type_changed(_index: int) -> void:
 	if not is_instance_valid(aircraft_select) or aircraft_select.item_count == 0:
 		return
 	var entry := AviationCatalog.get_entry(str(aircraft_select.get_item_metadata(aircraft_select.selected)))
+	if entry.is_empty():
+		passengers_input.max_value = 0
+		cargo_input.max_value = 0
+		passengers_input.value = 0
+		cargo_input.value = 0
+		return
 	passengers_input.max_value = int(entry.get("capacity", 0))
 	cargo_input.max_value = int(entry.get("cargo_capacity", 0))
 	passengers_input.value = minf(passengers_input.value, passengers_input.max_value)
