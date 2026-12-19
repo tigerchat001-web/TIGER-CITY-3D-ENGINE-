@@ -87,3 +87,11 @@ For each item above, update the table below as work progresses. Allowed statuses
 - Keep the current flat coastal world and existing save data compatible.
 - Do not add mock aircraft, fake screenshots, placeholder GLBs, invented licenses or simulated CI success.
 - Keep this PR draft until the final validation evidence is complete.
+
+
+## Implementation log — 2026-12-19
+
+- Hardened three focused regression harnesses so assertion failures are accumulated, emitted as explicit errors, and cause a non-zero SceneTree exit instead of relying on a trailing PASS marker: `scripts/tests/test_aviation_industry.gd`, `scripts/tests/test_aviation_flight_operations.gd`, and `scripts/tests/test_rail_operations.gd`.
+- This is a test-harness reliability change only; no test suite has been run manually during the implementation phase. The final consolidated pass remains deferred as specified above.
+- Latest implementation commits: `bc58c89156888bb00369d25001a9d55d142eeae9`, `fb2a2e3c13a573cec88ef7334021bd089ae41d86`, and `9bc922559f71795021b8bce602be95ae2362e877`.
+- Still blocked: canonical TIGRESS reference, true airport scene/UI/aircraft integration, utility capacity/outage simulation, rail freight settlement, the remaining 33 catalogue source assignments, visual/import evidence for all 76 entries, and Android/device QA.
