@@ -53,12 +53,15 @@ func schedule_route(flight_id: String, aircraft_id: String, origin: String, dest
 	var destination_capacity := int(airports[destination].runways) * int(airports[destination].gates)
 	if active_origin >= origin_capacity or active_destination >= destination_capacity:
 		return false
+	var cruise_seconds := 30.0
+	if distance_km > 0.0:
+		cruise_seconds = maxf(30.0, distance_km / maxf(1.0, float(entry.speed_kmh)) * 3600.0)
 	flights[flight_id] = {
 		"aircraft_id": aircraft_id, "aircraft_kind": plane.kind,
 		"origin": origin, "destination": destination,
 		"passengers": passengers, "cargo": cargo_units, "distance_km": distance_km,
 		"state": "taxi_out", "state_elapsed": 0.0,
-		"state_durations": {"taxi_out": 8.0, "takeoff": 6.0, "cruise": 30.0, "approach": 8.0, "landing": 6.0, "taxi_in": 8.0}
+		"state_durations": {"taxi_out": 8.0, "takeoff": 6.0, "cruise": cruise_seconds, "approach": 8.0, "landing": 6.0, "taxi_in": 8.0}
 	}
 	plane.state = "taxi_out"
 	plane.flight_id = flight_id
