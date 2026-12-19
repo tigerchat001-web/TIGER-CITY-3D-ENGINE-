@@ -21,6 +21,11 @@ func _initialize() -> void:
 	_expect(not ops.schedule_route("bad-range", "plane-01", "DAR", "MWZ", 10, 0, 1501.0))
 	_expect(ops.schedule_route("flight-01", "plane-01", "DAR", "MWZ", 60, 2, 1200.0))
 	_expect(not ops.schedule_route("flight-02", "plane-01", "DAR", "MWZ", 10, 0))
+	# MWZ has one runway and two gates: its inbound capacity is two flights.
+	_expect(ops.register_aircraft("plane-02", "aircraft_passenger_turboprop", "DAR"))
+	_expect(ops.register_aircraft("plane-03", "aircraft_passenger_turboprop", "DAR"))
+	_expect(ops.schedule_route("flight-02", "plane-02", "DAR", "MWZ", 20, 0, 100.0))
+	_expect(not ops.schedule_route("flight-03", "plane-03", "DAR", "MWZ", 20, 0, 100.0))
 	ops.advance(66.0)
 	_expect(str(ops.get_flight("flight-01").state) == "complete")
 	_expect(str(ops.aircraft["plane-01"].airport) == "MWZ")
