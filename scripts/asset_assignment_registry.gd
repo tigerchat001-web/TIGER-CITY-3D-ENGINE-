@@ -227,11 +227,14 @@ const ASSIGNMENTS := {
     "reason": "Existing placement scene wrapper; procedural geometry until semantic GLB assignment is verified."
   },
   "stadium": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/buildings_hd/stadium.glb",
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ASSET-LICENSE.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated stadium GLB and repository-level MIT provenance are recorded; Godot import, scene load, visual fit and thumbnail remain unverified."
   },
   "museum": {
     "source_type": "legacy_builder",
@@ -420,11 +423,14 @@ const ASSIGNMENTS := {
     "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
   },
   "power": {
-    "source_type": "procedural",
-    "builder": "service",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/catalogue_verified/models/utilities/power-plant-innerscene.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/catalogue_verified/ASSET_CREDITS.md",
+    "source_url": "https://www.innerscene.com/tools/library/3d-parts/power-plant-with-cooling-towers-5c41b0c9",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing service gameplay builder; candidate GLB is not yet approved for placement."
+    "reason": "Dedicated power-plant GLB with CC0 provenance is recorded; the 17.7 MB source needs import, visual-fit and Android memory/size validation before availability."
   },
   "solar_plant": {
     "source_type": "legacy_builder",
