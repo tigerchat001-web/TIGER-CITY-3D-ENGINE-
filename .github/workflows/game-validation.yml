@@ -536,19 +536,10 @@ jobs:
             test -s "assets/models/military/vehicles/${model}.glb"
           done
           find assets/buildings/military_post/runtime -type f -printf '%P\\n' | sort > assets/buildings/military_post/EXTRACTION_MANIFEST.txt
-          # Do not mutate a pull-request branch from validation. The extracted
-          # runtime is audited in-place; a bot push would retrigger all checks.
-          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/buildings/military_post/runtime assets/buildings/military_post/EXTRACTION_MANIFEST.txt
-            if ! git diff --cached --quiet; then
-              git commit -m "Extract Military Post model and dependencies"
-              git push origin "HEAD:${branch}"
-            fi
-          else
-            echo "Pull request validation: extracted assets were audited without staging or changing the branch."
-          fi
+          # Validation must be read-only for every event type. Keep extracted
+          # assets and the manifest in the job workspace/artifacts; never push
+          # from CI, which can race with developer commits and reject the run.
+          echo "Military Post assets audited in the job workspace; no branch mutation performed."
 
       - name: Upload visual audit evidence and machine report
         uses: actions/upload-artifact@v4
