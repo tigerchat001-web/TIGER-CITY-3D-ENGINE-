@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This is a stacked remediation branch based on PR #9's exact head. It must close the known production gaps without replacing existing systems or merging into `main`. PR #9 remains the prerequisite integration layer.
+This is the remediation branch building on the PR #9 integration layer, now merged into `feature/tigress-mission-director` by merge commit `a28cdd0c848b41310e8b58064c5bb18e4e60ce9c`. PR #10 is retargeted to that updated base branch. It must close the known production gaps without replacing existing systems or merging into `main`.
 
 ## Execution rule: implementation first, one final validation pass
 
@@ -55,8 +55,8 @@ This is a stacked remediation branch based on PR #9's exact head. It must close 
 - Physical-device testing must be reported as unavailable unless a real device test is actually performed; a headless build is not device QA.
 
 ### 7. CI execution gate
-- PR #9's latest observed workflows were blocked with `action_required` and had no job records; they are not passing.
-- Resolve repository Actions approval/authorization so workflows can execute. This is a repository/account permission gate, not a code defect; if the connected GitHub permissions cannot approve it, report the exact manual action required rather than pretending it was fixed.
+- PR #9's final observed workflows on head `149fd9b9f4ffe254d2330acadca41683fa91c742` completed successfully: gameplay validation run `50339702345`, Android build run `50339702443`, and water motion regression run `50339702559`. These results validate PR #9's head, not PR #10's current head.
+- Resolve repository Actions approval/authorization for PR #10's current head. Its latest observed runs were `action_required` with no job records, so they are not test results. This is a repository/account permission gate, not a code defect; if the connected GitHub permissions cannot approve it, report the exact manual action required rather than pretending it was fixed.
 - Final validation must run on the final PR #10 head SHA and report run IDs, conclusions, artifacts and screenshots.
 
 ## Latest diagnosed failure and code correction
@@ -64,7 +64,7 @@ This is a stacked remediation branch based on PR #9's exact head. It must close 
 - The latest gameplay run failed in the airport route lifecycle integration test. The test invokes the aircraft model-availability guard before the workflow's later full editor import step. The guard relied only on `ResourceLoader.exists`, which can return false for a committed GLB before import metadata exists; this rejected aircraft registration, prevented route dispatch and caused a later unsafe `[0]` array access.
 - Corrected `AviationCatalog.model_is_available` to check the committed `res://` file with `FileAccess.file_exists` as well as the imported resource lookup. Actual scene instantiation remains subject to Godot's resource loader after import.
 - Hardened the route lifecycle regression test to avoid indexing an empty flight list after an earlier assertion fails. Corrected its idempotency expectation: advancing an already completed flight must not credit revenue a second time.
-- These are source-level corrections only. The test has deliberately not been run manually; final validation remains deferred as requested.
+- These are source-level corrections only. The test has deliberately not been run manually; final validation remains deferred as requested. The current branch still needs a fresh authorized workflow run on its latest head before any verification claim.
 
 ## Required evidence ledger
 
