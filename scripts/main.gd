@@ -5590,8 +5590,20 @@ func _update_aviation_aircraft_visuals() -> void:
 		var destination := _aviation_airport_world_position(str(flight.get("destination", "")))
 		var progress := _aviation_flight_visual_progress(flight)
 		var route_point := origin.lerp(destination, progress)
-		var cruise_height := 42.0 * sin(progress * PI)
-		visual.position = Vector3(route_point.x, 0.55 + cruise_height, route_point.z)
+		var state_elapsed := maxf(0.0, float(flight.get("state_elapsed", 0.0)))
+		var state_durations: Dictionary = flight.get("state_durations", {})
+		var state_progress := clampf(state_elapsed / maxf(0.1, float(state_durations.get(state, 1.0))), 0.0, 1.0)
+		var altitude := 0.55
+		match state:
+			"takeoff":
+				altitude = lerpf(0.55, 42.0, state_progress)
+			"cruise":
+				altitude = 42.0
+			"approach":
+				altitude = lerpf(42.0, 5.0, state_progress)
+			"landing":
+				altitude = lerpf(5.0, 0.55, state_progress)
+		visual.position = Vector3(route_point.x, _terrain_height(route_point.x, route_point.z) + altitude, route_point.z)
 		if origin.distance_to(destination) > 0.1:
 			var target := Vector3(destination.x, visual.position.y, destination.z)
 			visual.look_at(target, Vector3.UP)
