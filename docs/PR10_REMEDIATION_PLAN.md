@@ -207,3 +207,14 @@ These fixes are implementation changes only; the new head must pass the complete
 - The dispatch panel now reports live active-flight count, parked fleet count, completed flights and cumulative aviation revenue. The summary is refreshed after city-load restoration and during the simulation.
 - Commits: `66eeeeb045196ef0bccee918613a8d697f67ea51` (terrain-relative flight phases), `552c74a20d953fc6b7e348766f812b12d91ef25b` (phase regression), `ff636a98ba07ed3be6e8d7b8da1ac76441725ba9` (dashboard metrics), `3ae1802c57a064c4f35f37c54ac0f7789be5ff5f` and `285d64a1e191b400ece126e3f4ce2ece0010e1ab` (main integration).
 - Airport runway/taxiway geometry, ground-service operations and final GLB fit/orientation evidence remain outstanding. No manual tests have been run; the implementation is not verified until the final current-head Godot and Android workflows pass.
+
+
+## City defence and battlefield integration — 2026-12-19
+
+- Connected the existing 3D battlefield controller to the central city treasury through a pre-commit authorization callback. Unit state is committed only after treasury, personnel and fuel checks succeed; deployment no longer risks spawning an unpaid unit when ledger authorization fails.
+- Fixed military supply initialization so personnel/fuel are granted only to a genuinely new city or a legacy save that predates military stock fields. A persisted zero remains depleted after restart.
+- Added `scripts/city_defense_simulation.gd`: saved installation registry, air/ground/sea sensor coverage, threat alerts, timed response, interception/impact/untracked outcomes and bounded event history. Headquarters and military posts provide general detection; PAC-3/HQ-9 installations provide air response; police/barracks support ground protection; harbors provide coastal detection.
+- Made PAC-3 and HQ-9 catalogue vehicles placeable so their GLB models can act as actual city defence installations rather than preview-only entries.
+- Added AIR/GROUND/SEA alert controls to the battlefield command panel and connected them to the live city defence service. Defence state is restored and saved with the city; coverage appears in the command panel.
+- Added `scripts/tests/test_city_defense_simulation.gd` and wired it into the gameplay validation workflow.
+- Status: implementation committed; CI/runtime visual validation still required. Coastal frigate response data is supported by the service, but a complete player-facing naval base/frigate deployment workflow and military aircraft dispatch remain separate outstanding work. This is an abstract city-builder simulation, not a real-world weapons/tactics model.

@@ -33,6 +33,7 @@ const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
 const AviationDispatchPanel = preload("res://scripts/aviation_dispatch_panel.gd")
 const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
 const BattlefieldController = preload("res://scripts/battlefield_3d_controller.gd")
+const CityDefenseSimulation = preload("res://scripts/city_defense_simulation.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
 const TigressCityNeeds = preload("res://scripts/tigress_city_needs.gd")
 const PLOT_SIZE := 8.0
@@ -79,6 +80,8 @@ var aviation_dispatch_shell: PanelContainer
 var aviation_visuals: Dictionary = {}
 var regional_ai_state: Dictionary = {}
 var battlefield_controller: Node3D
+var city_defense_state: Dictionary = CityDefenseSimulation.create_state()
+var defense_elapsed := 0.0
 var population := 0
 var jobs_available := 0
 var employed_citizens := 0
@@ -223,30 +226,50 @@ func _setup_battlefield() -> void:
 	battlefield_controller = BattlefieldController.new()
 	battlefield_controller.name = "Battlefield3D"
 	city_items.add_child(battlefield_controller)
-	if int(city_finance_state.military.get("personnel", 0)) == 0:
-		city_finance_state.military.personnel = 80
-	if int(city_finance_state.military.get("fuel", 0)) == 0:
-		city_finance_state.military.fuel = 500
-	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
-	battlefield_controller.unit_deployed.connect(_on_battlefield_unit_deployed)
-	var saved_battlefield: Variant = {}
 	var save_result: Dictionary = CitySaveStore.read_best(SAVE_PATH, SAVE_BACKUP_PATH)
-	if bool(save_result.get("ok", false)):
-		saved_battlefield = save_result.get("data", {}).get("battlefield_state", {})
+	var saved_data: Dictionary = save_result.get("data", {}) if bool(save_result.get("ok", false)) else {}
+	var saved_finance: Variant = saved_data.get("city_finance_state", {})
+	var legacy_military_missing := not saved_finance is Dictionary or not saved_finance.has("military")
+	var save_files_exist := FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_BACKUP_PATH)
+	# Seed supplies only for a new city or a legacy save without military stock fields.
+	# A persisted zero is a real depleted stock and must never refill on relaunch.
+	if not save_files_exist or (bool(save_result.get("ok", false)) and legacy_military_missing):
+		if int(city_finance_state.military.get("personnel", 0)) == 0:
+			city_finance_state.military.personnel = 80
+		if int(city_finance_state.military.get("fuel", 0)) == 0:
+			city_finance_state.military.fuel = 500
+	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
+	battlefield_controller.set_deployment_authorizer(Callable(self, "_authorize_battlefield_deployment"))
+	battlefield_controller.unit_deployed.connect(_on_battlefield_unit_deployed)
+	battlefield_controller.defense_incident_requested.connect(_on_city_defense_incident_requested)
+	var saved_battlefield: Variant = saved_data.get("battlefield_state", {})
 	battlefield_controller.load_state(saved_battlefield if saved_battlefield is Dictionary else {})
+	battlefield_controller.set_defense_status(CityDefenseSimulation.status_text(city_defense_state, placed_items))
 
-func _on_battlefield_unit_deployed(cost: int, personnel: int, fuel: int, unit_id: String) -> void:
-	if not _charge_city_treasury(cost, "military", "battlefield_unit_deployment"):
-		push_warning("Battlefield deployment was rejected by the city treasury: " + unit_id)
-		return
+func _authorize_battlefield_deployment(cost: int, personnel: int, fuel: int) -> bool:
 	if city_finance_state.is_empty():
 		city_finance_state = CityEconomyIntegration.create_state(money)
+	if int(city_finance_state.military.get("personnel", 0)) < personnel or int(city_finance_state.military.get("fuel", 0)) < fuel:
+		return false
+	if not _charge_city_treasury(cost, "military", "battlefield_unit_deployment"):
+		return false
 	city_finance_state.military.personnel = maxi(0, int(city_finance_state.military.get("personnel", 0)) - personnel)
 	city_finance_state.military.fuel = maxi(0, int(city_finance_state.military.get("fuel", 0)) - fuel)
 	if is_instance_valid(money_label):
 		money_label.text = "$%s" % _format_money(money)
 	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
+	return true
+
+func _on_battlefield_unit_deployed(_cost: int, _personnel: int, _fuel: int, unit_id: String) -> void:
 	_set_status("Military unit deployed: " + unit_id)
+	_save_city(false)
+
+func _on_city_defense_incident_requested(domain: String, severity: int, position: Vector3) -> void:
+	city_defense_state = CityDefenseSimulation.trigger_incident(city_defense_state, domain, severity, position)
+	if is_instance_valid(battlefield_controller):
+		battlefield_controller.set_defense_status(CityDefenseSimulation.status_text(city_defense_state, placed_items))
+	_set_status("City defence alert: " + domain.to_upper() + " threat detected by simulation.")
+	_save_city(false)
 
 func _setup_environment() -> void:
 	var environment := Environment.new()
@@ -2748,7 +2771,7 @@ func _place_item(kind: String, point: Vector3) -> void:
 	_set_status(kind.capitalize() + " built • -" + str(cost) + " coins")
 
 func _is_building_kind(kind: String) -> bool:
-	return BuildingCatalog.is_building(kind) or kind in ["military_post", "military_barracks", "military_headquarters", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
+	return BuildingCatalog.is_building(kind) or kind in ["military_post", "military_barracks", "military_headquarters", "military_pac3", "military_hq9", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
 
 func _has_road_clearance(point: Vector3) -> bool:
 	# Check all eight neighbouring cells: road tiles include wide carriageways,
@@ -5469,6 +5492,16 @@ func _apply_waterborne_motion(vessel: Node3D, base_height: float, hull_length: f
 
 func _process(delta: float) -> void:
 	var previous_utility_state := utility_network_state.duplicate(true)
+	defense_elapsed += delta
+	if defense_elapsed >= 1.0:
+		var defense_step := defense_elapsed
+		defense_elapsed = 0.0
+		var previous_defense_events := city_defense_state.get("events", []).size()
+		city_defense_state = CityDefenseSimulation.advance(city_defense_state, defense_step, placed_items)
+		if is_instance_valid(battlefield_controller):
+			battlefield_controller.set_defense_status(CityDefenseSimulation.status_text(city_defense_state, placed_items))
+		if city_defense_state.get("events", []).size() > previous_defense_events:
+			_save_city(false)
 	utility_network_state = UtilityNetworkSimulation.advance_outages(utility_network_state, delta)
 	_advance_aviation_operations(delta)
 	if utility_network_state.outages.keys() != previous_utility_state.outages.keys():
@@ -6267,6 +6300,7 @@ func _save_city(show_message := true) -> void:
 		"utility_network_state": utility_network_state,
 		"regional_ai_state": regional_ai_state,
 		"battlefield_state": battlefield_controller.save_state() if is_instance_valid(battlefield_controller) else {},
+		"city_defense_state": city_defense_state,
 		"population": population,
 		"player_level": player_level,
 		"player_xp": player_xp,
@@ -6344,6 +6378,8 @@ func _load_city() -> void:
 	aviation_completed_flights = maxi(0, int(parsed.get("aviation_completed_flights", 0)))
 	var saved_utility_state: Variant = parsed.get("utility_network_state", {})
 	utility_network_state = UtilityNetworkSimulation.sanitize_state(saved_utility_state)
+	var saved_defense_state: Variant = parsed.get("city_defense_state", {})
+	city_defense_state = CityDefenseSimulation.sanitize_state(saved_defense_state)
 	var saved_finance: Variant = parsed.get("city_finance_state", {})
 	city_finance_state = CityEconomyIntegration.sanitize_state(saved_finance) if saved_finance is Dictionary and not saved_finance.is_empty() else CityEconomyIntegration.create_state(money)
 	# Finance state is authoritative for saves created after central treasury integration.
