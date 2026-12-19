@@ -66,6 +66,7 @@ func configure(service: RefCounted) -> void:
 	cargo_input.value = 0
 	cargo_input.step = 1
 	add_child(cargo_input)
+	_on_aircraft_type_changed(0)
 	var cargo_type_label := Label.new()
 	cargo_type_label.text = "CARGO TYPE FROM CITY INDUSTRY STOCK"
 	add_child(cargo_type_label)
@@ -110,6 +111,7 @@ func refresh() -> void:
 	var has_pair := airport_ids.size() >= 2
 	origin_select.disabled = not has_pair
 	destination_select.disabled = not has_pair
+	aircraft_select.disabled = not has_pair
 	passengers_input.editable = has_pair
 	cargo_input.editable = has_pair
 	if not has_pair:
