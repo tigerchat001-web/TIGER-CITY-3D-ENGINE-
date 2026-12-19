@@ -201,6 +201,17 @@ jobs:
           fi
           grep -q 'AVIATION_INDUSTRY_TESTS_PASSED' "$log_file" || { echo "Aviation industry regression did not report success."; exit 1; }
 
+      - name: Validate dispatch panel exposes only imported aircraft
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_aviation_dispatch_panel.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:|Compile Error:|Failed to load script|AVIATION_DISPATCH_PANEL_TESTS_FAILED' "$log_file"; then
+            echo "Aviation dispatch panel regression reported a failure."
+            exit 1
+          fi
+          grep -q 'AVIATION_DISPATCH_PANEL_TESTS_PASSED' "$log_file" || { echo "Aviation dispatch panel regression did not report success."; exit 1; }
+
       - name: Run aviation flight capacity and lifecycle regression tests
         run: |
           set -euo pipefail
