@@ -2,14 +2,16 @@ extends VBoxContainer
 ## Player-facing flight dispatch controls. The operations service remains the
 ## authority for aircraft, runway/gate capacity, range and passenger limits.
 
+const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
 var operations: RefCounted
 var origin_select: OptionButton
 var destination_select: OptionButton
+var aircraft_select: OptionButton
 var passengers_input: SpinBox
 var cargo_input: SpinBox
 var status_label: Label
 var flight_sequence := 1
-signal dispatch_requested(origin: String, destination: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String)
+signal dispatch_requested(origin: String, destination: String, aircraft_kind: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String)
 var cargo_resource_select: OptionButton
 
 func set_operations(service: RefCounted) -> void:
@@ -35,6 +37,17 @@ func configure(service: RefCounted) -> void:
 	destination_select = OptionButton.new()
 	destination_select.custom_minimum_size = Vector2(0, 34)
 	add_child(destination_select)
+	var aircraft_label := Label.new()
+	aircraft_label.text = "AIRCRAFT TYPE"
+	add_child(aircraft_label)
+	aircraft_select = OptionButton.new()
+	for aircraft_kind in ["aircraft_passenger_turboprop", "aircraft_passenger_regional_jet", "aircraft_cargo_turboprop", "aircraft_cargo_jet"]:
+		var aircraft_entry := AviationCatalog.get_entry(aircraft_kind)
+		aircraft_select.add_item(str(aircraft_entry.get("name", aircraft_kind)))
+		aircraft_select.set_item_metadata(aircraft_select.item_count - 1, aircraft_kind)
+	aircraft_select.item_selected.connect(_on_aircraft_type_changed)
+	aircraft_select.select(0)
+	add_child(aircraft_select)
 	var passenger_label := Label.new()
 	passenger_label.text = "PASSENGERS"
 	add_child(passenger_label)
@@ -88,9 +101,10 @@ func refresh() -> void:
 		origin_select.set_item_metadata(origin_select.item_count - 1, str(airport_id))
 		destination_select.add_item(readable)
 		destination_select.set_item_metadata(destination_select.item_count - 1, str(airport_id))
-		var aircraft_id := "AIRCRAFT_" + str(airport_id) + "_TURBOPROP"
-		if not operations.aircraft.has(aircraft_id):
-			operations.register_aircraft(aircraft_id, "aircraft_passenger_turboprop", str(airport_id))
+		for aircraft_kind in ["aircraft_passenger_turboprop", "aircraft_passenger_regional_jet", "aircraft_cargo_turboprop", "aircraft_cargo_jet"]:
+			var aircraft_id := "AIRCRAFT_" + str(airport_id) + "_" + str(aircraft_kind)
+			if not operations.aircraft.has(aircraft_id):
+				operations.register_aircraft(aircraft_id, str(aircraft_kind), str(airport_id))
 	_select_metadata(origin_select, previous_origin)
 	_select_metadata(destination_select, previous_destination)
 	var has_pair := airport_ids.size() >= 2
@@ -122,10 +136,21 @@ func _dispatch_flight() -> void:
 		return
 	var flight_id := "PLAYER_FLIGHT_%04d" % flight_sequence
 	var cargo_resource := str(cargo_resource_select.get_item_metadata(cargo_resource_select.selected))
-	dispatch_requested.emit(origin, destination, int(passengers_input.value), int(cargo_input.value), cargo_resource, flight_id)
+	var aircraft_kind := str(aircraft_select.get_item_metadata(aircraft_select.selected))
+	dispatch_requested.emit(origin, destination, aircraft_kind, int(passengers_input.value), int(cargo_input.value), cargo_resource, flight_id)
 	flight_sequence += 1
 
 
 func set_dispatch_result(accepted: bool, message: String) -> void:
 	if is_instance_valid(status_label):
 		status_label.text = message
+
+
+func _on_aircraft_type_changed(_index: int) -> void:
+	if not is_instance_valid(aircraft_select) or aircraft_select.item_count == 0:
+		return
+	var entry := AviationCatalog.get_entry(str(aircraft_select.get_item_metadata(aircraft_select.selected)))
+	passengers_input.max_value = int(entry.get("capacity", 0))
+	cargo_input.max_value = int(entry.get("cargo_capacity", 0))
+	passengers_input.value = minf(passengers_input.value, passengers_input.max_value)
+	cargo_input.value = minf(cargo_input.value, cargo_input.max_value)
