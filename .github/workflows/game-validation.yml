@@ -156,6 +156,17 @@ jobs:
           fi
           grep -q 'BATTLEFIELD_TESTS: PASS' "$log_file" || { echo "Battlefield regression did not report success."; exit 1; }
 
+      - name: Run battlefield treasury authorization regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_battlefield_controller_authorization.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|BATTLEFIELD AUTH TEST FAILED|BATTLEFIELD_AUTH_TESTS: FAIL' "$log_file"; then
+            echo "Battlefield authorization regression reported a failure."
+            exit 1
+          fi
+          grep -q 'BATTLEFIELD_AUTH_TESTS: PASS' "$log_file" || { echo "Battlefield authorization regression did not report success."; exit 1; }
+
       - name: Run city defence detection, alerts, interception and save-state regression tests
         run: |
           set -euo pipefail

@@ -9,7 +9,7 @@ const FACILITY_RULES := {
  "military_hq9":{"sensor_domains":["air"],"sensor_range":145.0,"response_range":140.0,"defense":{"air":100}},
  "military_frigate":{"sensor_domains":["sea"],"sensor_range":120.0,"response_range":110.0,"defense":{"sea":88}},
  "police":{"sensor_domains":["ground"],"sensor_range":55.0,"response_range":45.0,"defense":{"ground":32}},
- "harbor":{"sensor_domains":["sea"],"sensor_range":75.0,"response_range":25.0,"defense":{"sea":5}}
+ "harbor":{"sensor_domains":["sea"],"sensor_range":75.0,"response_range":75.0,"defense":{"sea":65}}
 }
 static func create_state() -> Dictionary:
  return {"version":1,"next_incident_id":1,"installations":[],"incidents":[],"events":[],"elapsed":0.0}
@@ -112,8 +112,9 @@ static func coverage_report(source: Dictionary, placed_items: Array, origin: Vec
  report["active_alerts"] = active
  return report
 static func status_text(source: Dictionary, placed_items: Array) -> String:
- var report := coverage_report(source,placed_items)
- return "DEFENCE • AIR %d%% | GROUND %d%% | SEA %d%% | ALERTS %d" % [int(report.air.defense),int(report.ground.defense),int(report.sea.defense),int(report.active_alerts)]
+ var report := coverage_report(source,placed_items,Vector3.ZERO)
+ var coastal_report := coverage_report(source,placed_items,Vector3(0.0,0.0,270.0))
+ return "DEFENCE • AIR %d%% | GROUND %d%% | SEA %d%% | ALERTS %d" % [int(report.air.defense),int(report.ground.defense),int(coastal_report.sea.defense),int(report.active_alerts)]
 static func _trim_history(state: Dictionary) -> void:
  if state.events.size() > 100:
   state.events = state.events.slice(state.events.size()-100)

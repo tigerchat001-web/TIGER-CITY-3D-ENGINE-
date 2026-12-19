@@ -41,7 +41,11 @@ func set_defense_status(value: String) -> void:
 	_refresh_panel()
 
 func _request_defense_incident(domain: String, severity: int) -> void:
-	defense_incident_requested.emit(domain,severity,Vector3.ZERO)
+	var incident_position := Vector3.ZERO
+	if domain == "sea":
+		# The playable coastline sits on the southern/eastern edge of the city map.
+		incident_position = Vector3(0.0, 0.0, 270.0)
+	defense_incident_requested.emit(domain,severity,incident_position)
 	_refresh_panel()
 
 func deploy(kind: String, owner: String = "player", position: Vector3 = Vector3.ZERO) -> bool:

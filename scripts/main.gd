@@ -229,7 +229,9 @@ func _setup_battlefield() -> void:
 	var save_result: Dictionary = CitySaveStore.read_best(SAVE_PATH, SAVE_BACKUP_PATH)
 	var saved_data: Dictionary = save_result.get("data", {}) if bool(save_result.get("ok", false)) else {}
 	var saved_finance: Variant = saved_data.get("city_finance_state", {})
-	var legacy_military_missing := not saved_finance is Dictionary or not saved_finance.has("military")
+	var legacy_military_missing: bool = true
+	if saved_finance is Dictionary:
+		legacy_military_missing = not saved_finance.has("military")
 	var save_files_exist := FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_BACKUP_PATH)
 	# Seed supplies only for a new city or a legacy save without military stock fields.
 	# A persisted zero is a real depleted stock and must never refill on relaunch.
@@ -5496,11 +5498,15 @@ func _process(delta: float) -> void:
 	if defense_elapsed >= 1.0:
 		var defense_step := defense_elapsed
 		defense_elapsed = 0.0
-		var previous_defense_events := city_defense_state.get("events", []).size()
+		var previous_defense_events: int = 0
+		var previous_events_value: Variant = city_defense_state.get("events", [])
+		if previous_events_value is Array:
+			previous_defense_events = previous_events_value.size()
 		city_defense_state = CityDefenseSimulation.advance(city_defense_state, defense_step, placed_items)
 		if is_instance_valid(battlefield_controller):
 			battlefield_controller.set_defense_status(CityDefenseSimulation.status_text(city_defense_state, placed_items))
-		if city_defense_state.get("events", []).size() > previous_defense_events:
+		var current_events_value: Variant = city_defense_state.get("events", [])
+		if current_events_value is Array and current_events_value.size() > previous_defense_events:
 			_save_city(false)
 	utility_network_state = UtilityNetworkSimulation.advance_outages(utility_network_state, delta)
 	_advance_aviation_operations(delta)

@@ -28,7 +28,11 @@ func _run() -> void:
  var sea := Defence.trigger_incident(Defence.create_state(),"sea",50,Vector3(2,0,0))
  for _i in range(8):
   sea = Defence.advance(sea,0.5,sea_items)
- _expect(str(sea.incidents[0].status) == "impact","sensor-only coastal coverage must not claim interception")
+ _expect(str(sea.incidents[0].status) == "intercepted","harbor coastal protection should intercept a moderate sea incident")
+ var severe_sea := Defence.trigger_incident(Defence.create_state(),"sea",80,Vector3(2,0,0))
+ for _i in range(8):
+  severe_sea = Defence.advance(severe_sea,0.5,sea_items)
+ _expect(str(severe_sea.incidents[0].status) == "impact","high-severity sea incidents should exceed harbor-only protection")
  var uncovered := Defence.trigger_incident(Defence.create_state(),"air",30,Vector3(500,0,500))
  for _i in range(40):
   uncovered = Defence.advance(uncovered,0.5,[])

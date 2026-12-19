@@ -218,3 +218,11 @@ These fixes are implementation changes only; the new head must pass the complete
 - Added AIR/GROUND/SEA alert controls to the battlefield command panel and connected them to the live city defence service. Defence state is restored and saved with the city; coverage appears in the command panel.
 - Added `scripts/tests/test_city_defense_simulation.gd` and wired it into the gameplay validation workflow.
 - Status: implementation committed; CI/runtime visual validation still required. Coastal frigate response data is supported by the service, but a complete player-facing naval base/frigate deployment workflow and military aircraft dispatch remain separate outstanding work. This is an abstract city-builder simulation, not a real-world weapons/tactics model.
+
+
+## Follow-up validation fixes — 2026-12-19
+
+- Resolved Godot 4.4.1 static type-inference failures in the new battlefield initialization and defence event-persistence code by explicitly typing booleans, event counts and guarded array reads.
+- Corrected the aviation lifecycle test's final cargo flight distance so the 66-second test window can actually complete the route; added bounds guards so failed receipt assertions produce a clear test failure rather than an out-of-bounds crash/hang.
+- Coastal alerts now originate at the coast; harbour security contributes a bounded sea-response score, while high-severity incidents can still exceed harbour-only protection. The dashboard reports coastal coverage at the coastline rather than at the inland city centre.
+- Added a controller-level regression proving a rejected central-treasury authorization cannot spawn a unit and an approved deployment synchronizes the controller's funds/personnel/fuel.
