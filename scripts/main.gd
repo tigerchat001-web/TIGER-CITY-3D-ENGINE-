@@ -5446,6 +5446,11 @@ func _industry_rebuild() -> void:
 	if industry_simulation != null:
 		industry_simulation.rebuild_from_buildings(placed_items)
 
+func _set_utility_facility_outage(facility_id: String, duration_seconds: float) -> void:
+	utility_network_state = UtilityNetworkSimulation.set_outage(utility_network_state, facility_id, duration_seconds)
+	_refresh_stats()
+	_save_city(false)
+
 func _update_city_services() -> void:
 	var homes := _count_kind("residential")
 	var population_capacity := _district_capacity("residential")
