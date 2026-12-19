@@ -75,6 +75,7 @@ var aviation_operations: AviationFlightOperations = AviationFlightOperations.new
 var aviation_revenue := 0
 var aviation_completed_flights := 0
 var aviation_dispatch_panel: VBoxContainer
+var aviation_visuals: Dictionary = {}
 var regional_ai_state: Dictionary = {}
 var battlefield_controller: Node3D
 var population := 0
@@ -5486,6 +5487,7 @@ func _advance_aviation_operations(delta: float) -> void:
 	if aviation_operations == null:
 		return
 	aviation_operations.advance(delta)
+	_update_aviation_aircraft_visuals()
 	# The operations service atomically marks completed flights as settled before
 	# returning receipts, so repeated frames or a save/reload cannot double-credit.
 	for receipt in aviation_operations.collect_completed_flight_receipts():
@@ -5494,6 +5496,84 @@ func _advance_aviation_operations(delta: float) -> void:
 			_credit_city_treasury(revenue, "aviation", "flight_passenger_and_cargo_receipts")
 		aviation_revenue += revenue
 		aviation_completed_flights += 1
+
+
+func _update_aviation_aircraft_visuals() -> void:
+	if not is_instance_valid(city_items):
+		return
+	for flight_id in aviation_operations.flights.keys():
+		var flight: Dictionary = aviation_operations.flights[flight_id]
+		var state := str(flight.get("state", ""))
+		if state in ["complete", "cancelled"]:
+			if aviation_visuals.has(flight_id):
+				var finished: Node3D = aviation_visuals[flight_id]
+				if is_instance_valid(finished):
+					finished.queue_free()
+				aviation_visuals.erase(flight_id)
+			continue
+		var visual: Node3D = aviation_visuals.get(flight_id)
+		if not is_instance_valid(visual):
+			visual = _create_aviation_aircraft_visual(str(flight.get("aircraft_kind", "")), str(flight_id))
+			if visual == null:
+				continue
+			aviation_visuals[flight_id] = visual
+		var origin := _aviation_airport_world_position(str(flight.get("origin", "")))
+		var destination := _aviation_airport_world_position(str(flight.get("destination", "")))
+		var progress := _aviation_flight_visual_progress(flight)
+		var route_point := origin.lerp(destination, progress)
+		var cruise_height := 42.0 * sin(progress * PI)
+		visual.position = Vector3(route_point.x, 0.55 + cruise_height, route_point.z)
+		if origin.distance_to(destination) > 0.1:
+			var target := Vector3(destination.x, visual.position.y, destination.z)
+			visual.look_at(target, Vector3.UP)
+
+
+func _create_aviation_aircraft_visual(aircraft_kind: String, flight_id: String) -> Node3D:
+	var entry := AviationCatalog.get_entry(aircraft_kind)
+	if entry.is_empty():
+		push_warning("Flight visual has no catalogue entry: " + aircraft_kind)
+		return null
+	var model_path := "res://" + str(entry.get("model", ""))
+	if not ResourceLoader.exists(model_path):
+		push_warning("Flight visual model is not imported: " + model_path)
+		return null
+	var packed := load(model_path) as PackedScene
+	if packed == null:
+		push_warning("Flight visual is not a PackedScene: " + model_path)
+		return null
+	var aircraft_root := Node3D.new()
+	aircraft_root.name = "AircraftFlight_" + flight_id
+	var model := packed.instantiate() as Node3D
+	if model == null:
+		aircraft_root.free()
+		push_warning("Flight model root is not Node3D: " + model_path)
+		return null
+	model.scale = Vector3.ONE * 0.16
+	aircraft_root.add_child(model)
+	city_items.add_child(aircraft_root)
+	return aircraft_root
+
+
+func _aviation_airport_world_position(airport_id: String) -> Vector3:
+	var parts := airport_id.split("_")
+	if parts.size() != 3:
+		return Vector3.ZERO
+	return Vector3(float(parts[1]) * GRID, 0.0, float(parts[2]) * GRID)
+
+
+func _aviation_flight_visual_progress(flight: Dictionary) -> float:
+	var state := str(flight.get("state", "taxi_out"))
+	var elapsed := maxf(0.0, float(flight.get("state_elapsed", 0.0)))
+	var durations: Dictionary = flight.get("state_durations", {})
+	var stage_progress := clampf(elapsed / maxf(0.1, float(durations.get(state, 1.0))), 0.0, 1.0)
+	match state:
+		"taxi_out": return lerpf(0.0, 0.04, stage_progress)
+		"takeoff": return lerpf(0.04, 0.16, stage_progress)
+		"cruise": return lerpf(0.16, 0.84, stage_progress)
+		"approach": return lerpf(0.84, 0.94, stage_progress)
+		"landing": return lerpf(0.94, 0.98, stage_progress)
+		"taxi_in": return lerpf(0.98, 1.0, stage_progress)
+	return 0.0
 
 
 func _update_daylight() -> void:
