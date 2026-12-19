@@ -124,7 +124,7 @@ func refresh() -> void:
 	elif status_label.text == "Build two airports to open an air route.":
 		status_label.text = "%d airport(s) registered. Select a route and dispatch." % airport_ids.size()
 
-func _select_metadata(control: OptionButton, preferred_id: String) -> void:
+func _populate_aircraft_options(preferred_kind: String) -> void:\n\tif not is_instance_valid(aircraft_select):\n\t\treturn\n\taircraft_select.clear()\n\tfor entry in AviationCatalog.entries():\n\t\tvar kind := str(entry.get("kind", ""))\n\t\tif kind.is_empty() or not AviationCatalog.model_is_instantiable(kind):\n\t\t\tcontinue\n\t\taircraft_select.add_item(str(entry.get("name", kind)))\n\t\taircraft_select.set_item_metadata(aircraft_select.item_count - 1, kind)\n\tif aircraft_select.item_count == 0:\n\t\taircraft_select.add_item("No imported aircraft models available")\n\t\taircraft_select.set_item_metadata(0, "")\n\t\treturn\n\t_select_metadata(aircraft_select, preferred_kind)\n\t_on_aircraft_type_changed(aircraft_select.selected)\n\nfunc _select_metadata(control: OptionButton, preferred_id: String) -> void:
 	if control.item_count == 0:
 		return
 	for index in control.item_count:
