@@ -2,6 +2,15 @@ extends RefCounted
 ## Saveable passenger/cargo flight lifecycle. Uses real catalogue resources only.
 const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
 const STATES := ["parked", "taxi_out", "takeoff", "cruise", "approach", "landing", "taxi_in", "complete"]
+const CARGO_UNIT_PRICES := {
+	"food": 8,
+	"electronics": 24,
+	"vehicle_parts": 32,
+	"aircraft_parts": 55,
+	"metal": 14,
+	"bricks": 5,
+	"fuel": 10
+}
 
 var airports: Dictionary = {}
 var aircraft: Dictionary = {}
@@ -136,7 +145,11 @@ func collect_completed_flight_receipts() -> Array[Dictionary]:
 		if str(flight.get("state", "")) != "complete" or bool(flight.get("treasury_settled", false)):
 			continue
 		var passenger_receipts := maxi(0, int(flight.get("passengers", 0))) * 12
-		var cargo_receipts := maxi(0, int(flight.get("cargo", 0))) * 25
+		var cargo_resource := str(flight.get("cargo_resource", ""))
+		# Legacy/test flights without a resource retain the historical flat tariff.
+		# Player-dispatched cargo uses the same market prices as rail freight.
+		var cargo_unit_price := int(CARGO_UNIT_PRICES.get(cargo_resource, 25))
+		var cargo_receipts := maxi(0, int(flight.get("cargo", 0))) * cargo_unit_price
 		var revenue := passenger_receipts + cargo_receipts
 		flight["treasury_settled"] = true
 		flights[flight_id] = flight
