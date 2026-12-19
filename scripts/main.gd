@@ -5479,21 +5479,14 @@ func _advance_aviation_operations(delta: float) -> void:
 	if aviation_operations == null:
 		return
 	aviation_operations.advance(delta)
-	for flight_id in aviation_operations.flights.keys():
-		var flight: Dictionary = aviation_operations.flights[flight_id]
-		if str(flight.get("state", "")) != "complete" or bool(flight.get("treasury_settled", false)):
-			continue
-		# Passenger and cargo receipts are posted once when the aircraft reaches
-		# its destination; persisting the settlement flag prevents reload replay.
-		var passenger_receipts := int(flight.get("passengers", 0)) * 12
-		var cargo_receipts := int(flight.get("cargo", 0)) * 25
-		var revenue := passenger_receipts + cargo_receipts
+	# The operations service atomically marks completed flights as settled before
+	# returning receipts, so repeated frames or a save/reload cannot double-credit.
+	for receipt in aviation_operations.collect_completed_flight_receipts():
+		var revenue := int(receipt.get("revenue", 0))
 		if revenue > 0:
 			_credit_city_treasury(revenue, "aviation", "flight_passenger_and_cargo_receipts")
 		aviation_revenue += revenue
 		aviation_completed_flights += 1
-		flight["treasury_settled"] = true
-		aviation_operations.flights[flight_id] = flight
 
 
 func _update_daylight() -> void:
