@@ -104,7 +104,7 @@ func _test_airport_route_lifecycle(source: Dictionary) -> void:
 	state = Integration.airport_register(state, "MWZ", 1, 1, 2, true)
 	state = Integration.airport_register_aircraft(state, "AIR-001", "aircraft_passenger_turboprop", "DAR")
 	var before := int(state.treasury)
-	state = Integration.airport_schedule_route(state, "FLIGHT-001", "AIR-001", "DAR", "MWZ", 60, 2, 1200.0, 100, 10, 5, 200)
+	state = Integration.airport_schedule_route(state, "FLIGHT-001", "AIR-001", "DAR", "MWZ", 60, 2, 1.0, 100, 10, 5, 200)
 	_expect(state.airport.flights.size() == 1, "route-based flight must be recorded against the central airport state")
 	_expect(int(state.treasury) == before - 200 and int(state.airport.fuel) == 400, "dispatch must debit operating costs and consume fuel")
 	if state.airport.flights.size() == 1:
