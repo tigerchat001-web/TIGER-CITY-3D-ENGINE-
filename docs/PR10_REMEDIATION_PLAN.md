@@ -226,3 +226,10 @@ These fixes are implementation changes only; the new head must pass the complete
 - Corrected the aviation lifecycle test's final cargo flight distance so the 66-second test window can actually complete the route; added bounds guards so failed receipt assertions produce a clear test failure rather than an out-of-bounds crash/hang.
 - Coastal alerts now originate at the coast; harbour security contributes a bounded sea-response score, while high-severity incidents can still exceed harbour-only protection. The dashboard reports coastal coverage at the coastline rather than at the inland city centre.
 - Added a controller-level regression proving a rejected central-treasury authorization cannot spawn a unit and an approved deployment synchronizes the controller's funds/personnel/fuel.
+
+
+## Frigate catalogue integration correction — 2026-12-19
+
+- Added the actual ship-catalogue identifier `ship_military_frigate` to the city-defence facility registry. It retains the same bounded sea sensor and response profile as the previously supported `military_frigate` alias, so existing saved/legacy placements remain compatible.
+- Added a regression using a placed `ship_military_frigate` at the coastal edge. It verifies catalogue-kind registration, coastal sensor coverage, naval response strength and interception of a severity-85 sea incident inside the frigate response radius.
+- This closes the identifier mismatch in the abstract city-defence simulation. It does not by itself implement a naval-base purchase/deployment UI or prove a live rendered frigate; those remain dependent on the ship catalogue and gameplay visual audit.

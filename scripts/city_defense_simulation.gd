@@ -8,6 +8,7 @@ const FACILITY_RULES := {
  "military_pac3":{"sensor_domains":["air"],"sensor_range":110.0,"response_range":105.0,"defense":{"air":92}},
  "military_hq9":{"sensor_domains":["air"],"sensor_range":145.0,"response_range":140.0,"defense":{"air":100}},
  "military_frigate":{"sensor_domains":["sea"],"sensor_range":120.0,"response_range":110.0,"defense":{"sea":88}},
+ "ship_military_frigate":{"sensor_domains":["sea"],"sensor_range":120.0,"response_range":110.0,"defense":{"sea":88}},
  "police":{"sensor_domains":["ground"],"sensor_range":55.0,"response_range":45.0,"defense":{"ground":32}},
  "harbor":{"sensor_domains":["sea"],"sensor_range":75.0,"response_range":75.0,"defense":{"sea":65}}
 }

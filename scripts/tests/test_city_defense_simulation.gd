@@ -29,6 +29,18 @@ func _run() -> void:
  for _i in range(8):
   sea = Defence.advance(sea,0.5,sea_items)
  _expect(str(sea.incidents[0].status) == "intercepted","harbor coastal protection should intercept a moderate sea incident")
+ var frigate_items: Array = [{"kind":"ship_military_frigate","x":0.0,"z":350.0}]
+ var frigate_installations := Defence.rebuild_installations(frigate_items)
+ _expect(frigate_installations.size() == 1,"catalogue ship_military_frigate must register as a defence installation")
+ if not frigate_installations.is_empty():
+  _expect(str(frigate_installations[0].kind) == "ship_military_frigate","frigate installation must preserve the catalogue kind")
+ var frigate_report := Defence.coverage_report(Defence.create_state(),frigate_items,Vector3(0.0,0.0,270.0))
+ _expect(int(frigate_report.sea.sensors) == 1,"frigate should detect sea threats from the coastal alert zone")
+ _expect(int(frigate_report.sea.defense) >= 88,"frigate should contribute naval response strength")
+ var frigate_incident := Defence.trigger_incident(Defence.create_state(),"sea",85,Vector3(0,0,270))
+ for _i in range(8):
+  frigate_incident = Defence.advance(frigate_incident,0.5,frigate_items)
+ _expect(str(frigate_incident.incidents[0].status) == "intercepted","catalogue frigate should intercept a severe coastal incident within response range")
  var severe_sea := Defence.trigger_incident(Defence.create_state(),"sea",80,Vector3(2,0,0))
  for _i in range(8):
   severe_sea = Defence.advance(severe_sea,0.5,sea_items)
