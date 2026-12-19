@@ -5611,14 +5611,14 @@ func _aviation_flight_visual_progress(flight: Dictionary) -> float:
 	return 0.0
 
 
-func _on_aviation_dispatch_requested(origin: String, destination: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String) -> void:
+func _on_aviation_dispatch_requested(origin: String, destination: String, aircraft_kind: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String) -> void:
 	if industry_simulation == null:
 		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: city industry inventory is unavailable.")
 		return
 	var aircraft_id := ""
 	for candidate_id in aviation_operations.aircraft.keys():
 		var candidate: Dictionary = aviation_operations.aircraft[candidate_id]
-		if str(candidate.get("airport", "")) == origin and str(candidate.get("state", "")) == "parked":
+		if str(candidate.get("airport", "")) == origin and str(candidate.get("state", "")) == "parked" and str(candidate.get("kind", "")) == aircraft_kind:
 			aircraft_id = str(candidate_id)
 			break
 	if aircraft_id.is_empty():
