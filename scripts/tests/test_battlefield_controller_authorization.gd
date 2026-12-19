@@ -1,6 +1,6 @@
 extends SceneTree
 const Controller = preload("res://scripts/battlefield_3d_controller.gd")
-var controller: Node3D
+var controller: Variant
 var failed := false
 var authorization_calls := 0
 
