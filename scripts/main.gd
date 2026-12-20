@@ -291,21 +291,21 @@ func _setup_environment() -> void:
 		fallback_sky.ground_horizon_color = Color(0.35, 0.39, 0.32)
 		environment.sky.sky_material = fallback_sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.72, 0.76, 0.68)
-	environment.ambient_light_energy = 0.48
+	environment.ambient_light_color = Color(0.72, 0.76, 0.82)
+	environment.ambient_light_energy = 0.40
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	# Atmospheric depth tuned for the mobile GL Compatibility renderer.
 	environment.fog_enabled = true
 	environment.fog_light_color = Color(0.58, 0.68, 0.72)
 	environment.fog_density = 0.00028
 	environment.fog_sky_affect = 0.18
-	environment.tonemap_exposure = 0.88
+	environment.tonemap_exposure = 0.84
 	world_environment = WorldEnvironment.new()
 	world_environment.environment = environment
 	add_child(world_environment)
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
-	sun.light_energy = 0.95
+	sun.light_energy = 0.82
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 120.0
 	add_child(sun)
@@ -1393,8 +1393,13 @@ func _dashboard_label(text_value: String, font_size: int = 14, color_value: Colo
 
 
 func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, legacy_side: Control, legacy_bottom: Control) -> void:
-	# Recompose the existing live controls into the approved 16:9 reference layout.
-	# The legacy panels are hidden only after their functional controls are reparented.
+	# Keep panels usable on short Android landscape screens. The catalogue and
+	# mini-map occupy a compact bottom band; side panels scroll in the free area.
+	var viewport_size := get_viewport().get_visible_rect().size
+	var compact_landscape := viewport_size.y < 600.0 or viewport_size.x < 900.0
+	var side_bottom_margin := -160.0 if compact_landscape else -250.0
+	var catalogue_top_margin := -158.0 if compact_landscape else -238.0
+	var mini_map_top_margin := -112.0 if compact_landscape else -230.0
 	legacy_top.visible = false
 	legacy_side.visible = false
 	legacy_bottom.visible = false
@@ -1450,12 +1455,18 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	left_panel.offset_left = 10
 	left_panel.offset_top = 96
 	left_panel.offset_right = 190
-	left_panel.offset_bottom = -250
+	left_panel.offset_bottom = side_bottom_margin
 	left_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
 	layer.add_child(left_panel)
+	var left_scroll := ScrollContainer.new()
+	left_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	left_panel.add_child(left_scroll)
 	var left_list := VBoxContainer.new()
 	left_list.add_theme_constant_override("separation", 5)
-	left_panel.add_child(left_list)
+	left_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_scroll.add_child(left_list)
 	var nav_title := _dashboard_label("CITY MANAGEMENT", 12, Color(0.45,0.82,1.0))
 	left_list.add_child(nav_title)
 	if is_instance_valid(mission_label):
@@ -1494,12 +1505,18 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	right_panel.offset_left = -278
 	right_panel.offset_top = 96
 	right_panel.offset_right = -10
-	right_panel.offset_bottom = -250
+	right_panel.offset_bottom = side_bottom_margin
 	right_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
 	layer.add_child(right_panel)
+	var right_scroll := ScrollContainer.new()
+	right_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	right_panel.add_child(right_scroll)
 	var right_col := VBoxContainer.new()
 	right_col.add_theme_constant_override("separation", 7)
-	right_panel.add_child(right_col)
+	right_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_scroll.add_child(right_col)
 	right_col.add_child(_dashboard_label("SELECTED BUILDING", 15, Color(0.45,0.82,1.0)))
 	var selected_info := find_child("SelectedBuildingDetails", true, false) as Control
 	if is_instance_valid(selected_info):
@@ -1510,7 +1527,7 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	if is_instance_valid(preview_subviewport):
 		var preview_container := preview_subviewport.get_parent()
 		if preview_container is Control:
-			preview_container.custom_minimum_size = Vector2(0, 145)
+			preview_container.custom_minimum_size = Vector2(0, 96 if compact_landscape else 145)
 			preview_container.reparent(right_col)
 	var move_button := find_child("MoveSelectedBuilding", true, false) as Button
 	var upgrade_button := find_child("UpgradeSelectedBuilding", true, false) as Button
@@ -1562,7 +1579,7 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	bottom_panel.name = "ReferenceBuildingCatalogue"
 	bottom_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom_panel.offset_left = 200
-	bottom_panel.offset_top = -238
+	bottom_panel.offset_top = catalogue_top_margin
 	bottom_panel.offset_right = -294
 	bottom_panel.offset_bottom = -10
 	bottom_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
@@ -1588,7 +1605,7 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 		category_button.pressed.connect(item[1])
 		category_row.add_child(category_button)
 	if is_instance_valid(build_scroll):
-		build_scroll.custom_minimum_size = Vector2(0, 145)
+		build_scroll.custom_minimum_size = Vector2(0, 72 if compact_landscape else 145)
 		build_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		build_grid.columns = 6
 		build_scroll.reparent(catalogue_col)
@@ -1597,7 +1614,7 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	map_panel.name = "ReferenceMiniMapPanel"
 	map_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	map_panel.offset_left = -284
-	map_panel.offset_top = -230
+	map_panel.offset_top = mini_map_top_margin
 	map_panel.offset_right = -10
 	map_panel.offset_bottom = -10
 	map_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
@@ -1719,13 +1736,25 @@ func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	thumb_view.name = "BuildingThumbnailViewport"
 	thumb_view.size = Vector2i(112, 96)
 	thumb_view.transparent_bg = false
-	# Defer rendering until visible; avoid a 76-viewport startup spike.
+	# Each thumbnail owns a model-only world; inheriting the live city World3D
+	# placed unrelated buildings behind the catalogue model.
+	thumb_view.own_world_3d = true
 	thumb_view.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	thumb_frame.add_child(thumb_view)
 
 	var preview_root := Node3D.new()
 	preview_root.name = "BuildingThumbnailRoot"
 	thumb_view.add_child(preview_root)
+	var thumbnail_environment := Environment.new()
+	thumbnail_environment.background_mode = Environment.BG_COLOR
+	thumbnail_environment.background_color = Color(0.055, 0.075, 0.105, 1.0)
+	thumbnail_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	thumbnail_environment.ambient_light_color = Color(0.76, 0.80, 0.86)
+	thumbnail_environment.ambient_light_energy = 0.9
+	thumbnail_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var thumbnail_world_environment := WorldEnvironment.new()
+	thumbnail_world_environment.environment = thumbnail_environment
+	preview_root.add_child(thumbnail_world_environment)
 	var preview_model := Node3D.new()
 	preview_model.name = "Preview_" + kind
 	var preview_ok := _build_progression_building(preview_model, kind)
@@ -1746,7 +1775,7 @@ func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	camera.current = true
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-42.0, -28.0, 0.0)
-	light.light_energy = 1.35
+	light.light_energy = 1.0
 	preview_root.add_child(light)
 
 	var button := Button.new()
@@ -2449,9 +2478,20 @@ func _show_asset_preview(kind: String) -> void:
 		return
 	for child in preview_subviewport.get_children():
 		child.queue_free()
+	preview_subviewport.own_world_3d = true
 	var preview_root := Node3D.new()
 	preview_root.name = "AssetPreviewRoot"
 	preview_subviewport.add_child(preview_root)
+	var preview_environment := Environment.new()
+	preview_environment.background_mode = Environment.BG_COLOR
+	preview_environment.background_color = Color(0.055, 0.075, 0.105, 1.0)
+	preview_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	preview_environment.ambient_light_color = Color(0.76, 0.80, 0.86)
+	preview_environment.ambient_light_energy = 0.9
+	preview_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var preview_world_environment := WorldEnvironment.new()
+	preview_world_environment.environment = preview_environment
+	preview_root.add_child(preview_world_environment)
 	var asset := _create_asset_preview_model(kind)
 	if asset == null:
 		asset_preview_title.text = kind.replace("_", " ").to_upper() + " • NO MODEL PREVIEW"
