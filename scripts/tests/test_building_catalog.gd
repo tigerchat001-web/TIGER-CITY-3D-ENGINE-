@@ -75,8 +75,18 @@ func _test_all_catalogue_thumbnail_models() -> void:
 		_expect(not seen.has(kind), "Duplicate catalogue preview key: " + kind)
 		seen[kind] = true
 		var preview := Node3D.new()
-		_expect(world._build_progression_building(preview, kind),
-			"Catalogue preview must fail closed if its assigned visual cannot be instantiated: " + kind)
+		var assignment := AssetAssignmentRegistry.get_assignment(kind)
+		var source_type := str(assignment.get("source_type", ""))
+		var preview_ok := world._build_progression_building(preview, kind)
+		if source_type == "legacy_builder":
+			_expect(not preview_ok,
+				"Unassigned legacy catalogue entry must remain unavailable instead of showing a placeholder: " + kind)
+			_expect(preview.get_child_count() == 0,
+				"Unavailable legacy catalogue entry must not leave fake preview geometry: " + kind)
+			preview.free()
+			continue
+		_expect(preview_ok,
+			"Catalogue preview must instantiate its assigned visual: " + kind)
 		if str(entry.get("category", "")) == "Maritime" and kind != "harbor":
 			_expect(preview.get_meta("port_facility", false),
 				"Maritime catalogue preview did not use its dedicated facility geometry: " + kind)
@@ -85,8 +95,7 @@ func _test_all_catalogue_thumbnail_models() -> void:
 		else:
 			_expect(preview.get_meta("building_kind", "") == kind,
 				"Catalogue preview lost building identity: " + kind)
-		var assignment := AssetAssignmentRegistry.get_assignment(kind)
-		if str(assignment.get("source_type", "")) == "scene":
+		if source_type == "scene":
 			_expect(preview.get_child_count() > 0,
 				"Scene-backed catalogue preview did not instantiate its assigned scene: " + kind)
 		else:
@@ -305,12 +314,20 @@ func _test_actual_catalogue_world_dispatch() -> void:
 	for entry in BuildingCatalog.CATALOG:
 		var kind := str(entry.get("kind", ""))
 		var assignment := AssetAssignmentRegistry.get_assignment(kind)
-		var before_count := world.city_items.get_child_count()
+		var source_type := str(assignment.get("source_type", ""))
 		var point := Vector3(float(index % 8) * MainScene.GRID, 0.0, float(index / 8) * MainScene.GRID)
+		if source_type == "legacy_builder":
+			_expect(not world._add_city_item(kind, point, false),
+				"Unassigned legacy catalogue entry must be rejected by real placement dispatch: " + kind)
+			_expect(not world.occupied.has(world._cell_key(point)),
+				"Rejected legacy catalogue entry must not occupy a city cell: " + kind)
+			index += 1
+			continue
+		var before_count := world.city_items.get_child_count()
 		_expect(world._add_city_item(kind, point, false),
-			"Real world dispatch returned failure for catalogue kind: " + kind)
+			"Real world dispatch returned failure for assigned catalogue kind: " + kind)
 		_expect(world.city_items.get_child_count() == before_count + 1,
-			"Real world dispatch failed to create a placed node for catalogue kind: " + kind)
+			"Real world dispatch failed to create a placed node for assigned catalogue kind: " + kind)
 		var placed := world.city_items.get_child(world.city_items.get_child_count() - 1) as Node3D
 		_expect(placed != null, "Real world dispatch created a non-Node3D for " + kind)
 		_expect(placed.get_meta("asset_assignment_kind", "") == kind,
