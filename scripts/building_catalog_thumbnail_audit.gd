@@ -35,7 +35,7 @@ func _capture_catalogue_thumbnails() -> void:
 	var missing_models: Array[String] = []
 	var unverified_registry: Array[String] = []
 	var thumbnail_source_mismatches: Array[String] = []
-	var thumbnail_source_matches := 0
+	var thumbnail_source_match_count := 0
 	var items: Array[Dictionary] = []
 	var catalog := BuildingCatalog.CATALOG
 
@@ -112,12 +112,12 @@ func _capture_catalogue_thumbnails() -> void:
 			var source_hash := FileAccess.get_sha256(source_path) if not source_path.is_empty() and FileAccess.file_exists(source_path) else ""
 			var model := viewport.get_node_or_null("BuildingThumbnailRoot/Preview_" + kind) as Node3D
 			var mesh_count := _count_mesh_instances(model) if model != null else 0
-			var thumbnail_source_matches := not source_path.is_empty() and model != null and preview_builder._has_assignment_source(model, source_path)
+			var thumbnail_source_matches_assignment := not source_path.is_empty() and model != null and preview_builder._has_assignment_source(model, source_path)
 			var identity_status := "NO_AUTHORED_SOURCE"
 			if not source_hash.is_empty():
-				identity_status = "RENDERED_ASSIGNED_SOURCE" if thumbnail_source_matches else "SOURCE_NOT_RENDERED"
-			if thumbnail_source_matches:
-				thumbnail_source_matches += 1
+				identity_status = "RENDERED_ASSIGNED_SOURCE" if thumbnail_source_matches_assignment else "SOURCE_NOT_RENDERED"
+			if thumbnail_source_matches_assignment:
+				thumbnail_source_match_count += 1
 			elif not source_path.is_empty():
 				thumbnail_source_mismatches.append(kind)
 			var registry_status := str(assignment.get("verification_status", "NOT_VERIFIED"))
@@ -138,7 +138,7 @@ func _capture_catalogue_thumbnails() -> void:
 				"thumbnail_size": [actual_size.x, actual_size.y],
 				"thumbnail_render_status": silhouette_status,
 				"asset_identity_status": identity_status,
-				"thumbnail_source_matches_assignment": thumbnail_source_matches,
+				"thumbnail_source_matches_assignment": thumbnail_source_matches_assignment,
 				"registry_status": registry_status
 			})
 
@@ -185,7 +185,7 @@ func _capture_catalogue_thumbnails() -> void:
 		"duplicate_model_source_hashes": duplicate_models,
 		"missing_model_previews": missing_models,
 		"unverified_registry_entries": unverified_registry,
-		"thumbnail_source_matches": thumbnail_source_matches,
+		"thumbnail_source_matches": thumbnail_source_match_count,
 		"thumbnail_source_mismatches": thumbnail_source_mismatches,
 		"asset_identity_policy": "The thumbnail scene must contain the exact assigned source path; SHA-256 and pixel uniqueness are supplementary checks only",
 		"asset_identity_verified_count": model_hash_owners.size() if duplicate_models.is_empty() else maxi(0, model_hash_owners.size() - duplicate_models.size()),
