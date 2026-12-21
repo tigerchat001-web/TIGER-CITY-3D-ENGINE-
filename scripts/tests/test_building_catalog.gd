@@ -119,7 +119,6 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 		seen[kind] = true
 		_expect(str(assignment.get("verification_status", "")) == "NOT_VERIFIED",
 			"Registry must not claim semantic/runtime verification without evidence: " + kind)
-		var source_type := str(assignment.get("source_type", ""))
 		var source_path := str(assignment.get("source_path", ""))
 		var builder := str(assignment.get("builder", ""))
 		_expect(builder in ["glb", "scene", "park", "station", "harbor", "service", "maritime", "procedural_fallback"],
@@ -152,9 +151,22 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 			_expect(not str(assignment.get("reason", "")).is_empty(),
 				"Procedural assignment must state why it remains a fallback: " + kind)
 		var preview := Node3D.new()
-		_expect(world._build_progression_building(preview, kind, 1),
-			"Canonical catalogue preview builder failed: " + kind)
+		var preview_ok := world._build_progression_building(preview, kind, 1)
 		var selected_preview := world._create_asset_preview_model(kind)
+		if source_type == "legacy_builder":
+			_expect(not preview_ok,
+				"Unassigned legacy entry must not produce a fabricated catalogue preview: " + kind)
+			_expect(selected_preview == null,
+				"Selected 3D preview must reject an unassigned legacy entry: " + kind)
+			var unavailable_placement := Node3D.new()
+			_expect(not world._build_catalogue_placement_building(unavailable_placement, kind, 1),
+				"Placement must reject an unassigned legacy entry: " + kind)
+			_expect(unavailable_placement.get_child_count() == 0,
+				"Rejected legacy placement must not leave placeholder geometry: " + kind)
+			preview.free()
+			unavailable_placement.free()
+			continue
+		_expect(preview_ok, "Canonical catalogue preview builder failed: " + kind)
 		_expect(selected_preview != null, "Selected 3D preview failed to instantiate catalogue kind: " + kind)
 		_expect(selected_preview.get_meta("asset_assignment_kind", "") == preview.get_meta("asset_assignment_kind", ""),
 			"Selected 3D preview resolved a different assignment key: " + kind)
