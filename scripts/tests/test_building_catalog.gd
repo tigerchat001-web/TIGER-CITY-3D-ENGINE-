@@ -361,7 +361,6 @@ func _test_actual_catalogue_world_dispatch() -> void:
 			"Real world dispatch source path differs from registry for " + kind)
 		_expect(placed.get_meta("asset_assignment_builder", "") == assignment.get("builder", ""),
 			"Real world dispatch builder differs from registry for " + kind)
-		var source_type := str(assignment.get("source_type", ""))
 		var source_path := str(assignment.get("source_path", ""))
 		if source_type in ["glb", "scene"]:
 			_expect(_find_asset_source(placed) == source_path,
