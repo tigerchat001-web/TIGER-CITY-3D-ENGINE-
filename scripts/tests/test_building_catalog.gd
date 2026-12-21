@@ -236,8 +236,19 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 	_expect(card_preview_start >= 0 and card_preview_end > card_preview_start,
 		"Could not inspect catalogue card preview builder")
 	var card_preview_source := main_source.substr(card_preview_start, card_preview_end - card_preview_start)
-	_expect(card_preview_source.contains("var preview_ok := _build_progression_building(preview_model, kind)"),
-		"Catalogue card must capture canonical visual construction success")
+	_expect(card_preview_source.contains("var preview_ok := _build_catalogue_thumbnail_model(preview_model, kind)"),
+		"Catalogue card must render the assigned source model through the dedicated thumbnail factory")
+	var thumbnail_factory_start := main_source.find("func _build_catalogue_thumbnail_model(")
+	var thumbnail_factory_end := main_source.find("\nfunc ", thumbnail_factory_start + 10)
+	_expect(thumbnail_factory_start >= 0 and thumbnail_factory_end > thumbnail_factory_start,
+		"Could not inspect the dedicated catalogue thumbnail factory")
+	var thumbnail_factory_source := main_source.substr(thumbnail_factory_start, thumbnail_factory_end - thumbnail_factory_start)
+	_expect(thumbnail_factory_source.contains("var packed := load(asset_path) as PackedScene"),
+		"Authored GLB thumbnails must instantiate the exact assigned source resource")
+	_expect(thumbnail_factory_source.contains('if source_type == "legacy_builder":') and thumbnail_factory_source.contains("return false"),
+		"Unassigned catalogue entries must not receive fabricated thumbnail geometry")
+	_expect(not thumbnail_factory_source.contains("_add_catalogue_identity_geometry"),
+		"Catalogue thumbnail factory must not decorate source models with identity geometry")
 	_expect(card_preview_source.contains("button.disabled = locked or not preview_ok"),
 		"Catalogue card must disable building when its assigned preview visual fails")
 	_expect(card_preview_source.contains('if not preview_ok:') and card_preview_source.contains('button.tooltip_text += " • Assigned 3D model failed to load; building is disabled."'),

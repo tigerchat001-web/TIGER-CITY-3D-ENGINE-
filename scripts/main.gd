@@ -1710,6 +1710,38 @@ func _style_catalogue_card(control: Control, highlighted: bool = false) -> void:
 	control.add_theme_stylebox_override("panel", _catalogue_stylebox(Color(0.035, 0.105, 0.17, 0.96), edge, 2 if highlighted else 1))
 
 
+func _build_catalogue_thumbnail_model(root: Node3D, kind: String) -> bool:
+	var assignment := AssetAssignmentRegistry.get_assignment(kind)
+	if assignment.is_empty():
+		push_error("Catalogue thumbnail has no registry assignment: " + kind)
+		return false
+	var source_type := str(assignment.get("source_type", ""))
+	if source_type == "legacy_builder":
+		return false
+	if source_type == "glb":
+		var asset_path := str(assignment.get("source_path", ""))
+		if asset_path.is_empty() or not ResourceLoader.exists(asset_path):
+			push_error("Catalogue thumbnail GLB is missing for %s: %s" % [kind, asset_path])
+			return false
+		var packed := load(asset_path) as PackedScene
+		if packed == null:
+			push_error("Catalogue thumbnail GLB failed to load for %s: %s" % [kind, asset_path])
+			return false
+		var model := packed.instantiate() as Node3D
+		if model == null:
+			push_error("Catalogue thumbnail GLB root is not Node3D for %s: %s" % [kind, asset_path])
+			return false
+		model.name = "AssignedThumbnailModel_" + kind
+		model.set_meta("asset_source_path", asset_path)
+		model.set_meta("asset_assignment_kind", kind)
+		_enhance_model_materials(model)
+		root.add_child(model)
+		return _has_assignment_source(root, asset_path) and _has_renderable_mesh(model)
+	# Scene and explicitly procedural entries preview their registered scene or
+	# gameplay builder. They do not receive GLB-only catalogue decoration.
+	return _build_progression_building(root, kind, 1, false)
+
+
 func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	var kind := str(entry.get("kind", ""))
 	var level := int(entry.get("level", 1))
@@ -1757,7 +1789,9 @@ func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	preview_root.add_child(thumbnail_world_environment)
 	var preview_model := Node3D.new()
 	preview_model.name = "Preview_" + kind
-	var preview_ok := _build_progression_building(preview_model, kind, 1, false)
+	# Render the assigned GLB itself: no foundation, rooftop marker, identity
+	# geometry or catalogue decoration may be added to an authored model thumbnail.
+	var preview_ok := _build_catalogue_thumbnail_model(preview_model, kind)
 	preview_root.add_child(preview_model)
 
 	var bounds := _collect_preview_bounds(preview_model)
