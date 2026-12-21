@@ -1757,7 +1757,7 @@ func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	preview_root.add_child(thumbnail_world_environment)
 	var preview_model := Node3D.new()
 	preview_model.name = "Preview_" + kind
-	var preview_ok := _build_progression_building(preview_model, kind)
+	var preview_ok := _build_progression_building(preview_model, kind, 1, false)
 	preview_root.add_child(preview_model)
 
 	var bounds := _collect_preview_bounds(preview_model)
@@ -4007,8 +4007,13 @@ func _build_catalogue_building(root: Node3D, kind: String, floors: int, paint: C
 		if not scene_asset.is_inside_tree() and scene_asset.has_method("_rebuild"):
 			scene_asset.call("_rebuild")
 		return _has_renderable_mesh(scene_asset)
+	if source_type == "legacy_builder":
+		# Do not disguise a generic procedural placeholder as an authored catalogue model.
+		# Keep the entry visible but unavailable until a dedicated source asset is assigned.
+		push_warning("Catalogue model unavailable pending dedicated asset: " + kind)
+		return false
 	if source_type != "glb":
-		# Explicit legacy procedural fallback; never claim it is an authored GLB.
+		# Explicit procedural builders remain supported, but are never reported as GLB assets.
 		_build_building(root, floors, paint, style, kind)
 		_add_catalogue_identity_geometry(root, kind, floors, paint)
 		return _has_renderable_mesh(root)

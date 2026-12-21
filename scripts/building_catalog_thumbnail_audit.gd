@@ -32,6 +32,8 @@ func _capture_catalogue_thumbnails() -> void:
 	var duplicate_images: Array[String] = []
 	var model_hash_owners := {}
 	var duplicate_models: Array[String] = []
+	var missing_models: Array[String] = []
+	var unverified_registry: Array[String] = []
 	var items: Array[Dictionary] = []
 	var catalog := BuildingCatalog.CATALOG
 
@@ -90,20 +92,11 @@ func _capture_catalogue_thumbnails() -> void:
 					var delta := absf(pixel.r - background.r) + absf(pixel.g - background.g) + absf(pixel.b - background.b)
 					if delta > 0.12:
 						foreground_pixels += 1
-			if foreground_pixels < 8:
-				var model := viewport.get_node_or_null("BuildingThumbnailRoot/Preview_" + kind) as Node3D
-				var model_bounds := preview_builder._collect_preview_bounds(model) if model != null else AABB()
-				var mesh_count := _count_mesh_instances(model) if model != null else 0
+			var silhouette_status := "PASS" if foreground_pixels >= 8 else "MISSING"
+			if silhouette_status == "MISSING":
+				missing_models.append(kind)
 				var diagnostic_path := "/tmp/tiger-city-building-catalogue-failure-" + kind + ".png"
-				var diagnostic_save := thumbnail.save_png(diagnostic_path)
-				print("CATALOGUE_THUMBNAIL_DIAGNOSTIC kind=", kind,
-					" meshes=", mesh_count, " bounds=", model_bounds,
-					" foreground_pixels=", foreground_pixels,
-					" image_size=", actual_size, " save_result=", diagnostic_save,
-					" image=", diagnostic_path)
-				await _cleanup(ui_root, preview_builder)
-				_fail("No visible building silhouette in " + kind)
-				return
+				thumbnail.save_png(diagnostic_path)
 
 			var image_hash := _sha256(thumbnail.get_data())
 			if signatures.has(image_hash):
@@ -118,6 +111,9 @@ func _capture_catalogue_thumbnails() -> void:
 			var model := viewport.get_node_or_null("BuildingThumbnailRoot/Preview_" + kind) as Node3D
 			var mesh_count := _count_mesh_instances(model) if model != null else 0
 			var identity_status := "NOT_VERIFIED"
+			var registry_status := str(assignment.get("verification_status", "NOT_VERIFIED"))
+			if registry_status != "VERIFIED":
+				unverified_registry.append(kind)
 			if not source_hash.is_empty():
 				identity_status = "SOURCE_HASHED"
 				if model_hash_owners.has(source_hash):
@@ -132,9 +128,9 @@ func _capture_catalogue_thumbnails() -> void:
 				"mesh_instances": mesh_count,
 				"thumbnail_sha256": image_hash,
 				"thumbnail_size": [actual_size.x, actual_size.y],
-				"thumbnail_render_status": "PASS",
+				"thumbnail_render_status": silhouette_status,
 				"asset_identity_status": identity_status,
-				"registry_status": str(assignment.get("verification_status", "NOT_VERIFIED"))
+				"registry_status": registry_status
 			})
 
 		# Release GPU-backed SubViewports before creating the next batch. Only
@@ -178,6 +174,8 @@ func _capture_catalogue_thumbnails() -> void:
 		"duplicate_thumbnail_hashes": duplicate_images,
 		"unique_model_source_hashes": model_hash_owners.size(),
 		"duplicate_model_source_hashes": duplicate_models,
+		"missing_model_previews": missing_models,
+		"unverified_registry_entries": unverified_registry,
 		"asset_identity_policy": "SHA-256 of assigned source asset; pixel difference is not accepted as proof of model identity",
 		"asset_identity_verified_count": model_hash_owners.size() if duplicate_models.is_empty() else maxi(0, model_hash_owners.size() - duplicate_models.size()),
 		"asset_identity_unverified_count": catalog.size() - model_hash_owners.size(),
@@ -198,7 +196,12 @@ func _capture_catalogue_thumbnails() -> void:
 	print("BUILDING_CATALOGUE_ASSET_IDENTITY_REPORT=", REPORT_PATH)
 	print("BUILDING_CATALOGUE_UNIQUE_MODEL_HASHES=", model_hash_owners.size())
 	print("BUILDING_CATALOGUE_UNVERIFIED_MODEL_IDENTITIES=", catalog.size() - model_hash_owners.size())
+	print("BUILDING_CATALOGUE_MISSING_MODEL_PREVIEWS=", missing_models.size())
+	print("BUILDING_CATALOGUE_UNVERIFIED_REGISTRY_ENTRIES=", unverified_registry.size())
 	await _cleanup(ui_root, preview_builder)
+	if not missing_models.is_empty() or not unverified_registry.is_empty() or not duplicate_models.is_empty():
+		_fail("Catalogue sign-off blocked: missing models=%d, unverified registry entries=%d, duplicate source hashes=%d" % [missing_models.size(), unverified_registry.size(), duplicate_models.size()])
+		return
 	quit(0)
 
 
