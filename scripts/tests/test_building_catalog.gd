@@ -115,6 +115,7 @@ func _test_assignment_registry_and_placement_consistency() -> void:
 		var kind := str(entry.get("kind", ""))
 		var assignment := AssetAssignmentRegistry.get_assignment(kind)
 		_expect(not assignment.is_empty(), "Catalogue kind missing from canonical assignment registry: " + kind)
+		var source_type := str(assignment.get("source_type", ""))
 		_expect(not seen.has(kind), "Duplicate registry key: " + kind)
 		seen[kind] = true
 		_expect(str(assignment.get("verification_status", "")) == "NOT_VERIFIED",
