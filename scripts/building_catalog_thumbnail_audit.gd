@@ -128,19 +128,19 @@ func _capture_catalogue_thumbnails() -> void:
 					duplicate_models.append("%s = %s" % [model_hash_owners[source_hash], kind])
 				else:
 					model_hash_owners[source_hash] = kind
-		items.append({
-				"kind": kind,
-				"source_type": str(assignment.get("source_type", "unassigned")),
-				"source_path": source_path,
-				"source_sha256": source_hash,
-				"mesh_instances": mesh_count,
-				"thumbnail_sha256": image_hash,
-				"thumbnail_size": [actual_size.x, actual_size.y],
-				"thumbnail_render_status": silhouette_status,
-				"asset_identity_status": identity_status,
-				"thumbnail_source_matches_assignment": thumbnail_source_matches_assignment,
-				"registry_status": registry_status
-			})
+			items.append({
+					"kind": kind,
+					"source_type": str(assignment.get("source_type", "unassigned")),
+					"source_path": source_path,
+					"source_sha256": source_hash,
+					"mesh_instances": mesh_count,
+					"thumbnail_sha256": image_hash,
+					"thumbnail_size": [actual_size.x, actual_size.y],
+					"thumbnail_render_status": silhouette_status,
+					"asset_identity_status": identity_status,
+					"thumbnail_source_matches_assignment": thumbnail_source_matches_assignment,
+					"registry_status": registry_status
+				})
 
 		# Release GPU-backed SubViewports before creating the next batch. Only
 		# CPU Image copies are retained for the final contact sheet.
