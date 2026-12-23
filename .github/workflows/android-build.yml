@@ -80,6 +80,51 @@ jobs:
               raise SystemExit("3D model asset budget exceeded 500 MiB")
           PY
 
+      - name: Validate dedicated GLB catalogue assignments
+        run: |
+          python - <<'PY'
+          import hashlib
+          import re
+          import struct
+          from pathlib import Path
+
+          registry = Path("scripts/asset_assignment_registry.gd").read_text(encoding="utf-8")
+          seen = {}
+          checked = 0
+          errors = []
+          pattern = re.compile(r'^\\s*"([^"]+)":\\s*\\{([^{}]*)\\}', re.MULTILINE | re.DOTALL)
+          for match in pattern.finditer(registry):
+              kind, block = match.groups()
+              if '"source_type": "glb"' not in block:
+                  continue
+              source = re.search(r'"source_path":\\s*"res://([^"]+)"', block)
+              if not source:
+                  errors.append(f"{kind}: GLB assignment has no res:// source_path")
+                  continue
+              relative = source.group(1)
+              path = Path(relative)
+              if not path.is_file():
+                  errors.append(f"{kind}: missing GLB file {relative}")
+                  continue
+              data = path.read_bytes()
+              if len(data) < 20 or data[:4] != b"glTF":
+                  errors.append(f"{kind}: invalid GLB header {relative}")
+                  continue
+              version, declared_size = struct.unpack_from("<II", data, 4)
+              if version != 2 or declared_size != len(data):
+                  errors.append(f"{kind}: invalid GLB v2 length {relative}")
+                  continue
+              digest = hashlib.sha256(data).hexdigest()
+              if digest in seen:
+                  errors.append(f"{kind}: duplicate GLB content with {seen[digest]} ({relative})")
+              else:
+                  seen[digest] = kind
+              checked += 1
+          print(f"Dedicated GLB catalogue assignments checked: {checked}")
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          PY
+
       - name: Normalize compressed glTF assets for Godot
         run: |
           npm install --global @gltf-transform/cli
