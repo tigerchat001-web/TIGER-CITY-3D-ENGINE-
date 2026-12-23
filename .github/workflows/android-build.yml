@@ -92,7 +92,7 @@ jobs:
           seen = {}
           checked = 0
           errors = []
-          pattern = re.compile(r'^\s*"([^"]+)":\s*\\{([^{}]*)\\}', re.MULTILINE | re.DOTALL)
+          pattern = re.compile(r'^\s*"([^"]+)":\s*\{([^{}]*)\}', re.MULTILINE | re.DOTALL)
           for match in pattern.finditer(registry):
               kind, block = match.groups()
               if '"source_type": "glb"' not in block:
