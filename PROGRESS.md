@@ -239,3 +239,16 @@ Active branch: `autonomous/production-roadmap`
 - Repository audit confirmed rail block occupancy, red/green signals, switch routing, station dwell and timetable helpers are already wired into `main.gd`; remaining scope is adversarial safety/deadlock review, freight logistics and visual evidence.
 - TIGRESS character remains blocked: the canonical approved reference image was not found in the repository or accessible Library search. Do not generate a substitute character; the reference must be available before creating a matching rig/animation set.
 - Android APK export, physical-device QA, final screenshots and final Godot 4.4.1 validation are not performed yet. Per user instruction, no test suite is being run during implementation; run one consolidated final pass only after remediation is complete.
+
+
+## 2026-12-23 — PR #10 latest-head evidence correction (8128f774)
+
+- Re-read PR #10 remediation plan and progress ledger, then inspected the latest completed Actions runs for head 8128f7748288e1205c3533424376f2d429b67b96.
+- Gameplay validation run [51372745436](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/51372745436) failed at the catalogue sign-off gate. Thumbnail rendering completed: 76 thumbnails rendered, 63 distinct model source hashes, zero missing preview silhouettes, zero duplicate source hashes, and zero thumbnail/source mismatches. Sign-off failed because all 76 registry entries remain NOT_VERIFIED. This is not evidence of 20 duplicate thumbnails; the current log does not report duplicate thumbnail hashes.
+- The BUILDING_CATALOGUE_THUMBNAIL_AUDIT=PASS line means capture/rendering completed, not that the full catalogue was accepted. The final BUILDING_CATALOGUE_THUMBNAIL_AUDIT_FAILED is authoritative for PR readiness.
+- Earlier parser/scope fixes and coconut-palm texture-path correction are no longer the failing stage on this head: catalogue regression and project import completed before thumbnail sign-off. This does not establish production asset verification.
+- Android build run [51372745404](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/51372745404): success. Water motion regression [51372745214](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/51372745214): success.
+- Retained GitHub Actions artifacts: tiger-city-godot-import-log (17680601691), tiger-city-ultra-import-checkpoint (17679972867), and tiger-city-3d-visual-audit (17679229285). These artifacts do not prove that all 76 assets have passed semantic/visual sign-off.
+- The audit correctly refuses to promote entries without source-specific import/resource-load and visual evidence. Do not bulk-change registry statuses to VERIFIED. Next work is to review per-item evidence and close entries only when each required proof exists; otherwise preserve NOT_VERIFIED and record missing evidence.
+- Other acceptance blockers remain: canonical approved TIGRESS reference/character rig, airport scene/UI/runway and aircraft runtime integration, utility network edge-case validation, rail safety/contracts/visual evidence, and physical Android device QA. CI APK build is not physical-device QA.
+- No merge, no main-branch changes, no force-push. PR remains Draft.
