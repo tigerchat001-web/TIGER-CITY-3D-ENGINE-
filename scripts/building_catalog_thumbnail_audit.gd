@@ -100,18 +100,22 @@ func _capture_catalogue_thumbnails() -> void:
 				var diagnostic_path := "/tmp/tiger-city-building-catalogue-failure-" + kind + ".png"
 				thumbnail.save_png(diagnostic_path)
 
-			var image_hash := _sha256(thumbnail.get_data())
-			if signatures.has(image_hash):
-				duplicate_images.append("%s = %s" % [signatures[image_hash], kind])
-			else:
-				signatures[image_hash] = kind
+			var model := viewport.get_node_or_null("BuildingThumbnailRoot/Preview_" + kind) as Node3D
+			var mesh_count := _count_mesh_instances(model) if model != null else 0
+			# Unavailable catalogue entries intentionally render an empty viewport.
+			# Do not classify identical empty canvases as duplicate model thumbnails:
+			# the missing-model list below is the authoritative failure signal.
+			var image_hash := _sha256(thumbnail.get_data()) if mesh_count > 0 else ""
+			if mesh_count > 0:
+				if signatures.has(image_hash):
+					duplicate_images.append("%s = %s" % [signatures[image_hash], kind])
+				else:
+					signatures[image_hash] = kind
 			images.append(thumbnail)
 
 			var assignment := Registry.get_assignment(kind)
 			var source_path := str(assignment.get("source_path", ""))
 			var source_hash := FileAccess.get_sha256(source_path) if not source_path.is_empty() and FileAccess.file_exists(source_path) else ""
-			var model := viewport.get_node_or_null("BuildingThumbnailRoot/Preview_" + kind) as Node3D
-			var mesh_count := _count_mesh_instances(model) if model != null else 0
 			var thumbnail_source_matches_assignment := not source_path.is_empty() and model != null and preview_builder._has_assignment_source(model, source_path)
 			var identity_status := "NO_AUTHORED_SOURCE"
 			if not source_hash.is_empty():
