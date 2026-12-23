@@ -253,11 +253,14 @@ const ASSIGNMENTS := {
     "reason": "Dedicated CC0 landmark model candidate (Natural History Museum London); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "leisure_cinema": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/cinema_l1_2x2_a.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/adrianeyre/city-builder/blob/3141c8f107e1e74415e1121d2188da8c1fb69aeb/public/explore/models/buildings/cinema_l1_2x2_a.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated cinema building from the CC0 city-builder pack; visual approval remains pending."
   },
   "leisure_aquarium": {
     "source_type": "glb",
@@ -270,11 +273,14 @@ const ASSIGNMENTS := {
     "reason": "Dedicated CC0 landmark model candidate (Georgia Aquarium, Atlanta); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "leisure_mountain_resort": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/hotel.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/AlexZuried/ropium/blob/d529ca0e628109bf3f575f4d2892569dace7facf/public/assets/models/maps/hotel.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "CC0 hotel building candidate for the mountain resort role; mountain-specific identity and placement remain pending visual review."
   },
   "school": {
     "source_type": "scene",
@@ -336,18 +342,24 @@ const ASSIGNMENTS := {
     "reason": "Preserve existing station builder until an authored station asset is semantically verified."
   },
   "transport_bus_depot": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/charlotte-transportation-center.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/charlotte-transportation-center.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "CC0 bus transportation center candidate for the bus depot role; depot-specific service/parking layout remains pending visual review."
   },
   "transport_metro": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/transit_cc_by/metro-station.glb",
+    "license": "CC-BY-1.0",
+    "license_record": "assets/model_licenses/TRANSIT_CC_BY_1_0.md",
+    "source_url": "https://loafbrr.itch.io/modular-underground-metro",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Metro station model by loafbrr under CC BY 1.0; source credit and technical/visual approval are recorded separately."
   },
   "transport_airport": {
     "source_type": "glb",
@@ -371,18 +383,24 @@ const ASSIGNMENTS := {
     "reason": "Preserve existing harbor builder until an authored harbor asset is semantically verified."
   },
   "transport_tram_depot": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/slc-union-pacific-depot.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/slc-union-pacific-depot.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "CC0 rail depot building candidate for the tram depot role; tram-specific fit remains pending visual review."
   },
   "transport_logistics": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/nyc-brooklyn-army-terminal.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/nyc-brooklyn-army-terminal.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "CC0 freight terminal building candidate for the intermodal logistics hub role; in-game freight layout remains pending visual review."
   },
   "hospital": {
     "source_type": "scene",
@@ -416,18 +434,24 @@ const ASSIGNMENTS := {
     "candidate_model_path": "res://assets/models/real_city/civic/fire_station.glb"
   },
   "public_ambulance": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/ambulance_l1_2x2_a.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/adrianeyre/city-builder/blob/3141c8f107e1e74415e1121d2188da8c1fb69aeb/public/explore/models/buildings/ambulance_l1_2x2_a.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated ambulance facility building from the CC0 city-builder pack; Godot and visual approval remain pending."
   },
   "public_disaster": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/firehq_l1_3x3_a.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/adrianeyre/city-builder/blob/3141c8f107e1e74415e1121d2188da8c1fb69aeb/public/explore/models/buildings/firehq_l1_3x3_a.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated fire and emergency headquarters model from the CC0 city-builder pack; disaster-response role review remains pending."
   },
   "public_courthouse": {
     "source_type": "glb",
@@ -527,11 +551,14 @@ const ASSIGNMENTS := {
     "reason": "Dedicated CC0 city-kit model candidate (Sanitary landfill facility); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "utilities_incinerator": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/supplemental_cc0/wasteplant_l1_3x3_a.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
+    "source_url": "https://github.com/adrianeyre/city-builder/blob/3141c8f107e1e74415e1121d2188da8c1fb69aeb/public/explore/models/buildings/wasteplant_l1_3x3_a.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated waste-processing/waste-to-energy plant candidate for the incinerator role; exact facility identity remains pending visual review."
   },
   "port_container_terminal": {
     "source_type": "procedural",
