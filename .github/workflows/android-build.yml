@@ -92,12 +92,12 @@ jobs:
           seen = {}
           checked = 0
           errors = []
-          pattern = re.compile(r'^\\s*"([^"]+)":\\s*\\{([^{}]*)\\}', re.MULTILINE | re.DOTALL)
+          pattern = re.compile(r'^\s*"([^"]+)":\s*\\{([^{}]*)\\}', re.MULTILINE | re.DOTALL)
           for match in pattern.finditer(registry):
               kind, block = match.groups()
               if '"source_type": "glb"' not in block:
                   continue
-              source = re.search(r'"source_path":\\s*"res://([^"]+)"', block)
+              source = re.search(r'"source_path":\s*"res://([^"]+)"', block)
               if not source:
                   errors.append(f"{kind}: GLB assignment has no res:// source_path")
                   continue
@@ -122,7 +122,7 @@ jobs:
               checked += 1
           print(f"Dedicated GLB catalogue assignments checked: {checked}")
           if errors:
-              raise SystemExit("\\n".join(errors))
+              raise SystemExit("\n".join(errors))
           PY
 
       - name: Normalize compressed glTF assets for Godot
