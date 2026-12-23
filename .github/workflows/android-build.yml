@@ -63,17 +63,16 @@ jobs:
           python - <<'PY'
           from pathlib import Path
 
-          roots = (Path("assets/models"), Path("assets/aviation"))
+          root = Path("assets")
           suffixes = {".glb", ".gltf", ".bin"}
           files = [
               path
-              for root in roots if root.exists()
               for path in root.rglob("*")
               if path.is_file() and path.suffix.lower() in suffixes
           ]
           total = sum(path.stat().st_size for path in files)
           limit = 500 * 1024 * 1024
-          print(f"3D model files: {len(files)}")
+          print(f"3D model files under assets/: {len(files)}")
           print(f"3D model footprint: {total / (1024 * 1024):.2f} MiB / 500 MiB")
           for path in sorted(files, key=lambda item: item.stat().st_size, reverse=True)[:10]:
               print(f"{path.stat().st_size / (1024 * 1024):7.2f} MiB  {path}")
