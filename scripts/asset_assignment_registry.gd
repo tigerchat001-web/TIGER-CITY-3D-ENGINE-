@@ -213,11 +213,14 @@ const ASSIGNMENTS := {
     "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
   },
   "park_botanical": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/dc-botanic-garden.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/dc-botanic-garden.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 landmark model candidate (United States Botanic Garden, Washington DC); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "park_fountain": {
     "source_type": "scene",
@@ -237,11 +240,14 @@ const ASSIGNMENTS := {
     "reason": "Dedicated stadium GLB and repository-level MIT provenance are recorded; Godot import, scene load, visual fit and thumbnail remain unverified."
   },
   "museum": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/london-natural-history-museum.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/london-natural-history-museum.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 landmark model candidate (Natural History Museum London); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "leisure_cinema": {
     "source_type": "legacy_builder",
@@ -251,11 +257,14 @@ const ASSIGNMENTS := {
     "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
   },
   "leisure_aquarium": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/atl-georgia-aquarium.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/atl-georgia-aquarium.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 landmark model candidate (Georgia Aquarium, Atlanta); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "leisure_mountain_resort": {
     "source_type": "legacy_builder",
@@ -280,11 +289,14 @@ const ASSIGNMENTS := {
     "reason": "Dedicated civic school GLB candidate; visual identity and runtime manifestation still require validation."
   },
   "education_college": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/phl-girard-college-founders-hall.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/phl-girard-college-founders-hall.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No distinct college-specific model is currently assigned; do not reuse the university model as a duplicate."
+    "reason": "Dedicated CC0 landmark model candidate (Girard College Founder's Hall, Philadelphia); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "university": {
     "source_type": "glb",
@@ -294,18 +306,24 @@ const ASSIGNMENTS := {
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
   "education_library": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/atl-central-library.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/atl-central-library.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 landmark model candidate (Atlanta Central Library); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "education_research": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/ral-nature-research-center.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/ral-nature-research-center.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 landmark model candidate (Nature Research Center, Raleigh); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "station": {
     "source_type": "procedural",
@@ -409,18 +427,24 @@ const ASSIGNMENTS := {
     "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
   },
   "public_courthouse": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/cle-cuyahoga-county-courthouse.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/cle-cuyahoga-county-courthouse.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 landmark model candidate (Cuyahoga County Courthouse, Cleveland); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "public_cityhall": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/civic_cc0/tor-city-hall.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LANDMARKS_CC0_ASSETS.md",
+    "source_url": "https://github.com/alexwohlbruck/landmarks/blob/6a3a7f6d422deca54af7e26caf8a2d8adc302404/models/tor-city-hall.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 landmark model candidate (Toronto City Hall); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "power": {
     "source_type": "glb",
