@@ -206,11 +206,14 @@ const ASSIGNMENTS := {
     "reason": "Preserve existing park builder until an authored park asset is semantically verified."
   },
   "park_playground": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/city_kit_cc0/parquinho.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LOW_POLY_CITY_KIT_CC0_ASSETS.md",
+    "source_url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/73e2f77b60bbb6f178c13929e3661736f2b62a2b/models/mobiliario/parquinho.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 city-kit model candidate (Children's playground equipment); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "park_botanical": {
     "source_type": "glb",
@@ -457,11 +460,14 @@ const ASSIGNMENTS := {
     "reason": "Dedicated power-plant GLB with CC0 provenance is recorded; the 17.7 MB source needs import, visual-fit and Android memory/size validation before availability."
   },
   "solar_plant": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/city_kit_cc0/usina_solar.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LOW_POLY_CITY_KIT_CC0_ASSETS.md",
+    "source_url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/73e2f77b60bbb6f178c13929e3661736f2b62a2b/models/energia/usina_solar.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 city-kit model candidate (Solar power plant); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "wind_turbine": {
     "source_type": "scene",
@@ -501,18 +507,24 @@ const ASSIGNMENTS := {
     "reason": "Preserve existing service gameplay builder; candidate GLB is not yet approved for placement."
   },
   "utilities_recycling": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/city_kit_cc0/cooperativa_reciclagem.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LOW_POLY_CITY_KIT_CC0_ASSETS.md",
+    "source_url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/73e2f77b60bbb6f178c13929e3661736f2b62a2b/models/residuos/cooperativa_reciclagem.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 city-kit model candidate (Recycling cooperative facility); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "utilities_landfill": {
-    "source_type": "legacy_builder",
-    "builder": "procedural_fallback",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/city_kit_cc0/aterro_sanitario.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/model_licenses/LOW_POLY_CITY_KIT_CC0_ASSETS.md",
+    "source_url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/73e2f77b60bbb6f178c13929e3661736f2b62a2b/models/residuos/aterro_sanitario.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "No approved source-model assignment yet; explicit procedural fallback retained to avoid guessing."
+    "reason": "Dedicated CC0 city-kit model candidate (Sanitary landfill facility); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "utilities_incinerator": {
     "source_type": "legacy_builder",
