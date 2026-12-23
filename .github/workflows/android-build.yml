@@ -58,6 +58,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Enforce 500 MiB 3D model asset budget
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          roots = (Path("assets/models"), Path("assets/aviation"))
+          suffixes = {".glb", ".gltf", ".bin"}
+          files = [
+              path
+              for root in roots if root.exists()
+              for path in root.rglob("*")
+              if path.is_file() and path.suffix.lower() in suffixes
+          ]
+          total = sum(path.stat().st_size for path in files)
+          limit = 500 * 1024 * 1024
+          print(f"3D model files: {len(files)}")
+          print(f"3D model footprint: {total / (1024 * 1024):.2f} MiB / 500 MiB")
+          for path in sorted(files, key=lambda item: item.stat().st_size, reverse=True)[:10]:
+              print(f"{path.stat().st_size / (1024 * 1024):7.2f} MiB  {path}")
+          if total > limit:
+              raise SystemExit("3D model asset budget exceeded 500 MiB")
+          PY
+
       - name: Normalize compressed glTF assets for Godot
         run: |
           npm install --global @gltf-transform/cli
