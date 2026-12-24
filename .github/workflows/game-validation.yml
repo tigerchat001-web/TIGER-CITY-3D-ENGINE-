@@ -336,12 +336,13 @@ jobs:
         run: |
           set -euo pipefail
           godot --version
-          # Asset import is a data-processing task: run the editor headlessly so
-          # it does not depend on X11/Vulkan surface initialization. Visual QA
-          # below still uses Xvfb and the real compatibility renderer.
+          # Use the same real OpenGL Compatibility renderer as visual QA.
+          # --headless selects Godot's dummy renderer; GLTF import hooks that
+          # inspect texture resources can then emit texture_2d_get(null).
+          # Xvfb + llvmpipe supplies a real renderer without a physical GPU.
           log_file="${RUNNER_TEMP}/godot-import.log"
           import_started="$(date +%s)"
-          if timeout --signal=TERM --kill-after=30s 9600s godot --headless --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"; then
+          if timeout --signal=TERM --kill-after=30s 9600s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"; then
             :
           else
             status=$?
