@@ -192,8 +192,10 @@ func _capture_catalogue_thumbnails() -> void:
 		"thumbnail_source_matches": thumbnail_source_match_count,
 		"thumbnail_source_mismatches": thumbnail_source_mismatches,
 		"asset_identity_policy": "The thumbnail scene must contain the exact assigned source path; SHA-256 and pixel uniqueness are supplementary checks only",
-		"asset_identity_verified_count": model_hash_owners.size() if duplicate_models.is_empty() else maxi(0, model_hash_owners.size() - duplicate_models.size()),
-		"asset_identity_unverified_count": catalog.size() - model_hash_owners.size(),
+		"source_render_match_count": thumbnail_source_match_count,
+		"source_render_match_unverified_count": catalog.size() - thumbnail_source_match_count,
+		"semantic_verification_pending_count": unverified_registry.size(),
+		"semantic_verification_policy": "Source rendering, unique hashes and non-empty thumbnails do not prove that the model semantically matches its catalogue kind; VERIFIED requires separate visual/runtime evidence.",
 		"items": items
 	}
 	var report_file := FileAccess.open(REPORT_PATH, FileAccess.WRITE)
@@ -210,7 +212,8 @@ func _capture_catalogue_thumbnails() -> void:
 	print("BUILDING_CATALOGUE_THUMBNAIL_MONTAGE=", OUTPUT_PATH)
 	print("BUILDING_CATALOGUE_ASSET_IDENTITY_REPORT=", REPORT_PATH)
 	print("BUILDING_CATALOGUE_UNIQUE_MODEL_HASHES=", model_hash_owners.size())
-	print("BUILDING_CATALOGUE_UNVERIFIED_MODEL_IDENTITIES=", catalog.size() - model_hash_owners.size())
+	print("BUILDING_CATALOGUE_SOURCE_RENDER_MATCHES=", thumbnail_source_match_count)
+	print("BUILDING_CATALOGUE_SEMANTIC_VERIFICATION_PENDING=", unverified_registry.size())
 	print("BUILDING_CATALOGUE_MISSING_MODEL_PREVIEWS=", missing_models.size())
 	print("BUILDING_CATALOGUE_UNVERIFIED_REGISTRY_ENTRIES=", unverified_registry.size())
 	await _cleanup(ui_root, preview_builder)
