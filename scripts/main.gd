@@ -1716,6 +1716,8 @@ func _build_catalogue_thumbnail_model(root: Node3D, kind: String) -> bool:
 		push_error("Catalogue thumbnail has no registry assignment: " + kind)
 		return false
 	var source_type := str(assignment.get("source_type", ""))
+	if str(assignment.get("builder", "")) == "maritime":
+		return _build_progression_building(root, kind, 1, true)
 	if source_type == "legacy_builder":
 		return false
 	if source_type == "glb":
@@ -3917,8 +3919,12 @@ func _build_progression_building(root: Node3D, kind: String, level_override: int
 			_build_harbor(root)
 			built = _has_renderable_mesh(root)
 		"maritime":
-			_build_maritime_building(root, kind, floors, paint)
-			built = _has_renderable_mesh(root)
+			# Keep the canonical, unique GLB in the scene, then add the detailed
+			# port-specific architecture/equipment required by the facility role.
+			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
+			if built:
+				_build_maritime_building(root, kind, floors, paint)
+				built = _has_assignment_source(root, str(assignment.get("source_path", ""))) and _has_renderable_mesh(root)
 		"glb", "scene", "procedural_fallback":
 			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
 		_:
