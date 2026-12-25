@@ -78,7 +78,7 @@ For each item above, update the table below as work progresses. Allowed statuses
 | Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; 3D/UI integration and final import/runtime validation deferred |
 | Utility capacity/outage simulation | implemented_unverified | New utility simulation accounts for active power/water/sewage facility capacity, persisted outage timers, expiry/recovery and service coverage limits; integrated in main.gd and covered by a focused test script. Must pass Godot final validation and runtime outage scenario. |
 | Rail edge cases and freight operations | implemented_unverified | Live freight consist now loads food/electronics/metal from industry inventory, respects an 80-unit capacity, unloads at a subsequent station, credits treasury and persists cargo/last-station state. Dedicated freight rules test is wired into gameplay CI. Explicit freight contracts and adversarial block/deadlock tests remain. |
-| 76-entry asset catalogue | implementing | Registry has 76 entries, 43 non-empty source paths and 43 unique paths after duplicate removal; 33 entries remain without a dedicated source path. Two additional semantically matched candidates were assigned: stadium (MIT-provenance GLB) and power plant (CC0 GLB, 17.7 MB). All 76 remain NOT_VERIFIED pending import, PackedScene/Node3D load, visual fit, unique thumbnail and runtime evidence. Audit script added. |
+| 76-entry asset catalogue | implementing | Registry has 76 entries and 76 non-empty source paths (69 GLB assignments and 7 scene assignments); all 76 remain NOT_VERIFIED pending semantic/runtime evidence. The audit reports missing source files and non-GLB assignments separately, alongside duplicate hashes, source-render mismatches and pending semantic sign-off. |
 | Android release readiness | not_started | APK artifact, landscape QA, device evidence or explicit external blocker |
 | CI authorization | blocked_external_dependency | Successful workflow dispatch on final head SHA |
 
@@ -233,3 +233,11 @@ These fixes are implementation changes only; the new head must pass the complete
 - Added the actual ship-catalogue identifier `ship_military_frigate` to the city-defence facility registry. It retains the same bounded sea sensor and response profile as the previously supported `military_frigate` alias, so existing saved/legacy placements remain compatible.
 - Added a regression using a placed `ship_military_frigate` at the coastal edge. It verifies catalogue-kind registration, coastal sensor coverage, naval response strength and interception of a severity-85 sea incident inside the frigate response radius.
 - This closes the identifier mismatch in the abstract city-defence simulation. It does not by itself implement a naval-base purchase/deployment UI or prove a live rendered frigate; those remain dependent on the ship catalogue and gameplay visual audit.
+
+
+## Catalogue audit hardening — 2026-12-25
+
+- Corrected the stale catalogue ledger: the current registry has 76 entries with 76 source paths, comprising 69 GLB assignments and 7 scene assignments; it does not have 33 entries with no source path.
+- Hardened `scripts/building_catalog_thumbnail_audit.gd` to report missing source files and non-GLB assignments as separate blocking conditions. The report includes both lists and counts, and final sign-off fails on either condition.
+- Kept all semantic verification statuses unchanged (`NOT_VERIFIED`). File existence, GLB uniqueness and thumbnail rendering are not proof that a building represents its catalogue role.
+- No tests are claimed by this implementation commit; consolidated Godot validation remains deferred to the final validation stage defined above.

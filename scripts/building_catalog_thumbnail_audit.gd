@@ -33,6 +33,8 @@ func _capture_catalogue_thumbnails() -> void:
 	var model_hash_owners := {}
 	var duplicate_models: Array[String] = []
 	var missing_models: Array[String] = []
+	var missing_source_files: Array[String] = []
+	var non_glb_assignments: Array[String] = []
 	var unverified_registry: Array[String] = []
 	var thumbnail_source_mismatches: Array[String] = []
 	var thumbnail_source_match_count := 0
@@ -115,7 +117,13 @@ func _capture_catalogue_thumbnails() -> void:
 
 			var assignment := Registry.get_assignment(kind)
 			var source_path := str(assignment.get("source_path", ""))
-			var source_hash := FileAccess.get_sha256(source_path) if not source_path.is_empty() and FileAccess.file_exists(source_path) else ""
+			var source_type := str(assignment.get("source_type", "unassigned"))
+			var source_exists := not source_path.is_empty() and FileAccess.file_exists(source_path)
+			if not source_exists:
+				missing_source_files.append(kind)
+			if source_type != "glb":
+				non_glb_assignments.append("%s (%s)" % [kind, source_type])
+			var source_hash := FileAccess.get_sha256(source_path) if source_exists else ""
 			var thumbnail_source_matches_assignment := not source_path.is_empty() and model != null and preview_builder._has_assignment_source(model, source_path)
 			var identity_status := "NO_AUTHORED_SOURCE"
 			if not source_hash.is_empty():
@@ -134,7 +142,7 @@ func _capture_catalogue_thumbnails() -> void:
 					model_hash_owners[source_hash] = kind
 			items.append({
 					"kind": kind,
-					"source_type": str(assignment.get("source_type", "unassigned")),
+					"source_type": source_type,
 					"source_path": source_path,
 					"source_sha256": source_hash,
 					"mesh_instances": mesh_count,
@@ -188,7 +196,10 @@ func _capture_catalogue_thumbnails() -> void:
 		"unique_model_source_hashes": model_hash_owners.size(),
 		"duplicate_model_source_hashes": duplicate_models,
 		"missing_model_previews": missing_models,
+		"missing_source_files": missing_source_files,
+		"non_glb_assignments": non_glb_assignments,
 		"unverified_registry_entries": unverified_registry,
+		"source_type_counts": {"glb": catalog.size() - non_glb_assignments.size(), "non_glb": non_glb_assignments.size()},
 		"thumbnail_source_matches": thumbnail_source_match_count,
 		"thumbnail_source_mismatches": thumbnail_source_mismatches,
 		"asset_identity_policy": "The thumbnail scene must contain the exact assigned source path; SHA-256 and pixel uniqueness are supplementary checks only",
@@ -215,10 +226,12 @@ func _capture_catalogue_thumbnails() -> void:
 	print("BUILDING_CATALOGUE_SOURCE_RENDER_MATCHES=", thumbnail_source_match_count)
 	print("BUILDING_CATALOGUE_SEMANTIC_VERIFICATION_PENDING=", unverified_registry.size())
 	print("BUILDING_CATALOGUE_MISSING_MODEL_PREVIEWS=", missing_models.size())
+	print("BUILDING_CATALOGUE_MISSING_SOURCE_FILES=", missing_source_files.size())
+	print("BUILDING_CATALOGUE_NON_GLB_ASSIGNMENTS=", non_glb_assignments.size())
 	print("BUILDING_CATALOGUE_UNVERIFIED_REGISTRY_ENTRIES=", unverified_registry.size())
 	await _cleanup(ui_root, preview_builder)
-	if not missing_models.is_empty() or not unverified_registry.is_empty() or not duplicate_models.is_empty() or not thumbnail_source_mismatches.is_empty():
-		_fail("Catalogue sign-off blocked: missing models=%d, unverified registry entries=%d, duplicate source hashes=%d, thumbnail/source mismatches=%d" % [missing_models.size(), unverified_registry.size(), duplicate_models.size(), thumbnail_source_mismatches.size()])
+	if not missing_models.is_empty() or not missing_source_files.is_empty() or not non_glb_assignments.is_empty() or not unverified_registry.is_empty() or not duplicate_models.is_empty() or not thumbnail_source_mismatches.is_empty():
+		_fail("Catalogue sign-off blocked: missing previews=%d, missing source files=%d, non-GLB assignments=%d, unverified semantic entries=%d, duplicate source hashes=%d, thumbnail/source mismatches=%d" % [missing_models.size(), missing_source_files.size(), non_glb_assignments.size(), unverified_registry.size(), duplicate_models.size(), thumbnail_source_mismatches.size()])
 		return
 	quit(0)
 
