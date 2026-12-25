@@ -199,11 +199,12 @@ const ASSIGNMENTS := {
     "reason": "Existing GLB has internal storage_yard_body naming and container-yard materials; this does not establish a research facility. Retained provisionally pending visual/semantic replacement review."
   },
   "park": {
-    "source_type": "procedural",
-    "builder": "park",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/park.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing park builder until an authored park asset is semantically verified."
+    "reason": "Dedicated multi-part park GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "park_playground": {
     "source_type": "glb",
@@ -335,11 +336,12 @@ const ASSIGNMENTS := {
     "reason": "Dedicated CC0 landmark model candidate (Nature Research Center, Raleigh); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "station": {
-    "source_type": "procedural",
-    "builder": "station",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/station.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing station builder until an authored station asset is semantically verified."
+    "reason": "Dedicated multi-part station GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "transport_bus_depot": {
     "source_type": "glb",
@@ -376,11 +378,12 @@ const ASSIGNMENTS := {
     "reason": "Domestic passenger terminal asset; CC0-1.0 provenance is recorded in assets/aviation/manifest.json. Import and in-game fit remain unverified."
   },
   "harbor": {
-    "source_type": "procedural",
-    "builder": "harbor",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/harbor.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing harbor builder until an authored harbor asset is semantically verified."
+    "reason": "Dedicated multi-part harbor GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "transport_tram_depot": {
     "source_type": "glb",
@@ -411,12 +414,12 @@ const ASSIGNMENTS := {
     "candidate_model_path": "res://assets/models/real_city/civic/hospital.glb"
   },
   "clinic": {
-    "source_type": "procedural",
-    "builder": "service",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/clinic.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing service gameplay builder; candidate GLB is not yet approved for placement.",
-    "candidate_model_path": "res://assets/models/real_city/civic/hospital.glb"
+    "reason": "Dedicated multi-part clinic GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "police": {
     "source_type": "glb",
@@ -501,12 +504,12 @@ const ASSIGNMENTS := {
     "reason": "Existing placement scene wrapper; procedural geometry until semantic GLB assignment is verified."
   },
   "water": {
-    "source_type": "procedural",
-    "builder": "service",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/water.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing service gameplay builder; candidate GLB is not yet approved for placement.",
-    "candidate_model_path": "res://assets/models/real_city/civic/water_pump.glb"
+    "reason": "Dedicated multi-part water GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "water_tower": {
     "source_type": "scene",
@@ -524,11 +527,12 @@ const ASSIGNMENTS := {
     "candidate_model_path": "res://assets/models/real_city/civic/sewage_plant.glb"
   },
   "waste": {
-    "source_type": "procedural",
-    "builder": "service",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/waste.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve existing service gameplay builder; candidate GLB is not yet approved for placement."
+    "reason": "Dedicated multi-part waste GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "utilities_recycling": {
     "source_type": "glb",
@@ -561,54 +565,60 @@ const ASSIGNMENTS := {
     "reason": "Dedicated waste-processing/waste-to-energy plant candidate for the incinerator role; exact facility identity remains pending visual review."
   },
   "port_container_terminal": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_container_terminal.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Dedicated multi-part port container terminal GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "port_passenger_terminal": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_passenger_terminal.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Dedicated multi-part port passenger terminal GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "port_shipyard": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_shipyard.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Dedicated multi-part port shipyard GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "port_customs": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_customs.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Dedicated multi-part port customs GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "port_lighthouse": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
-    "candidate_model_path": "res://assets/models/coastal_assets/TIGER_CITY_3D_Assets/Waterfront/Lighthouse/lighthouse.glb",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_lighthouse.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Use the dedicated maritime lighthouse builder for preview and placement consistency; candidate GLB remains unverified pending import, license review and visual fit."
+    "reason": "Dedicated multi-part port lighthouse GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "port_fish_market": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_fish_market.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Dedicated multi-part port fish market GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "port_coast_guard": {
-    "source_type": "procedural",
-    "builder": "maritime",
-    "source_path": "",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_coast_guard.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Dedicated maritime builder; source model assignment remains unverified."
+    "reason": "Dedicated multi-part port coast guard GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   }
 }
 
