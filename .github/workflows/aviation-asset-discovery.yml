@@ -1,0 +1,83 @@
+name: TIGER Aviation asset discovery and download
+on:
+  push:
+    branches:
+      - feature/aviation-asset-acquisition
+    paths:
+      - '.github/workflows/aviation-asset-discovery.yml'
+      - 'scripts/aviation_asset_discovery.py'
+  pull_request:
+    branches:
+      - feature/tiger-aviation-foundation
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/aviation-asset-discovery.yml'
+      - 'scripts/aviation_asset_discovery.py'
+  workflow_dispatch:
+    inputs:
+      search_sketchfab:
+        description: Search downloadable Sketchfab models (requires SKETCHFAB_API_TOKEN)
+        type: boolean
+        default: true
+      search_github:
+        description: Search public GitHub repositories with permissive licenses
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: tiger-aviation-asset-discovery
+  cancel-in-progress: false
+jobs:
+  discover-download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Search sources and download candidates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          SEARCH_SKETCHFAB: ${{ inputs.search_sketchfab }}
+          SEARCH_GITHUB: ${{ inputs.search_github }}
+        run: python scripts/aviation_asset_discovery.py
+      - name: Validate GLB signatures and SHA-256
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          m=json.loads(Path("asset-staging/aviation/manifest.json").read_text())
+          for a in m["assets"]:
+            for c in a["candidates"]:
+              p=Path(c["file"])
+              if not p.is_file() or p.read_bytes()[:4] != b"glTF":
+                raise SystemExit(f"Invalid GLB: {a['id']} {p}")
+              if hashlib.sha256(p.read_bytes()).hexdigest()!=c["sha256"]:
+                raise SystemExit(f"SHA mismatch: {a['id']} {p}")
+          print("GLB container and SHA-256 checks passed.")
+          PY
+      - name: Upload downloaded candidates and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiger-aviation-asset-candidates
+          path: asset-staging/aviation/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Write summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          m=json.loads(Path("asset-staging/aviation/manifest.json").read_text())
+          n=sum(bool(a["candidates"]) for a in m["assets"])
+          print("# TIGER AVIATION asset discovery")
+          print(f"- Required IDs: {len(m['assets'])}")
+          print(f"- IDs with downloaded candidates: {n}")
+          print(f"- Missing IDs: {len(m['assets'])-n}")
+          print("- All candidates still require human license, geometry, duplicate and Godot QA.")
+          PY

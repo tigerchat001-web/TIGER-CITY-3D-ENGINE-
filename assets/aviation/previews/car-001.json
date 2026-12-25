@@ -1,0 +1,8 @@
+{
+  "id": "CAR-001",
+  "model": "assets/aviation/aircraft/cargo/car-001.glb",
+  "thumbnail": "assets/aviation/thumbnails/car-001.png",
+  "preview_type": "open-license-source-preview-image",
+  "source_preview_url": "https://raw.githubusercontent.com/amvlab/aircraft-models/main/images/a320-trio.png",
+  "source_preview_repository": "amvlab/aircraft-models"
+}

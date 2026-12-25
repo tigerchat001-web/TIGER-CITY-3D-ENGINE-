@@ -1,0 +1,12 @@
+{
+  "id": "VEH-010",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/ab46f59da7114e0cbc342c99e2d51cbf8cc1506e30a6e2f1365d4b3686e328ca under CC0-1.0.",
+  "model_sha256": "a9b1c3133dd1c13edf17ae8f1825618649421c49cec917dcf7dc55424b0735e8",
+  "bytes": 2020324,
+  "sha256": "a9b1c3133dd1c13edf17ae8f1825618649421c49cec917dcf7dc55424b0735e8",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/ab46f59da7114e0cbc342c99e2d51cbf8cc1506e30a6e2f1365d4b3686e328ca"
+}

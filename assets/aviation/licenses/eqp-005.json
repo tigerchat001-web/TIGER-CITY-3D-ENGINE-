@@ -1,0 +1,12 @@
+{
+  "id": "EQP-005",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/cdc14eb34a9c3fcba6709ffa8e24384ef7a9ac0de1d6207e0225501f119a22b4 under CC0-1.0.",
+  "model_sha256": "aa72483acf60ea16e72a26ce790f34a64ea99f7db28c58bad88cc1f4c8c4bf9c",
+  "bytes": 2157712,
+  "sha256": "aa72483acf60ea16e72a26ce790f34a64ea99f7db28c58bad88cc1f4c8c4bf9c",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/cdc14eb34a9c3fcba6709ffa8e24384ef7a9ac0de1d6207e0225501f119a22b4"
+}

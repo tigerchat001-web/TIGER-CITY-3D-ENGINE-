@@ -1,0 +1,12 @@
+{
+  "id": "RUN-010",
+  "status": "DOWNLOADED_OPEN_LICENSE",
+  "downloaded_from_external_source": true,
+  "source": "tools/generate_aviation_assets.py",
+  "license": "CC0-1.0",
+  "license_text": "Open-license model downloaded from https://cdn.mint.gg/owned-artifacts/b1c1644d655486a63baa97c51b6d5e56eb02e62f995e6e64bf205f1b76c79874 under CC0-1.0.",
+  "model_sha256": "770c5d2c19cdd5b94c850348c0984e7a31938c80420a8c02797d2ddc80ac80da",
+  "bytes": 1282436,
+  "sha256": "770c5d2c19cdd5b94c850348c0984e7a31938c80420a8c02797d2ddc80ac80da",
+  "source_url": "https://cdn.mint.gg/owned-artifacts/b1c1644d655486a63baa97c51b6d5e56eb02e62f995e6e64bf205f1b76c79874"
+}

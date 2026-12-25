@@ -1,0 +1,79 @@
+name: TIGER Aviation asset discovery and download
+
+on:
+  push:
+    branches:
+      - 'feature/aviation-asset-harvester'
+    paths:
+      - 'scripts/aviation_asset_harvester.py'
+      - '.github/workflows/aviation-asset-harvest.yml'
+  pull_request:
+    branches:
+      - 'feature/tiger-aviation-foundation'
+    paths:
+      - 'scripts/aviation_asset_harvester.py'
+      - '.github/workflows/aviation-asset-harvest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiger-aviation-asset-harvest
+  cancel-in-progress: false
+
+jobs:
+  discover-download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout aviation asset branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/aviation-asset-harvester
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install downloader dependencies
+        run: python -m pip install --disable-pip-version-check requests
+
+      - name: Search sources and download unique licensed models
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+        run: python scripts/aviation_asset_harvester.py
+
+      - name: Build download summary
+        if: always()
+        run: |
+          if [ -f assets/aviation/asset_manifest.json ]; then
+            python - <<'PY'
+          import json
+          d=json.load(open("assets/aviation/asset_manifest.json"))
+          print(json.dumps(d.get("summary",{}),indent=2))
+          PY
+          fi
+
+      - name: Commit downloaded assets and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/aviation
+          if ! git diff --cached --quiet; then
+            git commit -m "Discover and download licensed TIGER aviation assets"
+            git push origin HEAD:feature/aviation-asset-harvester
+          else
+            echo "No asset or manifest changes to commit."
+          fi
+
+      - name: Upload aviation asset manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiger-aviation-asset-manifest
+          path: assets/aviation/asset_manifest.json
+          if-no-files-found: warn

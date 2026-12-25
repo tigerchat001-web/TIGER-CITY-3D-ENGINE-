@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "branch": "feature/pr10-production-gap-remediation",
+  "status": "implementation_in_progress_tests_deferred",
+  "last_verified_sha": "b7a903aa4909ace7c5384c4b170a2ed9c1021a06",
+  "last_verification_run_id": 46241225197,
+  "last_verification_conclusion": "success",
+  "pending_run_ids": [
+    50072137940
+  ],
+  "retry_policy": {
+    "max_attempts": 2,
+    "retry_only_failed_jobs": true
+  },
+  "next_milestone": "Complete PR10 implementation gaps, then perform one consolidated Godot 4.4.1 validation pass",
+  "next_actions": [
+    "Complete TIGRESS only after the canonical approved character reference is accessible; then create and integrate rig and Idle/Walk/Run/Talk/Mission Gesture animations.",
+    "Integrate airport flight operations with airport scenes, aircraft model placement/movement, UI, passenger/cargo demand and military airbase logistics.",
+    "Complete connected utility capacity, outages, maintenance and recovery using the existing power/water/sewer flood-fill network implementation.",
+    "Complete rail freight operations and audit opposing-direction conflicts, junction reservations, deadlock recovery and save/load safety.",
+    "Audit all 76 catalogue entries; source and map unique dedicated models/previews for all remaining unassigned entries and record license/import evidence.",
+    "Complete Android export and landscape QA; do not claim physical-device testing without a real device.",
+    "Only after implementation is complete, run the consolidated Godot 4.4.1 validation pass once. Do not run tests during implementation."
+  ],
+  "human_approval_required_for": [
+    "Merging into main",
+    "Deleting repository data or production saves",
+    "Changing repository secrets, permissions or security settings",
+    "Signing or publishing a production release"
+  ],
+  "notes": [
+    "Codex Cloud coding-agent runtime is not exposed as an available tool in this session. Changes were made through the existing GitHub repository integration without an OpenAI API key or paid external API.",
+    "GitHub Actions validates code but does not author gameplay features.",
+    "Routine commits on autonomous/production-roadmap are allowed; main merge, destructive data actions, security settings and release signing require human approval.",
+    "Deterministic road routing is fully verified by successful workflow run 46235702564. No Android APK export or physical-device QA was performed.",
+    "Player-configurable bus transit is fully verified by successful workflow run 46237987510. No Android APK export or physical-device QA was performed.",
+    "Bus transit scope limitation: route order is generated deterministically from placed bus stops; manual stop reordering and editable fare/capacity controls remain future work. Passenger demand is a simplified population-based estimate.",
+    "PR #7 merged as c0c3a70d937a7d24eae0812a1786f53a228e7916. Main CI initially failed because screenshot analyzer scripts were missing; scripts were added to main and CI run 46240403144 passed.",
+    "Rail operations implementation is in progress on autonomous/production-roadmap at 665e0be5a7196039f70917f144d5d7c79fbcf9c4; CI verification pending. Switch route selection exists as an integration API but buildable player-operated switch controls are not yet implemented.",
+    "PR #15 adds a SimCity-inspired live City Control Center, adjustable 5–20% tax policy, revenue scaling, resident happiness tax pressure and backward-compatible tax-rate persistence. PR #15 is open; CI/Godot validation runs 46251181688 and 46251181683 are in progress. No merge, APK export or physical-device QA is claimed.",
+    "PR #15 now also contains tap-to-inspect buildings, operation-area ring, level 1–3 upgrades, level-scaled footprint/capacity/tax output, district demand and average land value, plus indicative proximity overlays for power/water/health/transit. Validation is pending; proximity maps are not full connected-network simulation.",
+    "Latest PR #15 implementation SHA fc52206: selection/inspection, operation ring, 3-level building upgrades, capacity/jobs and tax-base scaling, demand and land-value indicators, indicative service proximity overlays. CI passed on immediately prior code/documentation SHA db948e6 (run 46252184810); Godot validation for latest source SHA is pending (run 46252226063).",
+    "2026-12-15: Started TIGER AVIATION & AEROSPACE INDUSTRY on feature/tiger-aviation-foundation from main. Repository audit found airport construction catalogue entries and existing maritime navigation patterns, but no dedicated aircraft flight service or aircraft GLB catalogue wired into gameplay.",
+    "A0 implementation adds a nine-entry data-driven aircraft catalogue with unique planned model paths and runtime availability checks, plus deterministic material-based aircraft factory production with save/load state and regression tests.",
+    "Aircraft model paths are planned only; no aircraft GLB, runway system, flight simulation, airport UI, or gameplay integration is claimed complete. Do not merge without successful CI and visual/model evidence.",
+    "Latest aviation source implementation commit: 75b05839c09b18b0e5ee7048e41209bfca932359. A GitHub Actions run 49624027851 (run #22) was observed but cancelled before job details were available; this does not verify the new code.",
+    "Latest commit status/workflow lookup has no successful result. A0 remains verification_pending; no merge to main and no aircraft model or flight gameplay integration is claimed.",
+    "CI run 49624158614 (run #26) failed at literal resource-path validation because planned aircraft GLB paths did not exist yet. Corrected by storing relative model paths and prepending res:// only at runtime for ResourceLoader.exists; fix commit c89956096f8d762080465d0a6d502082705b0883 awaits a fresh successful Godot run.",
+    "2026-12-17: New active repository is tigerchat001-web/TIGER-CITY-3D-ENGINE-. Created feature/tigress-mission-director from main. Replaced repeating mission kinds with a 50-mission data-driven director and live city-metric objective checks. CI run 50066018850 is pending; no verification or PR yet.",
+    "2026-12-17: First TIGRESS branch CI run 50066018850 passed dedicated mission tests but failed because pre-existing main.gd had an out-of-scope waterborne-motion else branch causing undeclared base_height/hull_length/hull_beam/heading_yaw and dependent tests to time out. Fixed in e58ea5ea9a5e00d4f464c80a4a747cb4260aaed6; broader TIGRESS family metrics now count building/road variants. New run 50066894920 pending.",
+    "2026-12-17: Run 50066894920 passed TIGRESS tests and main-script-dependent coastline/water tests after the ship-motion parse fix, but building catalogue tests exposed that conditional import was skipped when 479 source assets were marked validated. ResourceLoader could not load existing GLBs in clean checkout. Updated CI to always run incremental Godot import and verify house_bungalow.glb/cargo_ship.glb import sidecars. Workflow commit 028853ba5b44ce4f7255f7f12d7ed9557fa3cfc3; run 50067551981 queued.",
+    "2026-12-17: Added scripts/tigress_city_needs.gd, a deterministic live-metric city-needs analyzer with priority-ranked recommendations for utilities, happiness, healthcare, education, safety, waste, jobs, transit, road access and budget. Integrated top three needs into TIGRESS mission HUD. Added scripts/tests/test_tigress_city_needs.gd and a dedicated Godot CI step. Commits: 1c1614070400cb70a84c497e97b9bbc679495ef5, 5fe1795bb13fc3795fdc65d63b1027036601e495, 3e8cf7dec9589ac42c662053e4dd21d77387e218, c252578dfc058760ff82f69d899806f4d39021cd. Full validation run 50072137940 is pending; analyzer is implemented but not yet CI-verified.",
+    "2026-12-18 PR #10 opened as draft on feature/pr10-production-gap-remediation, based on PR #9 head feature/city-transport-defense-airport-integration. No merge to main.",
+    "PR10 aviation: 11 aircraft catalogue paths corrected to distinct existing GLBs; added aviation_flight_operations.gd and central treasury settlement wrappers in city_economy_integration.gd. Added flight lifecycle regression source and expanded city system integration tests; intentionally not executed per user instruction.",
+    "PR10 asset audit: 76 catalogue kinds; registry now has 41 non-empty unique model/scene paths and 35 kinds without dedicated source paths. Duplicate university model assignments removed; airport terminal and lighthouse models assigned. All 76 remain NOT_VERIFIED. Added scripts/audit_building_assets.gd.",
+    "Utility networks already have flood-fill connectivity for power/water/sewer and road-based health/transit. Rail block occupancy, signals, switches, station dwell and timetable helpers already exist and are wired. Remaining gaps are capacity/outages, rail freight and adversarial safety verification.",
+    "TIGRESS 3D work blocked because approved canonical reference image is not available in repository or accessible Library search. Do not fabricate a substitute.",
+    "No tests or final validation were run during PR10 implementation. Final Godot 4.4.1 pass is deferred until all implementation tasks are complete. Android APK/device QA and screenshots remain outstanding."
+  ],
+  "pending_verification_sha": "2edc76e4de8e151f1226d68a53270201171a44ed",
+  "last_verification_sha": "6323f7ffdd8eaba9f883d57bccdd0d644d9f38a8",
+  "last_run_attempt": 1,
+  "last_successful_verification": "2026-11-29T08:13:08.815Z",
+  "last_observed_steps": {
+    "Python checkpoint state tests": "success",
+    "Godot city save recovery regression tests": "success",
+    "Godot deterministic road routing regression tests": "success",
+    "Godot bus transit route and passenger regression tests": "success",
+    "Godot editor import and script/GLB validation": "success",
+    "Gameplay smoke test": "success",
+    "Visual audit screenshot": "success",
+    "Artifact upload": "success",
+    "Autonomous recovery/checkpoint job": "success"
+  },
+  "last_observed_at": "2026-11-29T07:30:08Z",
+  "failed_jobs": [],
+  "last_implementation_sha": "028853ba5b44ce4f7255f7f12d7ed9557fa3cfc3"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AIR-004",
+  "model": "assets/aviation/aircraft/passenger/air-004.glb",
+  "thumbnail": "assets/aviation/thumbnails/air-004.png",
+  "preview_type": "open-license-source-preview-image",
+  "source_preview_url": "https://raw.githubusercontent.com/amvlab/aircraft-models/main/images/b787-hero-light.png",
+  "source_preview_repository": "amvlab/aircraft-models"
+}
