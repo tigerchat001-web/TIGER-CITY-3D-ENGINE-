@@ -566,7 +566,7 @@ const ASSIGNMENTS := {
   },
   "port_container_terminal": {
     "source_type": "glb",
-    "builder": "maritime",
+    "builder": "glb",
     "source_path": "res://assets/models/catalogue_authored/port_container_terminal.glb",
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
@@ -574,7 +574,7 @@ const ASSIGNMENTS := {
   },
   "port_passenger_terminal": {
     "source_type": "glb",
-    "builder": "maritime",
+    "builder": "glb",
     "source_path": "res://assets/models/catalogue_authored/port_passenger_terminal.glb",
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
@@ -582,7 +582,7 @@ const ASSIGNMENTS := {
   },
   "port_shipyard": {
     "source_type": "glb",
-    "builder": "maritime",
+    "builder": "glb",
     "source_path": "res://assets/models/catalogue_authored/port_shipyard.glb",
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
@@ -590,7 +590,7 @@ const ASSIGNMENTS := {
   },
   "port_customs": {
     "source_type": "glb",
-    "builder": "maritime",
+    "builder": "glb",
     "source_path": "res://assets/models/catalogue_authored/port_customs.glb",
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
@@ -598,7 +598,7 @@ const ASSIGNMENTS := {
   },
   "port_lighthouse": {
     "source_type": "glb",
-    "builder": "maritime",
+    "builder": "glb",
     "source_path": "res://assets/models/catalogue_authored/port_lighthouse.glb",
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
@@ -606,7 +606,7 @@ const ASSIGNMENTS := {
   },
   "port_fish_market": {
     "source_type": "glb",
-    "builder": "maritime",
+    "builder": "glb",
     "source_path": "res://assets/models/catalogue_authored/port_fish_market.glb",
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
@@ -614,7 +614,7 @@ const ASSIGNMENTS := {
   },
   "port_coast_guard": {
     "source_type": "glb",
-    "builder": "maritime",
+    "builder": "glb",
     "source_path": "res://assets/models/catalogue_authored/port_coast_guard.glb",
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",

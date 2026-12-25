@@ -1716,7 +1716,9 @@ func _build_catalogue_thumbnail_model(root: Node3D, kind: String) -> bool:
 		push_error("Catalogue thumbnail has no registry assignment: " + kind)
 		return false
 	var source_type := str(assignment.get("source_type", ""))
-	if str(assignment.get("builder", "")) == "maritime":
+	if kind.begins_with("port_"):
+		# Port thumbnails must use the same GLB-first path as live placement,
+		# then layer role-specific maritime equipment over that exact source.
 		return _build_progression_building(root, kind, 1, true)
 	if source_type == "legacy_builder":
 		return false
@@ -3925,7 +3927,14 @@ func _build_progression_building(root: Node3D, kind: String, level_override: int
 			if built:
 				_build_maritime_building(root, kind, floors, paint)
 				built = _has_assignment_source(root, str(assignment.get("source_path", ""))) and _has_renderable_mesh(root)
-		"glb", "scene", "procedural_fallback":
+		"glb":
+			# GLB remains the canonical instantiation path for every authored model.
+			# Port facilities add role-specific equipment only after that exact GLB loads.
+			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
+			if built and kind.begins_with("port_"):
+				_build_maritime_building(root, kind, floors, paint)
+				built = _has_assignment_source(root, str(assignment.get("source_path", ""))) and _has_renderable_mesh(root)
+		"scene", "procedural_fallback":
 			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
 		_:
 			push_error("Unsupported catalogue builder for %s: %s" % [kind, builder])
