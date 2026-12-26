@@ -201,3 +201,13 @@ Deliver a stable, polished Android-first 3D city builder with deep construction,
 - Source commits: `1c1614070400cb70a84c497e97b9bbc679495ef5`, `5fe1795bb13fc3795fdc65d63b1027036601e495`, `3e8cf7dec9589ac42c662053e4dd21d77387e218`, `c252578dfc058760ff82f69d899806f4d39021cd`.
 - Validation run [50072137940](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/50072137940) is pending. Do not claim this analyzer is verified until CI completes successfully.
 - User confirmed the uploaded image is the original TIGRESS design reference. Next character milestone is to build a reference-matched procedural 3D model in Godot, then implement skeleton/rig and Idle, Walk, Run, Talk and Mission Gesture animations. No replacement design is allowed.
+
+
+## PR #10 — production remediation (2026-12-18; implementation in progress)
+- Active branch: `feature/pr10-production-gap-remediation`; stacked on PR #9 head `feature/city-transport-defense-airport-integration`.
+- Aviation catalogue paths repaired for 11 distinct aircraft; route flight lifecycle and central treasury settlement implemented in dedicated saveable services. Airport scene/aircraft 3D movement/UI and military airbase flight integration remain.
+- Power/water/sewer and road-based service connectivity already use flood-fill network logic. Remaining utility work is capacity per connected component, outages, maintenance/recovery and consistent overlays.
+- Rail block occupancy, signals, switches, dwell and timetable code already exists and is wired. Remaining work is safety edge cases, freight logistics and final visual proof.
+- 76 building kinds exist; current registry has 41 unique non-empty model/scene paths, with 35 kinds still lacking dedicated model paths. A resource audit report script has been added; all catalogue entries remain unverified pending import and visual review.
+- TIGRESS 3D rig/animation work is blocked until the approved canonical reference image is accessible. Do not invent a replacement design.
+- Final validation policy: no intermediate test runs; one consolidated Godot 4.4.1 pass after implementation is complete, with only failed stages rerun if necessary. Android device testing must be reported separately from headless export.

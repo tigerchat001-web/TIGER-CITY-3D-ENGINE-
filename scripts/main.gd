@@ -16,6 +16,7 @@ const CitySaveStore = preload("res://scripts/city_save_store.gd")
 const RoadRouter = preload("res://scripts/road_router.gd")
 const BusTransit = preload("res://scripts/bus_transit.gd")
 const RailOperations = preload("res://scripts/rail_operations.gd")
+const RailFreightOperations = preload("res://scripts/rail_freight_operations.gd")
 const RailPassengers = preload("res://scripts/rail_passengers.gd")
 const RailTimetable = preload("res://scripts/rail_timetable.gd")
 const BuildingCatalog = preload("res://scripts/building_catalog.gd")
@@ -26,8 +27,13 @@ const ShipNavigation = preload("res://scripts/ship_navigation_service.gd")
 const CoastalAssetFactory = preload("res://scripts/coastal_asset_factory.gd")
 const CityIndustry = preload("res://scripts/city_industry.gd")
 const CityEconomyIntegration = preload("res://scripts/city_economy_integration.gd")
+const UtilityNetworkSimulation = preload("res://scripts/utility_network_simulation.gd")
+const AviationFlightOperations = preload("res://scripts/aviation_flight_operations.gd")
+const AviationCatalog = preload("res://scripts/aviation_catalog.gd")
+const AviationDispatchPanel = preload("res://scripts/aviation_dispatch_panel.gd")
 const RegionalCityAI = preload("res://scripts/regional_city_ai.gd")
 const BattlefieldController = preload("res://scripts/battlefield_3d_controller.gd")
+const CityDefenseSimulation = preload("res://scripts/city_defense_simulation.gd")
 const TigressMissionDirector = preload("res://scripts/tigress_mission_director.gd")
 const TigressCityNeeds = preload("res://scripts/tigress_city_needs.gd")
 const PLOT_SIZE := 8.0
@@ -65,8 +71,17 @@ const BUILD_COSTS := {
 
 var money := 25000
 var city_finance_state: Dictionary = {}
+var utility_network_state: Dictionary = UtilityNetworkSimulation.create_state()
+var aviation_operations: AviationFlightOperations = AviationFlightOperations.new()
+var aviation_revenue := 0
+var aviation_completed_flights := 0
+var aviation_dispatch_panel: VBoxContainer
+var aviation_dispatch_shell: PanelContainer
+var aviation_visuals: Dictionary = {}
 var regional_ai_state: Dictionary = {}
 var battlefield_controller: Node3D
+var city_defense_state: Dictionary = CityDefenseSimulation.create_state()
+var defense_elapsed := 0.0
 var population := 0
 var jobs_available := 0
 var employed_citizens := 0
@@ -103,6 +118,9 @@ var rail_signal_materials: Dictionary = {}
 var rail_switch_mode := false
 var rail_station_waiting: Dictionary = {}
 var rail_fare_revenue: int = 0
+var rail_freight_revenue: int = 0
+var rail_freight_deliveries: int = 0
+var rail_freight_train_state: Dictionary = {}
 var trains: Array[Node3D] = []
 var ships: Array[Node3D] = []
 var ship_navigation: ShipNavigation
@@ -193,6 +211,9 @@ func _ready() -> void:
 	city_finance_state = CityEconomyIntegration.create_state(money)
 	regional_ai_state = RegionalCityAI.create_region(money)
 	_load_city()
+	if is_instance_valid(aviation_dispatch_panel):
+		aviation_dispatch_panel.set_operations(aviation_operations)
+		aviation_dispatch_panel.update_operations_status(aviation_revenue, aviation_completed_flights)
 	_setup_battlefield()
 	_industry_rebuild()
 	_create_trains()
@@ -205,30 +226,52 @@ func _setup_battlefield() -> void:
 	battlefield_controller = BattlefieldController.new()
 	battlefield_controller.name = "Battlefield3D"
 	city_items.add_child(battlefield_controller)
-	if int(city_finance_state.military.get("personnel", 0)) == 0:
-		city_finance_state.military.personnel = 80
-	if int(city_finance_state.military.get("fuel", 0)) == 0:
-		city_finance_state.military.fuel = 500
-	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
-	battlefield_controller.unit_deployed.connect(_on_battlefield_unit_deployed)
-	var saved_battlefield: Variant = {}
 	var save_result: Dictionary = CitySaveStore.read_best(SAVE_PATH, SAVE_BACKUP_PATH)
-	if bool(save_result.get("ok", false)):
-		saved_battlefield = save_result.get("data", {}).get("battlefield_state", {})
+	var saved_data: Dictionary = save_result.get("data", {}) if bool(save_result.get("ok", false)) else {}
+	var saved_finance: Variant = saved_data.get("city_finance_state", {})
+	var legacy_military_missing: bool = true
+	if saved_finance is Dictionary:
+		legacy_military_missing = not saved_finance.has("military")
+	var save_files_exist := FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_BACKUP_PATH)
+	# Seed supplies only for a new city or a legacy save without military stock fields.
+	# A persisted zero is a real depleted stock and must never refill on relaunch.
+	if not save_files_exist or (bool(save_result.get("ok", false)) and legacy_military_missing):
+		if int(city_finance_state.military.get("personnel", 0)) == 0:
+			city_finance_state.military.personnel = 80
+		if int(city_finance_state.military.get("fuel", 0)) == 0:
+			city_finance_state.military.fuel = 500
+	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
+	battlefield_controller.set_deployment_authorizer(Callable(self, "_authorize_battlefield_deployment"))
+	battlefield_controller.unit_deployed.connect(_on_battlefield_unit_deployed)
+	battlefield_controller.defense_incident_requested.connect(_on_city_defense_incident_requested)
+	var saved_battlefield: Variant = saved_data.get("battlefield_state", {})
 	battlefield_controller.load_state(saved_battlefield if saved_battlefield is Dictionary else {})
+	battlefield_controller.set_defense_status(CityDefenseSimulation.status_text(city_defense_state, placed_items))
 
-func _on_battlefield_unit_deployed(cost: int, personnel: int, fuel: int, unit_id: String) -> void:
-	if not _charge_city_treasury(cost, "military", "battlefield_unit_deployment"):
-		push_warning("Battlefield deployment was rejected by the city treasury: " + unit_id)
-		return
+func _authorize_battlefield_deployment(cost: int, personnel: int, fuel: int) -> bool:
 	if city_finance_state.is_empty():
 		city_finance_state = CityEconomyIntegration.create_state(money)
+	if int(city_finance_state.military.get("personnel", 0)) < personnel or int(city_finance_state.military.get("fuel", 0)) < fuel:
+		return false
+	if not _charge_city_treasury(cost, "military", "battlefield_unit_deployment"):
+		return false
 	city_finance_state.military.personnel = maxi(0, int(city_finance_state.military.get("personnel", 0)) - personnel)
 	city_finance_state.military.fuel = maxi(0, int(city_finance_state.military.get("fuel", 0)) - fuel)
 	if is_instance_valid(money_label):
 		money_label.text = "$%s" % _format_money(money)
 	battlefield_controller.set_resources(money, int(city_finance_state.military.personnel), int(city_finance_state.military.fuel))
+	return true
+
+func _on_battlefield_unit_deployed(_cost: int, _personnel: int, _fuel: int, unit_id: String) -> void:
 	_set_status("Military unit deployed: " + unit_id)
+	_save_city(false)
+
+func _on_city_defense_incident_requested(domain: String, severity: int, position: Vector3) -> void:
+	city_defense_state = CityDefenseSimulation.trigger_incident(city_defense_state, domain, severity, position)
+	if is_instance_valid(battlefield_controller):
+		battlefield_controller.set_defense_status(CityDefenseSimulation.status_text(city_defense_state, placed_items))
+	_set_status("City defence alert: " + domain.to_upper() + " threat detected by simulation.")
+	_save_city(false)
 
 func _setup_environment() -> void:
 	var environment := Environment.new()
@@ -248,21 +291,21 @@ func _setup_environment() -> void:
 		fallback_sky.ground_horizon_color = Color(0.35, 0.39, 0.32)
 		environment.sky.sky_material = fallback_sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.72, 0.76, 0.68)
-	environment.ambient_light_energy = 0.48
+	environment.ambient_light_color = Color(0.72, 0.76, 0.82)
+	environment.ambient_light_energy = 0.40
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	# Atmospheric depth tuned for the mobile GL Compatibility renderer.
 	environment.fog_enabled = true
 	environment.fog_light_color = Color(0.58, 0.68, 0.72)
 	environment.fog_density = 0.00028
 	environment.fog_sky_affect = 0.18
-	environment.tonemap_exposure = 0.88
+	environment.tonemap_exposure = 0.84
 	world_environment = WorldEnvironment.new()
 	world_environment.environment = environment
 	add_child(world_environment)
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
-	sun.light_energy = 0.95
+	sun.light_energy = 0.82
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 120.0
 	add_child(sun)
@@ -1129,6 +1172,10 @@ func _setup_ui() -> void:
 	service_map_button.pressed.connect(_cycle_service_map)
 	_set_dashboard_icon(service_map_button, "chart-bar")
 	side_col.add_child(service_map_button)
+	aviation_dispatch_panel = AviationDispatchPanel.new()
+	aviation_dispatch_panel.configure(aviation_operations)
+	aviation_dispatch_panel.dispatch_requested.connect(_on_aviation_dispatch_requested)
+	side_col.add_child(aviation_dispatch_panel)
 	var switch_mode_button := Button.new()
 	switch_mode_button.name = "RailSwitchModeButton"
 	switch_mode_button.text = "RAIL SWITCH MODE: OFF"
@@ -1346,8 +1393,13 @@ func _dashboard_label(text_value: String, font_size: int = 14, color_value: Colo
 
 
 func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, legacy_side: Control, legacy_bottom: Control) -> void:
-	# Recompose the existing live controls into the approved 16:9 reference layout.
-	# The legacy panels are hidden only after their functional controls are reparented.
+	# Keep panels usable on short Android landscape screens. The catalogue and
+	# mini-map occupy a compact bottom band; side panels scroll in the free area.
+	var viewport_size := get_viewport().get_visible_rect().size
+	var compact_landscape := viewport_size.y < 600.0 or viewport_size.x < 900.0
+	var side_bottom_margin := -160.0 if compact_landscape else -250.0
+	var catalogue_top_margin := -158.0 if compact_landscape else -238.0
+	var mini_map_top_margin := -112.0 if compact_landscape else -230.0
 	legacy_top.visible = false
 	legacy_side.visible = false
 	legacy_bottom.visible = false
@@ -1403,12 +1455,18 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	left_panel.offset_left = 10
 	left_panel.offset_top = 96
 	left_panel.offset_right = 190
-	left_panel.offset_bottom = -250
+	left_panel.offset_bottom = side_bottom_margin
 	left_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
 	layer.add_child(left_panel)
+	var left_scroll := ScrollContainer.new()
+	left_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	left_panel.add_child(left_scroll)
 	var left_list := VBoxContainer.new()
 	left_list.add_theme_constant_override("separation", 5)
-	left_panel.add_child(left_list)
+	left_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_scroll.add_child(left_list)
 	var nav_title := _dashboard_label("CITY MANAGEMENT", 12, Color(0.45,0.82,1.0))
 	left_list.add_child(nav_title)
 	if is_instance_valid(mission_label):
@@ -1430,7 +1488,8 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 		["HEALTH","✚",Callable(self,"_on_build_tool_selected").bind("hospital")],
 		["EDUCATION","◇",Callable(self,"_on_build_tool_selected").bind("school")],
 		["POLICE","★",Callable(self,"_on_build_tool_selected").bind("police")],
-		["MISSIONS","⚑",Callable(self,"_show_tigress_mission")]
+		["MISSIONS","⚑",Callable(self,"_show_tigress_mission")],
+		["AIRPORT OPS","✈",Callable(self,"_toggle_aviation_dispatch_panel")]
 	]
 	for item in nav_items:
 		var nav_button := Button.new()
@@ -1446,12 +1505,18 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	right_panel.offset_left = -278
 	right_panel.offset_top = 96
 	right_panel.offset_right = -10
-	right_panel.offset_bottom = -250
+	right_panel.offset_bottom = side_bottom_margin
 	right_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
 	layer.add_child(right_panel)
+	var right_scroll := ScrollContainer.new()
+	right_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	right_panel.add_child(right_scroll)
 	var right_col := VBoxContainer.new()
 	right_col.add_theme_constant_override("separation", 7)
-	right_panel.add_child(right_col)
+	right_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_scroll.add_child(right_col)
 	right_col.add_child(_dashboard_label("SELECTED BUILDING", 15, Color(0.45,0.82,1.0)))
 	var selected_info := find_child("SelectedBuildingDetails", true, false) as Control
 	if is_instance_valid(selected_info):
@@ -1462,7 +1527,7 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	if is_instance_valid(preview_subviewport):
 		var preview_container := preview_subviewport.get_parent()
 		if preview_container is Control:
-			preview_container.custom_minimum_size = Vector2(0, 145)
+			preview_container.custom_minimum_size = Vector2(0, 96 if compact_landscape else 145)
 			preview_container.reparent(right_col)
 	var move_button := find_child("MoveSelectedBuilding", true, false) as Button
 	var upgrade_button := find_child("UpgradeSelectedBuilding", true, false) as Button
@@ -1483,11 +1548,38 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	if is_instance_valid(tax_slider):
 		tax_slider.reparent(right_col)
 
+
+	var aviation_panel := PanelContainer.new()
+	aviation_panel.name = "AviationOperationsOverlay"
+	aviation_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	aviation_panel.offset_left = -310
+	aviation_panel.offset_top = 96
+	aviation_panel.offset_right = -10
+	aviation_panel.offset_bottom = -250
+	aviation_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
+	aviation_panel.visible = false
+	layer.add_child(aviation_panel)
+	aviation_dispatch_shell = aviation_panel
+	var aviation_overlay_col := VBoxContainer.new()
+	aviation_panel.add_child(aviation_overlay_col)
+	var aviation_overlay_heading := _dashboard_label("AIRPORT OPERATIONS", 15, Color(0.45,0.82,1.0))
+	aviation_overlay_col.add_child(aviation_overlay_heading)
+	var aviation_close := Button.new()
+	aviation_close.text = "CLOSE AIRPORT OPERATIONS"
+	aviation_close.pressed.connect(_toggle_aviation_dispatch_panel)
+	aviation_overlay_col.add_child(aviation_close)
+	if is_instance_valid(aviation_dispatch_panel):
+		var aviation_scroll := ScrollContainer.new()
+		aviation_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		aviation_overlay_col.add_child(aviation_scroll)
+		aviation_dispatch_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		aviation_dispatch_panel.reparent(aviation_scroll)
+
 	var bottom_panel := PanelContainer.new()
 	bottom_panel.name = "ReferenceBuildingCatalogue"
 	bottom_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom_panel.offset_left = 200
-	bottom_panel.offset_top = -238
+	bottom_panel.offset_top = catalogue_top_margin
 	bottom_panel.offset_right = -294
 	bottom_panel.offset_bottom = -10
 	bottom_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
@@ -1513,7 +1605,7 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 		category_button.pressed.connect(item[1])
 		category_row.add_child(category_button)
 	if is_instance_valid(build_scroll):
-		build_scroll.custom_minimum_size = Vector2(0, 145)
+		build_scroll.custom_minimum_size = Vector2(0, 72 if compact_landscape else 145)
 		build_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		build_grid.columns = 6
 		build_scroll.reparent(catalogue_col)
@@ -1522,7 +1614,7 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 	map_panel.name = "ReferenceMiniMapPanel"
 	map_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	map_panel.offset_left = -284
-	map_panel.offset_top = -230
+	map_panel.offset_top = mini_map_top_margin
 	map_panel.offset_right = -10
 	map_panel.offset_bottom = -10
 	map_panel.add_theme_stylebox_override("panel", _dashboard_panel_style())
@@ -1555,6 +1647,11 @@ func _apply_reference_dashboard_layout(layer: CanvasLayer, legacy_top: Control, 
 		new_status.reparent(status_row)
 	status_row.add_child(_dashboard_label("14:30  •  28°C  ☀", 12, Color(1.0,0.83,0.25)))
 	_update_reference_dashboard_metrics()
+
+
+func _toggle_aviation_dispatch_panel() -> void:
+	if is_instance_valid(aviation_dispatch_shell):
+		aviation_dispatch_shell.visible = not aviation_dispatch_shell.visible
 
 
 func _update_reference_dashboard_metrics() -> void:
@@ -1613,6 +1710,44 @@ func _style_catalogue_card(control: Control, highlighted: bool = false) -> void:
 	control.add_theme_stylebox_override("panel", _catalogue_stylebox(Color(0.035, 0.105, 0.17, 0.96), edge, 2 if highlighted else 1))
 
 
+func _build_catalogue_thumbnail_model(root: Node3D, kind: String) -> bool:
+	var assignment := AssetAssignmentRegistry.get_assignment(kind)
+	if assignment.is_empty():
+		push_error("Catalogue thumbnail has no registry assignment: " + kind)
+		return false
+	var source_type := str(assignment.get("source_type", ""))
+	if kind.begins_with("port_"):
+		# Port thumbnails must use the same GLB-first path as live placement,
+		# then layer role-specific maritime equipment over that exact source.
+		# Maritime thumbnails must show only the actual facility and equipment.
+		# The hue-coded rooftop identity marker rendered as a magenta pillar.
+		return _build_progression_building(root, kind, 1, false)
+	if source_type == "legacy_builder":
+		return false
+	if source_type == "glb":
+		var asset_path := str(assignment.get("source_path", ""))
+		if asset_path.is_empty() or not ResourceLoader.exists(asset_path):
+			push_error("Catalogue thumbnail GLB is missing for %s: %s" % [kind, asset_path])
+			return false
+		var packed := load(asset_path) as PackedScene
+		if packed == null:
+			push_error("Catalogue thumbnail GLB failed to load for %s: %s" % [kind, asset_path])
+			return false
+		var model := packed.instantiate() as Node3D
+		if model == null:
+			push_error("Catalogue thumbnail GLB root is not Node3D for %s: %s" % [kind, asset_path])
+			return false
+		model.name = "AssignedThumbnailModel_" + kind
+		model.set_meta("asset_source_path", asset_path)
+		model.set_meta("asset_assignment_kind", kind)
+		_enhance_model_materials(model)
+		root.add_child(model)
+		return _has_assignment_source(root, asset_path) and _has_renderable_mesh(model)
+	# Scene and explicitly procedural entries preview their registered scene or
+	# gameplay builder. They do not receive GLB-only catalogue decoration.
+	return _build_progression_building(root, kind, 1, false)
+
+
 func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	var kind := str(entry.get("kind", ""))
 	var level := int(entry.get("level", 1))
@@ -1639,16 +1774,30 @@ func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	thumb_view.name = "BuildingThumbnailViewport"
 	thumb_view.size = Vector2i(112, 96)
 	thumb_view.transparent_bg = false
-	# Defer rendering until visible; avoid a 76-viewport startup spike.
+	# Each thumbnail owns a model-only world; inheriting the live city World3D
+	# placed unrelated buildings behind the catalogue model.
+	thumb_view.own_world_3d = true
 	thumb_view.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	thumb_frame.add_child(thumb_view)
 
 	var preview_root := Node3D.new()
 	preview_root.name = "BuildingThumbnailRoot"
 	thumb_view.add_child(preview_root)
+	var thumbnail_environment := Environment.new()
+	thumbnail_environment.background_mode = Environment.BG_COLOR
+	thumbnail_environment.background_color = Color(0.055, 0.075, 0.105, 1.0)
+	thumbnail_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	thumbnail_environment.ambient_light_color = Color(0.76, 0.80, 0.86)
+	thumbnail_environment.ambient_light_energy = 0.9
+	thumbnail_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var thumbnail_world_environment := WorldEnvironment.new()
+	thumbnail_world_environment.environment = thumbnail_environment
+	preview_root.add_child(thumbnail_world_environment)
 	var preview_model := Node3D.new()
 	preview_model.name = "Preview_" + kind
-	var preview_ok := _build_progression_building(preview_model, kind)
+	# Render the assigned GLB itself: no foundation, rooftop marker, identity
+	# geometry or catalogue decoration may be added to an authored model thumbnail.
+	var preview_ok := _build_catalogue_thumbnail_model(preview_model, kind)
 	preview_root.add_child(preview_model)
 
 	var bounds := _collect_preview_bounds(preview_model)
@@ -1666,7 +1815,7 @@ func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	camera.current = true
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-42.0, -28.0, 0.0)
-	light.light_energy = 1.35
+	light.light_energy = 1.0
 	preview_root.add_child(light)
 
 	var button := Button.new()
@@ -2369,9 +2518,20 @@ func _show_asset_preview(kind: String) -> void:
 		return
 	for child in preview_subviewport.get_children():
 		child.queue_free()
+	preview_subviewport.own_world_3d = true
 	var preview_root := Node3D.new()
 	preview_root.name = "AssetPreviewRoot"
 	preview_subviewport.add_child(preview_root)
+	var preview_environment := Environment.new()
+	preview_environment.background_mode = Environment.BG_COLOR
+	preview_environment.background_color = Color(0.055, 0.075, 0.105, 1.0)
+	preview_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	preview_environment.ambient_light_color = Color(0.76, 0.80, 0.86)
+	preview_environment.ambient_light_energy = 0.9
+	preview_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var preview_world_environment := WorldEnvironment.new()
+	preview_world_environment.environment = preview_environment
+	preview_root.add_child(preview_world_environment)
 	var asset := _create_asset_preview_model(kind)
 	if asset == null:
 		asset_preview_title.text = kind.replace("_", " ").to_upper() + " • NO MODEL PREVIEW"
@@ -2693,7 +2853,7 @@ func _place_item(kind: String, point: Vector3) -> void:
 	_set_status(kind.capitalize() + " built • -" + str(cost) + " coins")
 
 func _is_building_kind(kind: String) -> bool:
-	return BuildingCatalog.is_building(kind) or kind in ["military_post", "military_barracks", "military_headquarters", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
+	return BuildingCatalog.is_building(kind) or kind in ["military_post", "military_barracks", "military_headquarters", "military_pac3", "military_hq9", "residential", "commercial", "industrial", "industrial_food", "industrial_brick", "industrial_modern", "industrial_steel", "industrial_warehouse", "industrial_depot", "industrial_workshop", "skyscraper", "hospital", "school", "school_campus", "police", "fire_station", "clinic", "power", "water", "waste", "water_tower", "sewage_plant", "container_crane"]
 
 func _has_road_clearance(point: Vector3) -> bool:
 	# Check all eight neighbouring cells: road tiles include wide carriageways,
@@ -2881,6 +3041,13 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 		push_error("City placement aborted because catalogue assignment failed: " + kind)
 		root.queue_free()
 		return false
+	if kind == "airport":
+		_build_airport_infrastructure(root)
+		var airport_id := _aviation_airport_id(point)
+		if not aviation_operations.airports.has(airport_id):
+			aviation_operations.register_airport(airport_id, 1, 2, 4, true)
+		if is_instance_valid(aviation_dispatch_panel):
+			aviation_dispatch_panel.refresh()
 	occupied[_cell_key(point)] = true
 	if kind in ["road", "road_2lane", "road_4lane", "dirt_road", "bridge", "roundabout"]:
 		var road_key := _cell_key(point)
@@ -2918,6 +3085,37 @@ func _add_city_item(kind: String, point: Vector3, record: bool, assignment_overr
 		placed_items.append({"kind": kind, "x": point.x, "z": point.z})
 		_check_tigress_mission()
 	return true
+
+func _build_airport_infrastructure(root: Node3D) -> void:
+	# Procedural runway/taxiway/apron geometry complements the imported terminal
+	# asset and gives aircraft a visible ground route on the flat city map.
+	var shoulder := _material(Color(0.24, 0.27, 0.29), 0.0, 0.96)
+	var asphalt := _material(Color(0.075, 0.085, 0.095), 0.0, 0.98)
+	var concrete := _material(Color(0.43, 0.45, 0.46), 0.0, 0.92)
+	var runway_paint := _material(Color(0.92, 0.94, 0.91), 0.0, 0.72)
+	var taxi_paint := _material(Color(0.98, 0.72, 0.12), 0.0, 0.72)
+	_box_material(root, Vector3(17.0, 0.20, 102.0), Vector3(0.0, 0.03, -34.0), shoulder)
+	_box_material(root, Vector3(13.0, 0.24, 98.0), Vector3(0.0, 0.15, -34.0), asphalt)
+	# Dashed runway centreline and threshold piano-key markings.
+	for segment in range(9):
+		_box_material(root, Vector3(0.32, 0.025, 4.0), Vector3(0.0, 0.285, -76.0 + float(segment) * 10.0), runway_paint)
+	for side in [-1.0, 1.0]:
+		for stripe in range(6):
+			_box_material(root, Vector3(0.65, 0.028, 5.0), Vector3(side * (1.0 + float(stripe) * 1.65), 0.29, -78.0), runway_paint)
+			_box_material(root, Vector3(0.65, 0.028, 5.0), Vector3(side * (1.0 + float(stripe) * 1.65), 0.29, 10.0), runway_paint)
+	# Parallel taxiway, runway connector and terminal-side aircraft apron.
+	_box_material(root, Vector3(7.0, 0.18, 88.0), Vector3(15.0, 0.12, -34.0), concrete)
+	_box_material(root, Vector3(5.8, 0.20, 84.0), Vector3(15.0, 0.23, -34.0), asphalt)
+	_box_material(root, Vector3(8.0, 0.18, 7.0), Vector3(9.0, 0.12, 7.0), concrete)
+	_box_material(root, Vector3(6.0, 0.20, 7.0), Vector3(9.0, 0.23, 7.0), asphalt)
+	_box_material(root, Vector3(32.0, 0.18, 22.0), Vector3(18.0, 0.12, 22.0), concrete)
+	# Yellow taxiway centreline and four clearly separated gate lead-ins.
+	_box_material(root, Vector3(0.22, 0.03, 78.0), Vector3(15.0, 0.35, -34.0), taxi_paint)
+	for gate in range(4):
+		var gate_z := 14.0 + float(gate) * 5.0
+		_box_material(root, Vector3(0.22, 0.03, 7.0), Vector3(18.0, 0.35, gate_z), taxi_paint)
+		_box_material(root, Vector3(4.0, 0.035, 0.22), Vector3(20.0, 0.36, gate_z + 3.0), runway_paint)
+
 
 func _build_ship_vessel(root: Node3D, kind: String) -> void:
 	var entry := ShipCatalog.get_entry(kind)
@@ -3725,9 +3923,20 @@ func _build_progression_building(root: Node3D, kind: String, level_override: int
 			_build_harbor(root)
 			built = _has_renderable_mesh(root)
 		"maritime":
-			_build_maritime_building(root, kind, floors, paint)
-			built = _has_renderable_mesh(root)
-		"glb", "scene", "procedural_fallback":
+			# Keep the canonical, unique GLB in the scene, then add the detailed
+			# port-specific architecture/equipment required by the facility role.
+			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
+			if built:
+				_build_maritime_building(root, kind, floors, paint)
+				built = _has_assignment_source(root, str(assignment.get("source_path", ""))) and _has_renderable_mesh(root)
+		"glb":
+			# GLB remains the canonical instantiation path for every authored model.
+			# Port facilities add role-specific equipment only after that exact GLB loads.
+			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
+			if built and kind.begins_with("port_"):
+				_build_maritime_building(root, kind, floors, paint)
+				built = _has_assignment_source(root, str(assignment.get("source_path", ""))) and _has_renderable_mesh(root)
+		"scene", "procedural_fallback":
 			built = _build_catalogue_building(root, kind, floors, paint, style, assignment_overrides)
 		_:
 			push_error("Unsupported catalogue builder for %s: %s" % [kind, builder])
@@ -3849,8 +4058,13 @@ func _build_catalogue_building(root: Node3D, kind: String, floors: int, paint: C
 		if not scene_asset.is_inside_tree() and scene_asset.has_method("_rebuild"):
 			scene_asset.call("_rebuild")
 		return _has_renderable_mesh(scene_asset)
+	if source_type == "legacy_builder":
+		# Do not disguise a generic procedural placeholder as an authored catalogue model.
+		# Keep the entry visible but unavailable until a dedicated source asset is assigned.
+		push_warning("Catalogue model unavailable pending dedicated asset: " + kind)
+		return false
 	if source_type != "glb":
-		# Explicit legacy procedural fallback; never claim it is an authored GLB.
+		# Explicit procedural builders remain supported, but are never reported as GLB assets.
 		_build_building(root, floors, paint, style, kind)
 		_add_catalogue_identity_geometry(root, kind, floors, paint)
 		return _has_renderable_mesh(root)
@@ -4947,6 +5161,9 @@ func _create_trains() -> void:
 		train.set_meta("next_rail_key", "")
 		train.set_meta("rail_progress", float(index) * 20.0)
 		train.set_meta("dispatch_wait_remaining", RailTimetable.scheduled_delay(index, 2.0))
+		var saved_freight: Dictionary = rail_freight_train_state.get(str(index), {})
+		train.set_meta("freight_cargo", saved_freight.get("cargo", {}))
+		train.set_meta("freight_last_station", str(saved_freight.get("last_station", "")))
 		# Each consist has a powered locomotive at its head; the express uses the
 		# higher-detail variant while passenger/freight use the standard model.
 		# Passenger and freight use the detailed standard locomotive; express
@@ -5024,6 +5241,39 @@ func _build_metro_train(parent: Node3D) -> void:
 func _choose_next_rail_key(current_key: String, previous_key: String, train_index: int) -> String:
 	return RailOperations.choose_next_key(rail_network, current_key, previous_key, train_index, rail_switch_routes)
 
+func _process_rail_freight_stop(train: Node3D, station_key: String) -> void:
+	if str(train.get_meta("freight_last_station", "")) == station_key:
+		return
+	train.set_meta("freight_last_station", station_key)
+	var cargo: Dictionary = train.get_meta("freight_cargo", {})
+	if not cargo.is_empty():
+		var delivery := RailFreightOperations.unload_to_market(cargo)
+		var revenue := maxi(0, int(delivery.get("revenue", 0)))
+		if revenue > 0:
+			_credit_city_treasury(revenue, "rail_freight", "market_delivery")
+			rail_freight_revenue += revenue
+			rail_freight_deliveries += int(delivery.get("units", 0))
+			train.set_meta("freight_cargo", {})
+			rail_freight_train_state["1"] = {"cargo": {}, "last_station": station_key}
+			_set_status("Rail freight delivered: %d units • $%s" % [int(delivery.units), _format_money(revenue)])
+			_save_city(false)
+		return
+	if industry_simulation == null:
+		return
+	var inventory: Dictionary = industry_simulation.inventory.duplicate(true)
+	var load_result := RailFreightOperations.load_from_inventory(inventory, {}, "food", 40)
+	if int(load_result.get("loaded", 0)) <= 0:
+		load_result = RailFreightOperations.load_from_inventory(inventory, {}, "electronics", 40)
+	if int(load_result.get("loaded", 0)) <= 0:
+		load_result = RailFreightOperations.load_from_inventory(inventory, {}, "metal", 40)
+	if int(load_result.get("loaded", 0)) <= 0:
+		return
+	industry_simulation.inventory = load_result.inventory
+	train.set_meta("freight_cargo", load_result.cargo)
+	rail_freight_train_state["1"] = {"cargo": load_result.cargo, "last_station": station_key}
+	_save_city(false)
+
+
 func _update_trains(delta: float) -> void:
 	# Reserve occupied track blocks and identify station cells before moving any consist.
 	const TRAIN_SAFE_GAP := 44.0
@@ -5082,6 +5332,10 @@ func _update_trains(delta: float) -> void:
 				train.set_meta("last_boarded", int(exchange.boarded))
 				train.set_meta("last_alighted", int(exchange.alighted))
 				rail_fare_revenue += int(exchange.fare_revenue)
+				if int(exchange.fare_revenue) > 0:
+					_credit_city_treasury(int(exchange.fare_revenue), "rail_transit", "passenger_fares")
+				if index == 1:
+					_process_rail_freight_stop(train, current_key)
 			station_dwell = RailOperations.station_dwell_remaining(station_dwell, delta)
 		else:
 			station_stop_key = ""
@@ -5335,6 +5589,25 @@ func _apply_waterborne_motion(vessel: Node3D, base_height: float, hull_length: f
 
 
 func _process(delta: float) -> void:
+	var previous_utility_state := utility_network_state.duplicate(true)
+	defense_elapsed += delta
+	if defense_elapsed >= 1.0:
+		var defense_step := defense_elapsed
+		defense_elapsed = 0.0
+		var previous_defense_events: int = 0
+		var previous_events_value: Variant = city_defense_state.get("events", [])
+		if previous_events_value is Array:
+			previous_defense_events = previous_events_value.size()
+		city_defense_state = CityDefenseSimulation.advance(city_defense_state, defense_step, placed_items)
+		if is_instance_valid(battlefield_controller):
+			battlefield_controller.set_defense_status(CityDefenseSimulation.status_text(city_defense_state, placed_items))
+		var current_events_value: Variant = city_defense_state.get("events", [])
+		if current_events_value is Array and current_events_value.size() > previous_defense_events:
+			_save_city(false)
+	utility_network_state = UtilityNetworkSimulation.advance_outages(utility_network_state, delta)
+	_advance_aviation_operations(delta)
+	if utility_network_state.outages.keys() != previous_utility_state.outages.keys():
+		_refresh_stats()
 	_update_traffic(delta)
 	_update_trains(delta)
 	_animate_city(delta)
@@ -5410,6 +5683,152 @@ func _process(delta: float) -> void:
 		_refresh_stats()
 	_update_daylight()
 
+
+func _aviation_airport_id(point: Vector3) -> String:
+	return "AIRPORT_%d_%d" % [roundi(point.x / GRID), roundi(point.z / GRID)]
+
+
+func _advance_aviation_operations(delta: float) -> void:
+	if aviation_operations == null:
+		return
+	aviation_operations.advance(delta)
+	_update_aviation_aircraft_visuals()
+	# The operations service atomically marks completed flights as settled before
+	# returning receipts, so repeated frames or a save/reload cannot double-credit.
+	for receipt in aviation_operations.collect_completed_flight_receipts():
+		var revenue := int(receipt.get("revenue", 0))
+		if revenue > 0:
+			_credit_city_treasury(revenue, "aviation", "flight_passenger_and_cargo_receipts")
+		aviation_revenue += revenue
+		aviation_completed_flights += 1
+	if is_instance_valid(aviation_dispatch_panel):
+		aviation_dispatch_panel.update_operations_status(aviation_revenue, aviation_completed_flights)
+
+
+func _update_aviation_aircraft_visuals() -> void:
+	if not is_instance_valid(city_items):
+		return
+	for flight_id in aviation_operations.flights.keys():
+		var flight: Dictionary = aviation_operations.flights[flight_id]
+		var state := str(flight.get("state", ""))
+		if state in ["complete", "cancelled"]:
+			if aviation_visuals.has(flight_id):
+				var finished: Node3D = aviation_visuals[flight_id]
+				if is_instance_valid(finished):
+					finished.queue_free()
+				aviation_visuals.erase(flight_id)
+			continue
+		var visual: Node3D = aviation_visuals.get(flight_id)
+		if not is_instance_valid(visual):
+			visual = _create_aviation_aircraft_visual(str(flight.get("aircraft_kind", "")), str(flight_id))
+			if visual == null:
+				continue
+			aviation_visuals[flight_id] = visual
+		var origin := _aviation_airport_world_position(str(flight.get("origin", "")))
+		var destination := _aviation_airport_world_position(str(flight.get("destination", "")))
+		var progress := _aviation_flight_visual_progress(flight)
+		var route_point := origin.lerp(destination, progress)
+		var state_elapsed := maxf(0.0, float(flight.get("state_elapsed", 0.0)))
+		var state_durations: Dictionary = flight.get("state_durations", {})
+		var state_progress := clampf(state_elapsed / maxf(0.1, float(state_durations.get(state, 1.0))), 0.0, 1.0)
+		var altitude := 0.55
+		match state:
+			"takeoff":
+				altitude = lerpf(0.55, 42.0, state_progress)
+			"cruise":
+				altitude = 42.0
+			"approach":
+				altitude = lerpf(42.0, 5.0, state_progress)
+			"landing":
+				altitude = lerpf(5.0, 0.55, state_progress)
+		visual.position = Vector3(route_point.x, _terrain_height(route_point.x, route_point.z) + altitude, route_point.z)
+		if origin.distance_to(destination) > 0.1:
+			var target := Vector3(destination.x, visual.position.y, destination.z)
+			visual.look_at(target, Vector3.UP)
+
+
+func _create_aviation_aircraft_visual(aircraft_kind: String, flight_id: String) -> Node3D:
+	var entry := AviationCatalog.get_entry(aircraft_kind)
+	if entry.is_empty():
+		push_warning("Flight visual has no catalogue entry: " + aircraft_kind)
+		return null
+	var model_path := "res://" + str(entry.get("model", ""))
+	if not ResourceLoader.exists(model_path):
+		push_warning("Flight visual model is not imported: " + model_path)
+		return null
+	var packed := load(model_path) as PackedScene
+	if packed == null:
+		push_warning("Flight visual is not a PackedScene: " + model_path)
+		return null
+	var aircraft_root := Node3D.new()
+	aircraft_root.name = "AircraftFlight_" + flight_id
+	var model := packed.instantiate() as Node3D
+	if model == null:
+		aircraft_root.free()
+		push_warning("Flight model root is not Node3D: " + model_path)
+		return null
+	model.scale = Vector3.ONE * 0.16
+	aircraft_root.add_child(model)
+	city_items.add_child(aircraft_root)
+	return aircraft_root
+
+
+func _aviation_airport_world_position(airport_id: String) -> Vector3:
+	var parts := airport_id.split("_")
+	if parts.size() != 3:
+		return Vector3.ZERO
+	return Vector3(float(parts[1]) * GRID, 0.0, float(parts[2]) * GRID)
+
+
+func _aviation_flight_visual_progress(flight: Dictionary) -> float:
+	var state := str(flight.get("state", "taxi_out"))
+	var elapsed := maxf(0.0, float(flight.get("state_elapsed", 0.0)))
+	var durations: Dictionary = flight.get("state_durations", {})
+	var stage_progress := clampf(elapsed / maxf(0.1, float(durations.get(state, 1.0))), 0.0, 1.0)
+	match state:
+		"taxi_out": return lerpf(0.0, 0.04, stage_progress)
+		"takeoff": return lerpf(0.04, 0.16, stage_progress)
+		"cruise": return lerpf(0.16, 0.84, stage_progress)
+		"approach": return lerpf(0.84, 0.94, stage_progress)
+		"landing": return lerpf(0.94, 0.98, stage_progress)
+		"taxi_in": return lerpf(0.98, 1.0, stage_progress)
+	return 0.0
+
+
+func _on_aviation_dispatch_requested(origin: String, destination: String, aircraft_kind: String, passengers: int, cargo_units: int, cargo_resource: String, flight_id: String) -> void:
+	if industry_simulation == null:
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: city industry inventory is unavailable.")
+		return
+	var aircraft_id := ""
+	for candidate_id in aviation_operations.aircraft.keys():
+		var candidate: Dictionary = aviation_operations.aircraft[candidate_id]
+		if str(candidate.get("airport", "")) == origin and str(candidate.get("state", "")) == "parked" and str(candidate.get("kind", "")) == aircraft_kind:
+			aircraft_id = str(candidate_id)
+			break
+	if aircraft_id.is_empty():
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: no parked aircraft of the selected type is available at the origin airport.")
+		return
+	var available_cargo := int(industry_simulation.inventory.get(cargo_resource, 0))
+	if cargo_units > 0 and available_cargo < cargo_units:
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: only %d units of %s are in city stock." % [available_cargo, cargo_resource])
+		return
+	var origin_position := _aviation_airport_world_position(origin)
+	var destination_position := _aviation_airport_world_position(destination)
+	var route_distance_km := origin_position.distance_to(destination_position) * 0.025
+	if not aviation_operations.schedule_route(flight_id, aircraft_id, origin, destination, passengers, cargo_units, route_distance_km):
+		aviation_dispatch_panel.set_dispatch_result(false, "Dispatch rejected: aircraft, runway, gate, route or passenger capacity is unavailable.")
+		return
+	var flight: Dictionary = aviation_operations.flights.get(flight_id, {})
+	flight["cargo_resource"] = cargo_resource if cargo_units > 0 else ""
+	aviation_operations.flights[flight_id] = flight
+	if cargo_units > 0:
+		industry_simulation.inventory[cargo_resource] = available_cargo - cargo_units
+		_save_city(false)
+	aviation_dispatch_panel.set_dispatch_result(true, "Flight %s dispatched. Loaded %d passengers and %d %s units from city stock." % [
+		flight_id, passengers, cargo_units, cargo_resource if cargo_units > 0 else "cargo"
+	])
+
+
 func _update_daylight() -> void:
 	var sun_height := sin(day_clock * TAU)
 	var night_amount := 1.0 - smoothstep(-0.12, 0.18, sun_height)
@@ -5440,6 +5859,11 @@ func _industry_rebuild() -> void:
 	if industry_simulation != null:
 		industry_simulation.rebuild_from_buildings(placed_items)
 
+func _set_utility_facility_outage(facility_id: String, duration_seconds: float) -> void:
+	utility_network_state = UtilityNetworkSimulation.set_outage(utility_network_state, facility_id, duration_seconds)
+	_refresh_stats()
+	_save_city(false)
+
 func _update_city_services() -> void:
 	var homes := _count_kind("residential")
 	var population_capacity := _district_capacity("residential")
@@ -5455,22 +5879,17 @@ func _update_city_services() -> void:
 	employed_citizens = mini(workforce, jobs_available)
 	unemployed_citizens = maxi(0, workforce - employed_citizens)
 	employment_coverage = 100 if workforce == 0 else mini(100, int(float(employed_citizens) / float(workforce) * 100.0))
-	var power_capacity := _count_kind("power") * 120
-	var connected_power_homes := _count_connected_homes("power_line", "power")
-	var water_capacity := _count_kind("water") * 120
-	var connected_water_homes := _count_connected_homes("water_pipe", "water")
-	var connected_sewer_homes := _count_connected_homes("sewer", "waste")
-	var water_network_score := 100 if homes == 0 else mini(100, int(float(connected_water_homes) / float(homes) * 100.0))
-	var sewer_network_score := 100 if homes == 0 else mini(100, int(float(connected_sewer_homes) / float(homes) * 100.0))
+	var power_network := UtilityNetworkSimulation.network_coverage(placed_items, "power_line", ["power", "solar_plant", "wind_turbine"], people, homes, utility_network_state)
+	var water_network := UtilityNetworkSimulation.network_coverage(placed_items, "water_pipe", ["water", "water_tower"], people, homes, utility_network_state)
+	var sewer_network := UtilityNetworkSimulation.network_coverage(placed_items, "sewer", ["waste", "sewage_plant"], people, homes, utility_network_state)
+	var sewer_network_score := int(sewer_network.get("coverage", 100))
 	var health_capacity := _count_kind("clinic") * 100 + _count_kind("hospital") * 260
 	var health_network_score := _count_road_connected_homes(["clinic", "hospital"])
 	var school_capacity := _count_kind("school") * 100
 	var police_capacity := _count_kind("police") * 120
 	var fire_capacity := _count_kind("fire_station") * 120
-	var waste_capacity := _count_kind("waste") * 120
-	var power_network_score := 100 if homes == 0 else mini(100, int(float(connected_power_homes) / float(homes) * 100.0))
-	power_coverage = 100 if people == 0 else mini(100, mini(int(float(power_capacity) / float(people) * 100.0), power_network_score))
-	water_coverage = 100 if people == 0 else mini(100, mini(int(float(water_capacity) / float(people) * 100.0), water_network_score))
+	power_coverage = int(power_network.get("coverage", 100))
+	water_coverage = int(water_network.get("coverage", 100))
 	sewer_coverage = sewer_network_score
 	transit_coverage = _count_transit_connected_homes() if homes > 0 else 100
 	var scores: Array[int] = [power_coverage, water_coverage, sewer_network_score]
@@ -5481,7 +5900,7 @@ func _update_city_services() -> void:
 		scores.append(mini(100, int(float(school_capacity) / float(people) * 100.0)))
 		scores.append(mini(100, int(float(police_capacity) / float(people) * 100.0)))
 		scores.append(mini(100, int(float(fire_capacity) / float(people) * 100.0)))
-		scores.append(mini(100, int(float(waste_capacity) / float(people) * 100.0)))
+		scores.append(sewer_coverage)
 	var total_score := 0
 	for score in scores:
 		total_score += score
@@ -5980,8 +6399,10 @@ func _save_city(show_message := true) -> void:
 		"version": SAVE_VERSION,
 		"money": money,
 		"city_finance_state": city_finance_state,
+		"utility_network_state": utility_network_state,
 		"regional_ai_state": regional_ai_state,
 		"battlefield_state": battlefield_controller.save_state() if is_instance_valid(battlefield_controller) else {},
+		"city_defense_state": city_defense_state,
 		"population": population,
 		"player_level": player_level,
 		"player_xp": player_xp,
@@ -5997,6 +6418,12 @@ func _save_city(show_message := true) -> void:
 		"rail_station_waiting": rail_station_waiting,
 		"rail_switch_routes": rail_switch_routes,
 		"rail_fare_revenue": rail_fare_revenue,
+		"rail_freight_revenue": rail_freight_revenue,
+		"rail_freight_deliveries": rail_freight_deliveries,
+		"rail_freight_train_state": rail_freight_train_state,
+		"aviation_operations": aviation_operations.save_state(),
+		"aviation_revenue": aviation_revenue,
+		"aviation_completed_flights": aviation_completed_flights,
 		"ship_navigation": ship_navigation.save_state() if ship_navigation != null else {},
 		"city_industry": industry_simulation.save_state() if industry_simulation != null else {},
 		"owned_plots": owned_plots.keys(),
@@ -6037,9 +6464,24 @@ func _load_city() -> void:
 	rail_station_waiting = parsed.get("rail_station_waiting", {}) if parsed.get("rail_station_waiting", {}) is Dictionary else {}
 	rail_switch_routes = parsed.get("rail_switch_routes", {}) if parsed.get("rail_switch_routes", {}) is Dictionary else {}
 	rail_fare_revenue = maxi(0, int(parsed.get("rail_fare_revenue", 0)))
+	rail_freight_revenue = maxi(0, int(parsed.get("rail_freight_revenue", 0)))
+	rail_freight_deliveries = maxi(0, int(parsed.get("rail_freight_deliveries", 0)))
+	var saved_freight_state: Variant = parsed.get("rail_freight_train_state", {})
+	rail_freight_train_state = saved_freight_state.duplicate(true) if saved_freight_state is Dictionary else {}
 	money = int(parsed.get("money", 25000))
 	var saved_regional_ai: Variant = parsed.get("regional_ai_state", {})
 	regional_ai_state = RegionalCityAI.sanitize_region(saved_regional_ai) if saved_regional_ai is Dictionary and not saved_regional_ai.is_empty() else RegionalCityAI.create_region(money)
+	var saved_aviation_state: Variant = parsed.get("aviation_operations", {})
+	if saved_aviation_state is Dictionary and not saved_aviation_state.is_empty():
+		if not aviation_operations.load_state(saved_aviation_state):
+			push_warning("Saved aviation operations were invalid; airport registrations will be rebuilt from city assets.")
+			aviation_operations = AviationFlightOperations.new()
+	aviation_revenue = maxi(0, int(parsed.get("aviation_revenue", 0)))
+	aviation_completed_flights = maxi(0, int(parsed.get("aviation_completed_flights", 0)))
+	var saved_utility_state: Variant = parsed.get("utility_network_state", {})
+	utility_network_state = UtilityNetworkSimulation.sanitize_state(saved_utility_state)
+	var saved_defense_state: Variant = parsed.get("city_defense_state", {})
+	city_defense_state = CityDefenseSimulation.sanitize_state(saved_defense_state)
 	var saved_finance: Variant = parsed.get("city_finance_state", {})
 	city_finance_state = CityEconomyIntegration.sanitize_state(saved_finance) if saved_finance is Dictionary and not saved_finance.is_empty() else CityEconomyIntegration.create_state(money)
 	# Finance state is authoritative for saves created after central treasury integration.

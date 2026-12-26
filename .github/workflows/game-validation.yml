@@ -47,6 +47,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Enforce 500 MiB 3D model asset budget
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          root = Path("assets")
+          suffixes = {".glb", ".gltf", ".bin"}
+          files = [
+              path
+              for path in root.rglob("*")
+              if path.is_file() and path.suffix.lower() in suffixes
+          ]
+          total = sum(path.stat().st_size for path in files)
+          limit = 500 * 1024 * 1024
+          print(f"3D model files under assets/: {len(files)}")
+          print(f"3D model footprint: {total / (1024 * 1024):.2f} MiB / 500 MiB")
+          for path in sorted(files, key=lambda item: item.stat().st_size, reverse=True)[:10]:
+              print(f"{path.stat().st_size / (1024 * 1024):7.2f} MiB  {path}")
+          if total > limit:
+              raise SystemExit("3D model asset budget exceeded 500 MiB")
+          PY
+
+
       - name: Install Godot 4.4.1
         uses: chickensoft-games/setup-godot@v1
         with:
@@ -58,7 +81,7 @@ jobs:
         run: |
           npm install --global @gltf-transform/cli
           set -e
-          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb; do
+          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb; do
             [ -f "$file" ] || continue
             decoded="${file%.glb}.decoded.glb"
             temp="${file%.glb}.godot-ready.glb"
@@ -156,8 +179,36 @@ jobs:
           fi
           grep -q 'BATTLEFIELD_TESTS: PASS' "$log_file" || { echo "Battlefield regression did not report success."; exit 1; }
 
+      - name: Run battlefield treasury authorization regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_battlefield_controller_authorization.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|BATTLEFIELD AUTH TEST FAILED|BATTLEFIELD_AUTH_TESTS: FAIL' "$log_file"; then
+            echo "Battlefield authorization regression reported a failure."
+            exit 1
+          fi
+          grep -q 'BATTLEFIELD_AUTH_TESTS: PASS' "$log_file" || { echo "Battlefield authorization regression did not report success."; exit 1; }
+
+      - name: Run city defence detection, alerts, interception and save-state regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_city_defense_simulation.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|CITY DEFENCE TEST FAILED|CITY_DEFENCE_TESTS: FAIL' "$log_file"; then
+            echo "City defence regression reported a failure."
+            exit 1
+          fi
+          grep -q 'CITY_DEFENCE_TESTS: PASS' "$log_file" || { echo "City defence regression did not report success."; exit 1; }
+
       - name: Run rail block, signal, switch and station regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_operations.gd
+
+      - name: Run rail freight capacity and treasury settlement rules
+        run: godot --headless --path . --script res://scripts/tests/test_rail_freight_operations.gd
+
+      - name: Run utility capacity, outage and recovery regression tests
+        run: godot --headless --path . --script res://scripts/tests/test_utility_network_simulation.gd
 
       - name: Run continuous rail overpass geometry regression tests
         run: godot --headless --path . --script res://scripts/tests/test_rail_geometry.gd
@@ -194,6 +245,28 @@ jobs:
             exit 1
           fi
           grep -q 'AVIATION_INDUSTRY_TESTS_PASSED' "$log_file" || { echo "Aviation industry regression did not report success."; exit 1; }
+
+      - name: Validate dispatch panel exposes only imported aircraft
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --script res://scripts/tests/test_aviation_dispatch_panel.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:|Compile Error:|Failed to load script|AVIATION_DISPATCH_PANEL_TESTS_FAILED' "$log_file"; then
+            echo "Aviation dispatch panel regression reported a failure."
+            exit 1
+          fi
+          grep -q 'AVIATION_DISPATCH_PANEL_TESTS_PASSED' "$log_file" || { echo "Aviation dispatch panel regression did not report success."; exit 1; }
+
+      - name: Run aviation flight capacity and lifecycle regression tests
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp)"
+          timeout --signal=TERM --kill-after=10s 120s godot --headless --path . --script res://scripts/tests/test_aviation_flight_operations.gd 2>&1 | tee "$log_file"
+          if grep -E 'SCRIPT ERROR:|Assertion failed|ASSERTION FAILED|Parse Error:|Compile Error:|Failed to load script|AVIATION_FLIGHT_OPERATIONS_TESTS_FAILED' "$log_file"; then
+            echo "Aviation flight operations regression reported a failure."
+            exit 1
+          fi
+          grep -q 'AVIATION_FLIGHT_OPERATIONS_TESTS_PASSED' "$log_file" || { echo "Aviation flight operations regression did not report success."; exit 1; }
 
       - name: Run live raw-material and factory production regression tests
         run: |
@@ -263,12 +336,13 @@ jobs:
         run: |
           set -euo pipefail
           godot --version
-          # Asset import is a data-processing task: run the editor headlessly so
-          # it does not depend on X11/Vulkan surface initialization. Visual QA
-          # below still uses Xvfb and the real compatibility renderer.
+          # Use the same real OpenGL Compatibility renderer as visual QA.
+          # --headless selects Godot's dummy renderer; GLTF import hooks that
+          # inspect texture resources can then emit texture_2d_get(null).
+          # Xvfb + llvmpipe supplies a real renderer without a physical GPU.
           log_file="${RUNNER_TEMP}/godot-import.log"
           import_started="$(date +%s)"
-          if timeout --signal=TERM --kill-after=30s 9600s godot --headless --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"; then
+          if timeout --signal=TERM --kill-after=30s 9600s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"; then
             :
           else
             status=$?
@@ -519,18 +593,24 @@ jobs:
             test -s "assets/models/military/vehicles/${model}.glb"
           done
           find assets/buildings/military_post/runtime -type f -printf '%P\\n' | sort > assets/buildings/military_post/EXTRACTION_MANIFEST.txt
-          # Do not mutate a pull-request branch from validation. The extracted
-          # runtime is audited in-place; a bot push would retrigger all checks.
-          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/buildings/military_post/runtime assets/buildings/military_post/EXTRACTION_MANIFEST.txt
-            if ! git diff --cached --quiet; then
-              git commit -m "Extract Military Post model and dependencies"
-              git push origin "HEAD:${branch}"
-            fi
+          # Validation must be read-only for every event type. Keep extracted
+          # assets and the manifest in the job workspace/artifacts; never push
+          # from CI, which can race with developer commits and reject the run.
+          echo "Military Post assets audited in the job workspace; no branch mutation performed."
+
+      - name: Label every catalogue thumbnail with kind and source model
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          montage="/tmp/tiger-city-building-catalogue-thumbnails.png"
+          report="/tmp/tiger-city-building-catalogue-thumbnail-audit-report.json"
+          if [ -s "$montage" ] && [ -s "$report" ]; then
+            python -m pip install --disable-pip-version-check Pillow
+            python scripts/label_building_catalogue_montage.py "$montage" "$report"
+            test -s /tmp/tiger-city-building-catalogue-thumbnails-labelled.png
           else
-            echo "Pull request validation: extracted assets were audited without staging or changing the branch."
+            echo "Catalogue montage/report unavailable; earlier audit step owns the failure."
           fi
 
       - name: Upload visual audit evidence and machine report
@@ -542,6 +622,8 @@ jobs:
             /tmp/tiger-city-visual-audit-*.png
             /tmp/tiger-city-visual-audit-*-report.json
             /tmp/tiger-city-building-catalogue-thumbnails.png
+            /tmp/tiger-city-building-catalogue-thumbnails-labelled.png
+            /tmp/tiger-city-building-catalogue-thumbnail-audit-report.json
             /tmp/tiger-city-building-catalogue-failure-*.png
             /tmp/tiger-city-building-catalogue-thumbnail-audit.log
           if-no-files-found: warn

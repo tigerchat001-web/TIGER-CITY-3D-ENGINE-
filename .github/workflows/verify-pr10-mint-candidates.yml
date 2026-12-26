@@ -1,0 +1,64 @@
+name: Verify PR10 Mint maritime candidates in Godot
+
+on:
+  push:
+    branches:
+      - feature/pr10-production-gap-remediation
+    paths:
+      - .github/workflows/verify-pr10-mint-candidates.yml
+      - scripts/tests/test_mint_maritime_candidates.gd
+      - assets/models/external_candidates/maritime_mint/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr10-mint-godot-candidate-verification
+  cancel-in-progress: false
+
+jobs:
+  godot-import-and-instantiate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout PR10 branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pr10-production-gap-remediation
+
+      - name: Install Godot 4.4.1 and virtual display
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: false
+
+      - name: Install software OpenGL display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+
+      - name: Import project resources with Godot
+        run: |
+          set -euo pipefail
+          godot --version
+          timeout --signal=TERM --kill-after=15s 1800s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee /tmp/mint-godot-import.log
+
+      - name: Load and instantiate every maritime candidate
+        run: |
+          set -euo pipefail
+          log=/tmp/mint-candidate-audit.log
+          timeout --signal=TERM --kill-after=10s 300s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/tests/test_mint_maritime_candidates.gd 2>&1 | tee "$log"
+          grep -q 'MINT_GODOT_IMPORT_AUDIT: PASS candidates=7' "$log"
+          ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|MINT_GODOT_IMPORT_AUDIT: FAIL' "$log"
+
+      - name: Upload Godot import and candidate audit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr10-mint-maritime-godot-audit
+          path: |
+            /tmp/mint-godot-import.log
+            /tmp/mint-candidate-audit.log
+          if-no-files-found: warn
+          retention-days: 14

@@ -58,11 +58,78 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Enforce 500 MiB 3D model asset budget
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          root = Path("assets")
+          suffixes = {".glb", ".gltf", ".bin"}
+          files = [
+              path
+              for path in root.rglob("*")
+              if path.is_file() and path.suffix.lower() in suffixes
+          ]
+          total = sum(path.stat().st_size for path in files)
+          limit = 500 * 1024 * 1024
+          print(f"3D model files under assets/: {len(files)}")
+          print(f"3D model footprint: {total / (1024 * 1024):.2f} MiB / 500 MiB")
+          for path in sorted(files, key=lambda item: item.stat().st_size, reverse=True)[:10]:
+              print(f"{path.stat().st_size / (1024 * 1024):7.2f} MiB  {path}")
+          if total > limit:
+              raise SystemExit("3D model asset budget exceeded 500 MiB")
+          PY
+
+      - name: Validate dedicated GLB catalogue assignments
+        run: |
+          python - <<'PY'
+          import hashlib
+          import re
+          import struct
+          from pathlib import Path
+
+          registry = Path("scripts/asset_assignment_registry.gd").read_text(encoding="utf-8")
+          seen = {}
+          checked = 0
+          errors = []
+          pattern = re.compile(r'^\s*"([^"]+)":\s*\{([^{}]*)\}', re.MULTILINE | re.DOTALL)
+          for match in pattern.finditer(registry):
+              kind, block = match.groups()
+              if '"source_type": "glb"' not in block:
+                  continue
+              source = re.search(r'"source_path":\s*"res://([^"]+)"', block)
+              if not source:
+                  errors.append(f"{kind}: GLB assignment has no res:// source_path")
+                  continue
+              relative = source.group(1)
+              path = Path(relative)
+              if not path.is_file():
+                  errors.append(f"{kind}: missing GLB file {relative}")
+                  continue
+              data = path.read_bytes()
+              if len(data) < 20 or data[:4] != b"glTF":
+                  errors.append(f"{kind}: invalid GLB header {relative}")
+                  continue
+              version, declared_size = struct.unpack_from("<II", data, 4)
+              if version != 2 or declared_size != len(data):
+                  errors.append(f"{kind}: invalid GLB v2 length {relative}")
+                  continue
+              digest = hashlib.sha256(data).hexdigest()
+              if digest in seen:
+                  errors.append(f"{kind}: duplicate GLB content with {seen[digest]} ({relative})")
+              else:
+                  seen[digest] = kind
+              checked += 1
+          print(f"Dedicated GLB catalogue assignments checked: {checked}")
+          if errors:
+              raise SystemExit("\n".join(errors))
+          PY
+
       - name: Normalize compressed glTF assets for Godot
         run: |
           npm install --global @gltf-transform/cli
           set -e
-          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/maritime/*.glb; do
+          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb; do
             [ -f "$file" ] || continue
             decoded="${file%.glb}.decoded.glb"
             temp="${file%.glb}.godot-ready.glb"

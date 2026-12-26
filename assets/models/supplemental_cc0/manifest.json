@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "note": "Copied byte-for-byte from the pinned sources below. Functional candidates remain NOT_VERIFIED until in-game review.",
+  "assets": [
+    {
+      "kind": "leisure_cinema",
+      "name": "Cinema",
+      "path": "assets/models/supplemental_cc0/cinema_l1_2x2_a.glb",
+      "source_repository": "adrianeyre/city-builder",
+      "source_commit": "3141c8f107e1e74415e1121d2188da8c1fb69aeb",
+      "source_path": "public/explore/models/buildings/cinema_l1_2x2_a.glb",
+      "git_blob_sha": "6e4033f088fbd6af79e96b520034f346b8ab6b3d",
+      "license": "CC0-1.0"
+    },
+    {
+      "kind": "leisure_mountain_resort",
+      "name": "Hotel building candidate",
+      "path": "assets/models/supplemental_cc0/hotel.glb",
+      "source_repository": "AlexZuried/ropium",
+      "source_commit": "d529ca0e628109bf3f575f4d2892569dace7facf",
+      "source_path": "public/assets/models/maps/hotel.glb",
+      "git_blob_sha": "3e53462d0d00e03c80e46a77ef14475131ee3d7f",
+      "license": "CC0-1.0"
+    },
+    {
+      "kind": "transport_bus_depot",
+      "name": "Charlotte Transportation Center",
+      "path": "assets/models/supplemental_cc0/charlotte-transportation-center.glb",
+      "source_repository": "alexwohlbruck/landmarks",
+      "source_commit": "6a3a7f6d422deca54af7e26caf8a2d8adc302404",
+      "source_path": "models/charlotte-transportation-center.glb",
+      "git_blob_sha": "4ebf9cb5bb5ce3379a214faf3b5946abf18f3c84",
+      "license": "CC0-1.0"
+    },
+    {
+      "kind": "transport_tram_depot",
+      "name": "Union Pacific Depot",
+      "path": "assets/models/supplemental_cc0/slc-union-pacific-depot.glb",
+      "source_repository": "alexwohlbruck/landmarks",
+      "source_commit": "6a3a7f6d422deca54af7e26caf8a2d8adc302404",
+      "source_path": "models/slc-union-pacific-depot.glb",
+      "git_blob_sha": "00f94ae36485fc96c9410edd12e89a032a68602d",
+      "license": "CC0-1.0"
+    },
+    {
+      "kind": "transport_logistics",
+      "name": "Brooklyn Army Terminal",
+      "path": "assets/models/supplemental_cc0/nyc-brooklyn-army-terminal.glb",
+      "source_repository": "alexwohlbruck/landmarks",
+      "source_commit": "6a3a7f6d422deca54af7e26caf8a2d8adc302404",
+      "source_path": "models/nyc-brooklyn-army-terminal.glb",
+      "git_blob_sha": "c2a6968aa0d463f825abb0ccf692e6bd943d0b79",
+      "license": "CC0-1.0"
+    },
+    {
+      "kind": "public_ambulance",
+      "name": "Ambulance facility",
+      "path": "assets/models/supplemental_cc0/ambulance_l1_2x2_a.glb",
+      "source_repository": "adrianeyre/city-builder",
+      "source_commit": "3141c8f107e1e74415e1121d2188da8c1fb69aeb",
+      "source_path": "public/explore/models/buildings/ambulance_l1_2x2_a.glb",
+      "git_blob_sha": "fdd643d329ad65c2f047b5f0456dd13db555583f",
+      "license": "CC0-1.0"
+    },
+    {
+      "kind": "public_disaster",
+      "name": "Fire and emergency headquarters",
+      "path": "assets/models/supplemental_cc0/firehq_l1_3x3_a.glb",
+      "source_repository": "adrianeyre/city-builder",
+      "source_commit": "3141c8f107e1e74415e1121d2188da8c1fb69aeb",
+      "source_path": "public/explore/models/buildings/firehq_l1_3x3_a.glb",
+      "git_blob_sha": "dbb6996fee6fd63841b06d78c05b0d51810f0913",
+      "license": "CC0-1.0"
+    },
+    {
+      "kind": "utilities_incinerator",
+      "name": "Waste processing plant",
+      "path": "assets/models/supplemental_cc0/wasteplant_l1_3x3_a.glb",
+      "source_repository": "adrianeyre/city-builder",
+      "source_commit": "3141c8f107e1e74415e1121d2188da8c1fb69aeb",
+      "source_path": "public/explore/models/buildings/wasteplant_l1_3x3_a.glb",
+      "git_blob_sha": "4bbc09df5f989bf9a34b28e4b212367f589fe1b4",
+      "license": "CC0-1.0"
+    }
+  ]
+}

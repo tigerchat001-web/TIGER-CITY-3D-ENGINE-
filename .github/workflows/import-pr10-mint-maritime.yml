@@ -1,0 +1,108 @@
+name: Import PR10 Mint CC0 maritime candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/pr10-production-gap-remediation
+    paths:
+      - .github/workflows/import-pr10-mint-maritime.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pr10-mint-maritime-candidates
+  cancel-in-progress: false
+
+jobs:
+  import-mint-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR10 remediation branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download seven named maritime source candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/models/external_candidates/maritime_mint
+          cd assets/models/external_candidates/maritime_mint
+          declare -A urls=(
+            [oil-tanker-ship.glb]="https://mint.gg/free-3d-models/download/oil-tanker-ship.glb?ref=github-free-3d-models"
+            [cruise-ship.glb]="https://mint.gg/free-3d-models/download/cruise-ship.glb?ref=github-free-3d-models"
+            [passenger-car-ferry.glb]="https://mint.gg/free-3d-models/download/passenger-car-ferry.glb?ref=github-free-3d-models"
+            [bulk-carrier-ship.glb]="https://mint.gg/free-3d-models/download/bulk-carrier-ship.glb?ref=github-free-3d-models"
+            [fishing-trawler.glb]="https://mint.gg/free-3d-models/download/fishing-trawler.glb?ref=github-free-3d-models"
+            [harbor-tugboat.glb]="https://mint.gg/free-3d-models/download/harbor-tugboat.glb?ref=github-free-3d-models"
+            [luxury-motor-yacht.glb]="https://mint.gg/free-3d-models/download/luxury-motor-yacht.glb?ref=github-free-3d-models"
+          )
+          for file in "${!urls[@]}"; do
+            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 180 "${urls[$file]}" -o "$file"
+            test "$(stat -c%s "$file")" -gt 20
+          done
+
+      - name: Validate GLB headers, JSON, meshes, hashes and size
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, struct
+          root=pathlib.Path("assets/models/external_candidates/maritime_mint")
+          files=sorted(root.glob("*.glb"))
+          assert len(files)==7, f"Expected 7 files, got {len(files)}"
+          hashes=set(); total=0
+          for p in files:
+              b=p.read_bytes(); total+=len(b)
+              assert len(b)>=20, f"{p}: too small"
+              magic,version,length=struct.unpack_from("<III",b,0)
+              assert magic==0x46546C67 and version==2 and length==len(b), f"{p}: invalid GLB header"
+              jlen,jtype=struct.unpack_from("<II",b,12)
+              assert jtype==0x4E4F534A and 20+jlen<=len(b), f"{p}: invalid JSON chunk"
+              doc=json.loads(b[20:20+jlen].decode("utf-8").rstrip(" \\t\\r\\n\\0"))
+              assert doc.get("meshes"), f"{p}: no meshes"
+              digest=hashlib.sha256(b).hexdigest()
+              assert digest not in hashes, f"{p}: duplicate content"
+              hashes.add(digest)
+              print(f"{p.name}: bytes={len(b)} sha256={digest} meshes={len(doc['meshes'])}")
+          assert total < 500*1024*1024, f"Candidate batch exceeds 500 MiB: {total}"
+          print(f"TOTAL_BYTES={total}")
+          PY
+
+      - name: Record source and candidate-only status
+        shell: bash
+        run: |
+          cat > assets/model_licenses/MINT-MARITIME-CANDIDATES.md <<'EOF'
+          # Mint maritime candidate provenance
+
+          Candidate files were downloaded from Mint's named CC0 model pages:
+          - https://mint.gg/free-3d-models/oil-tanker-ship
+          - https://mint.gg/free-3d-models/cruise-ship
+          - https://mint.gg/free-3d-models/passenger-car-ferry
+          - https://mint.gg/free-3d-models/bulk-carrier-ship
+          - https://mint.gg/free-3d-models/fishing-trawler
+          - https://mint.gg/free-3d-models/harbor-tugboat
+          - https://mint.gg/free-3d-models/luxury-motor-yacht
+
+          Source library and licence reference:
+          https://github.com/mintdotgg/free-3d-models/tree/eb5fd7e6017228683ab1e2c8499e71567c10c5ed
+          Licence: CC0-1.0, as stated by the pinned source library.
+
+          These are source candidates, not yet approved production assignments.
+          They must pass semantic visual review, Godot import, scale/orientation,
+          runtime placement and thumbnail review before ship_catalog.gd is changed.
+          SHA-256 values and byte sizes are emitted in the workflow log.
+          EOF
+
+      - name: Commit candidates and provenance to PR10 branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models/external_candidates/maritime_mint assets/model_licenses/MINT-MARITIME-CANDIDATES.md
+          git commit -m "Import named CC0 maritime source candidates for PR10"
+          git push origin HEAD:${{ github.ref_name }}
