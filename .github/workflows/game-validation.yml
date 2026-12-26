@@ -81,7 +81,7 @@ jobs:
         run: |
           npm install --global @gltf-transform/cli
           set -e
-          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb; do
+          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/external_candidates/maritime_kenney/*.glb assets/models/external_candidates/maritime_mint/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb; do
             [ -f "$file" ] || continue
             decoded="${file%.glb}.decoded.glb"
             temp="${file%.glb}.godot-ready.glb"
@@ -375,7 +375,14 @@ jobs:
             assets/models/military/buildings/military_barracks.glb \
             assets/models/military/buildings/military_headquarters.glb \
             assets/models/real_city/houses/house_bungalow.glb \
-            assets/models/maritime/cargo_ship.glb; do
+            assets/models/maritime/cargo_ship.glb \
+            assets/models/external_candidates/maritime_kenney/vessel.cargo.glb \
+            assets/models/external_candidates/maritime_kenney/vessel.fishing.glb \
+            assets/models/external_candidates/maritime_kenney/vessel.liner.glb \
+            assets/models/external_candidates/maritime_kenney/vessel.motorboat.glb \
+            assets/models/external_candidates/maritime_kenney/vessel.sailboat.glb \
+            assets/models/external_candidates/maritime_kenney/vessel.tallship.glb \
+            assets/models/external_candidates/maritime_kenney/vessel.tug.glb; do
             [ -f "$file" ] || continue
             test -s "$file.import" || { echo "Missing Godot import metadata: $file.import"; exit 1; }
           done
