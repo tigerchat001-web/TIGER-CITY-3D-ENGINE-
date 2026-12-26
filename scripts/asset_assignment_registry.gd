@@ -137,16 +137,18 @@ const ASSIGNMENTS := {
   "commercial_convention": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/skyscrapers/sky_grid.glb",
+    "source_path": "res://assets/models/catalogue_authored/convention_center.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing GLB has internal sky_grid_body/foliage naming; skyscraper form does not establish a convention-centre function. Retained provisionally pending visual/semantic replacement review."
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
   },
   "commercial_tech": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/skyscrapers/sky_octagon.glb",
+    "source_path": "res://assets/models/catalogue_authored/technology_campus.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing GLB has internal sky_octagon_body/foliage naming; skyscraper form does not establish a technology-campus function. Retained provisionally pending visual/semantic replacement review."
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
   },
   "industrial": {
     "source_type": "glb",
@@ -193,9 +195,10 @@ const ASSIGNMENTS := {
   "industrial_refinery": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/industrial/depot_cladded.glb",
+    "source_path": "res://assets/models/catalogue_authored/refinery_complex.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing GLB has internal depot_cladded_body/foliage naming; depot/shed structure does not establish refinery process-plant function. Retained provisionally pending visual/semantic replacement review."
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
   },
   "industrial_research": {
     "source_type": "glb",
@@ -286,12 +289,10 @@ const ASSIGNMENTS := {
   "leisure_mountain_resort": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/supplemental_cc0/hotel.glb",
-    "license": "CC0-1.0",
-    "license_record": "assets/model_licenses/SUPPLEMENTAL_CC0_ASSETS.md",
-    "source_url": "https://github.com/AlexZuried/ropium/blob/d529ca0e628109bf3f575f4d2892569dace7facf/public/assets/models/maps/hotel.glb",
+    "source_path": "res://assets/models/catalogue_authored/mountain_resort.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "CC0 hotel building candidate for the mountain resort role; mountain-specific identity and placement remain pending visual review."
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
   },
   "school": {
     "source_type": "glb",
@@ -631,6 +632,38 @@ const ASSIGNMENTS := {
     "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
     "reason": "Dedicated multi-part port coast guard GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
+  },
+  "port_fuel_depot": {
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_fuel_depot.glb",
+    "license": "Original project-authored TIGER CITY asset",
+    "verification_status": "NOT_VERIFIED",
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
+  },
+  "port_marina": {
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_marina.glb",
+    "license": "Original project-authored TIGER CITY asset",
+    "verification_status": "NOT_VERIFIED",
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
+  },
+  "port_crane": {
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_container_crane.glb",
+    "license": "Original project-authored TIGER CITY asset",
+    "verification_status": "NOT_VERIFIED",
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
+  },
+  "port_container_yard": {
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/port_container_yard.glb",
+    "license": "Original project-authored TIGER CITY asset",
+    "verification_status": "NOT_VERIFIED",
+    "reason": "Dedicated multi-part candidate model. Godot import, visual semantic fit, scale, placement and runtime evidence are pending; not production-verified."
   }
 }
 

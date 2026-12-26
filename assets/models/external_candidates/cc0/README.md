@@ -30,3 +30,19 @@ The airport GLB is a terminal/site candidate, not proof of a complete airport op
 - `shopping.glb` is sourced from [kayquer/kit-cidade-lowpoly](https://github.com/kayquer/kit-cidade-lowpoly), pinned commit `7936e2e069c0dee5804eff67b023a3f982af415d`, path `models/comercial/shopping.glb` (upstream Git blob `477c8e3ec349abc52261cbc1edf7421740c741cd`). The repository LICENSE declares CC0 1.0 Universal.
 - Assigned provisionally to `mall` to replace an office-tower mismatch. It remains `NOT_VERIFIED` until Godot import, visual fit, scale, placement and runtime evidence pass.
 - The existing CC0 `hotel.glb` and `research_center.glb` candidates are now provisionally mapped to `hotel` and `industrial_research`; both remain `NOT_VERIFIED` pending the same checks.
+
+
+## New authored replacement and port candidates (PR #10)
+
+These compact multi-part GLBs are original project-authored TIGER CITY candidates, not third-party CC0 downloads. All remain CANDIDATE_ONLY / NOT_VERIFIED pending Godot import, rendered inspection, scale/placement and runtime checks:
+
+| Catalogue kind | Model | Intended identity | Status |
+|---|---|---|---|
+| commercial_convention | convention_center.glb | Event hall, wings and entry canopy | NOT_VERIFIED |
+| commercial_tech | technology_campus.glb | Multi-block campus, link bridge and server block | NOT_VERIFIED |
+| industrial_refinery | refinery_complex.glb | Tank farm, process tower, pipe run and stack | NOT_VERIFIED |
+| leisure_mountain_resort | mountain_resort.glb | Lodge, wings, roof and balcony | NOT_VERIFIED |
+| port_fuel_depot | port_fuel_depot.glb | Fuel tanks, pipework and pump | NOT_VERIFIED |
+| port_marina | port_marina.glb | Pier, walkway, office and mooring posts | NOT_VERIFIED |
+| port_crane | port_container_crane.glb | Gantry legs, beam, boom and hook | NOT_VERIFIED |
+| port_container_yard | port_container_yard.glb | Warehouse and stacked cargo containers | NOT_VERIFIED |
