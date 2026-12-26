@@ -24,3 +24,9 @@ The upstream repository's LICENSE file is CC0 1.0 Universal. These are isolated 
 | `airport_terminal.glb` — Airport infrastructure candidate | [kayquer/kit-cidade-lowpoly/models/transporte/aeroporto.glb](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/transporte/aeroporto.glb) | CC0 1.0 ([license](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/LICENSE)) | `a55b0469543b54a5d07d2226778c4b79da810d56` | CANDIDATE_ONLY / NOT_VERIFIED |
 
 The airport GLB is a terminal/site candidate, not proof of a complete airport operations set (runway, taxiways, apron, hangars, aircraft, lighting and navigation). The research-center GLB is a research facility candidate, not proof of a specific industrial laboratory. Review geometry and semantic match before catalogue mapping.
+
+## Additional CC0 shopping-centre candidate
+
+- `shopping.glb` is sourced from [kayquer/kit-cidade-lowpoly](https://github.com/kayquer/kit-cidade-lowpoly), pinned commit `7936e2e069c0dee5804eff67b023a3f982af415d`, path `models/comercial/shopping.glb` (upstream Git blob `477c8e3ec349abc52261cbc1edf7421740c741cd`). The repository LICENSE declares CC0 1.0 Universal.
+- Assigned provisionally to `mall` to replace an office-tower mismatch. It remains `NOT_VERIFIED` until Godot import, visual fit, scale, placement and runtime evidence pass.
+- The existing CC0 `hotel.glb` and `research_center.glb` candidates are now provisionally mapped to `hotel` and `industrial_research`; both remain `NOT_VERIFIED` pending the same checks.

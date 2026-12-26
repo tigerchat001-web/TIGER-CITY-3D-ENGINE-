@@ -103,9 +103,12 @@ const ASSIGNMENTS := {
   "mall": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/commercial/office_ribbon.glb",
+    "source_path": "res://assets/models/external_candidates/cc0/shopping.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/models/external_candidates/cc0/README.md",
+    "source_url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/comercial/shopping.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing GLB has internal office_ribbon_body/foliage naming; not evidence of a mall-specific function. Retained provisionally pending visual/semantic replacement review."
+    "reason": "Dedicated CC0 shopping-centre candidate replaces the visibly mismatched office tower; Godot import, visual fit, scale, placement and runtime evidence remain pending.",
   },
   "commercial_finance": {
     "source_type": "glb",
@@ -117,9 +120,12 @@ const ASSIGNMENTS := {
   "hotel": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/commercial/office_stone.glb",
+    "source_path": "res://assets/models/external_candidates/cc0/hotel.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/models/external_candidates/cc0/README.md",
+    "source_url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/comercial/hotel.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing GLB has internal office_stone_body/foliage naming; not evidence of a hotel-specific function. Retained provisionally pending visual/semantic replacement review."
+    "reason": "Dedicated CC0 hotel candidate replaces the visibly mismatched office tower; Godot import, visual fit, scale, placement and runtime evidence remain pending.",
   },
   "skyscraper": {
     "source_type": "glb",
@@ -194,9 +200,12 @@ const ASSIGNMENTS := {
   "industrial_research": {
     "source_type": "glb",
     "builder": "glb",
-    "source_path": "res://assets/models/real_city/industrial/storage_yard.glb",
+    "source_path": "res://assets/models/external_candidates/cc0/research_center.glb",
+    "license": "CC0-1.0",
+    "license_record": "assets/models/external_candidates/cc0/README.md",
+    "source_url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/publicos/centro_pesquisa.glb",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing GLB has internal storage_yard_body naming and container-yard materials; this does not establish a research facility. Retained provisionally pending visual/semantic replacement review."
+    "reason": "Dedicated CC0 research-centre candidate replaces the visibly mismatched storage yard; industrial-laboratory suitability, Godot import, scale, placement and runtime evidence remain pending.",
   },
   "park": {
     "source_type": "glb",
