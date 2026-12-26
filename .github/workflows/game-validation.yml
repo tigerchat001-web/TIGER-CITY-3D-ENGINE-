@@ -598,6 +598,12 @@ jobs:
           # from CI, which can race with developer commits and reject the run.
           echo "Military Post assets audited in the job workspace; no branch mutation performed."
 
+      - name: Label every catalogue thumbnail with kind and source model
+        if: always()
+        run: python scripts/label_building_catalogue_montage.py \
+          /tmp/tiger-city-building-catalogue-thumbnails.png \
+          /tmp/tiger-city-building-catalogue-thumbnail-audit-report.json
+
       - name: Upload visual audit evidence and machine report
         uses: actions/upload-artifact@v4
         if: always()
