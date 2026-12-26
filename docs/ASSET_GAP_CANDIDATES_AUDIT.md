@@ -97,3 +97,11 @@ Do not set any candidate to VERIFIED or mark PR #10 ready to merge until:
 - Android build and relevant gameplay checks pass on the final commit.
 
 **Current conclusion:** this audit found seven actual missing ship model files and identified source candidates for all seven; it also recorded five remaining known building visual-review gaps and candidates for four of them (botanical garden only has partial greenhouse candidates). It did not claim those candidates have been downloaded or verified. The PR remains draft and unmerged.
+
+
+### Additional port-side partial candidates found in the same CC0 catalogue
+
+- [Seafood Shack Restaurant](https://mint.gg/free-3d-models/seafood-shack-restaurant) — possible small fish-market frontage candidate only; it is listed as a restaurant, not a wholesale fish market or cold store. [GLB](https://mint.gg/free-3d-models/download/seafood-shack-restaurant.glb?ref=github-free-3d-models).
+- [Fishing Harbor Diorama](https://mint.gg/free-3d-models/fishing-harbor-diorama) — possible scene/set-dressing candidate for a fishing harbour, not a standalone fish-market building. [GLB](https://mint.gg/free-3d-models/download/fishing-harbor-diorama.glb?ref=github-free-3d-models).
+
+No exact CC0 catalogue match was found in the scanned Mint building/boat/construction categories for a port customs house or marine fuel-depot building. The existing project-authored `port_customs` and `port_fuel_depot` remain candidates but are not verified; otherwise author dedicated detailed models or continue source research. Do not relabel a generic office, warehouse or ship as either facility.
