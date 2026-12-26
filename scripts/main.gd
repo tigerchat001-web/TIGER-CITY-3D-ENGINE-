@@ -1765,14 +1765,14 @@ func _add_catalog_tool(parent: Control, entry: Dictionary) -> void:
 	var thumb_frame := SubViewportContainer.new()
 	thumb_frame.name = "BuildingThumbnail"
 	thumb_frame.custom_minimum_size = Vector2(112, 96)
-	# Keep the viewport at its authored 112x96 render size instead of stretching
-	# to the wider grid cell (which produced 147x96 textures in CI).
+	# Render catalogue evidence at 320x240 for clear model identity review;
+	# the UI container scales this down to its compact in-game tile size.
 	thumb_frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	thumb_frame.stretch = true
 	card.add_child(thumb_frame)
 	var thumb_view := SubViewport.new()
 	thumb_view.name = "BuildingThumbnailViewport"
-	thumb_view.size = Vector2i(112, 96)
+	thumb_view.size = Vector2i(320, 240)
 	thumb_view.transparent_bg = false
 	# Each thumbnail owns a model-only world; inheriting the live city World3D
 	# placed unrelated buildings behind the catalogue model.
