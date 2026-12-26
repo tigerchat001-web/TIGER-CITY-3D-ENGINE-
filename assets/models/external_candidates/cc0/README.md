@@ -13,3 +13,14 @@ All five source repositories publish the model files under CC0 1.0. Upstream sou
 | `factory-smokestack.glb` | [mintdotgg/free-low-poly-models/glb/factory-smokestack.glb](https://github.com/mintdotgg/free-low-poly-models/blob/main/glb/factory-smokestack.glb) | CC0 1.0 ([license](https://github.com/mintdotgg/free-low-poly-models/blob/main/LICENSE)) | `95373424fc3bd058038e5cfeaedf5dfb17be76f0` | CANDIDATE_ONLY / NOT_VERIFIED |
 
 No existing catalogue assignment was changed. No source asset was overwritten. These files are kept in a separate intake folder pending review.
+## Additional candidates from kit-cidade-lowpoly
+
+The upstream repository's LICENSE file is CC0 1.0 Universal. These are isolated intake candidates, not production assignments.
+
+| Candidate | Upstream path | License | Source blob SHA | Status |
+|---|---|---|---|---|
+| `hotel.glb` — Hotel candidate | [kayquer/kit-cidade-lowpoly/models/comercial/hotel.glb](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/comercial/hotel.glb) | CC0 1.0 ([license](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/LICENSE)) | `bae89f4bf9a00cb32e96c001808ce1c9f438c7ad` | CANDIDATE_ONLY / NOT_VERIFIED |
+| `research_center.glb` — Research laboratory/center candidate | [kayquer/kit-cidade-lowpoly/models/publicos/centro_pesquisa.glb](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/publicos/centro_pesquisa.glb) | CC0 1.0 ([license](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/LICENSE)) | `55ce8c14551ccde749e84b4f343c7f07a70b9bca` | CANDIDATE_ONLY / NOT_VERIFIED |
+| `airport_terminal.glb` — Airport infrastructure candidate | [kayquer/kit-cidade-lowpoly/models/transporte/aeroporto.glb](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/transporte/aeroporto.glb) | CC0 1.0 ([license](https://github.com/kayquer/kit-cidade-lowpoly/blob/main/LICENSE)) | `a55b0469543b54a5d07d2226778c4b79da810d56` | CANDIDATE_ONLY / NOT_VERIFIED |
+
+The airport GLB is a terminal/site candidate, not proof of a complete airport operations set (runway, taxiways, apron, hangars, aircraft, lighting and navigation). The research-center GLB is a research facility candidate, not proof of a specific industrial laboratory. Review geometry and semantic match before catalogue mapping.
