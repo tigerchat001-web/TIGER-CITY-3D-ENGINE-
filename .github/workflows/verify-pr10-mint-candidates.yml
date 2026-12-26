@@ -52,7 +52,14 @@ jobs:
           grep -q 'MINT_GODOT_IMPORT_AUDIT: PASS candidates=7' "$log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script|MINT_GODOT_IMPORT_AUDIT: FAIL' "$log"
 
-      - name: Upload Godot import and candidate audit logs
+      - name: Render visual previews for every maritime candidate
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 300s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/tests/render_mint_maritime_previews.gd 2>&1 | tee /tmp/mint-preview-audit.log
+          grep -q 'MINT_GODOT_PREVIEW_AUDIT: PASS candidates=7' /tmp/mint-preview-audit.log
+          test "$(find artifacts/mint-maritime-previews -maxdepth 1 -name '*.png' | wc -l)" -eq 7
+
+      - name: Upload Godot import, audit logs and visual previews
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -60,5 +67,7 @@ jobs:
           path: |
             /tmp/mint-godot-import.log
             /tmp/mint-candidate-audit.log
+            /tmp/mint-preview-audit.log
+            artifacts/mint-maritime-previews/*.png
           if-no-files-found: warn
           retention-days: 14
