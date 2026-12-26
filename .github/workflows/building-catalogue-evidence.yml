@@ -30,7 +30,7 @@ permissions:
 jobs:
   catalogue-evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - name: Checkout PR source
         uses: actions/checkout@v4
@@ -46,6 +46,20 @@ jobs:
 
       - name: Install montage labelling dependency
         run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Normalize compressed GLB files for Godot 4.4.1
+        run: |
+          npm install --global @gltf-transform/cli
+          set -euo pipefail
+          for pattern in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb; do
+            [ -f "$pattern" ] || continue
+            decoded="${pattern%.glb}.decoded.glb"
+            normalized="${pattern%.glb}.godot-ready.glb"
+            gltf-transform copy "$pattern" "$decoded"
+            gltf-transform dequantize "$decoded" "$normalized"
+            mv "$normalized" "$pattern"
+            rm -f "$decoded"
+          done
 
       - name: Import all project resources
         run: godot --headless --editor --path . --quit
