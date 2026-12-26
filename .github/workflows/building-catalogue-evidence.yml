@@ -1,0 +1,80 @@
+name: Building catalogue 80 visual and placement evidence
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - feature/tigress-mission-director
+    paths:
+      - 'scripts/building_catalog.gd'
+      - 'scripts/asset_assignment_registry.gd'
+      - 'scripts/main.gd'
+      - 'assets/models/**'
+      - 'scripts/building_catalog_thumbnail_audit.gd'
+      - 'scripts/tests/test_building_catalog.gd'
+      - 'scripts/label_building_catalogue_montage.py'
+      - '.github/workflows/building-catalogue-evidence.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout PR source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Install Godot 4.4.1
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: false
+
+      - name: Install montage labelling dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Import all project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Render all 80 catalogue previews and source identity report
+        id: render
+        continue-on-error: true
+        run: |
+          set +e
+          godot --headless --path . --script res://scripts/building_catalog_thumbnail_audit.gd 2>&1 | tee /tmp/building-catalogue-render.log
+          status=${PIPESTATUS[0]}
+          echo "GODOT_THUMBNAIL_AUDIT_EXIT=${status}" | tee -a "$GITHUB_STEP_SUMMARY"
+          test -s /tmp/tiger-city-building-catalogue-thumbnails.png
+          test -s /tmp/tiger-city-building-catalogue-thumbnail-audit-report.json
+
+      - name: Add catalogue kind and model filename labels
+        if: always()
+        run: |
+          python scripts/label_building_catalogue_montage.py \
+            /tmp/tiger-city-building-catalogue-thumbnails.png \
+            /tmp/tiger-city-building-catalogue-thumbnail-audit-report.json
+
+      - name: Validate all catalogue assignments and actual world placement
+        run: |
+          set -euo pipefail
+          log_file=/tmp/building-catalogue-placement.log
+          godot --headless --path . --script res://scripts/tests/test_building_catalog.gd 2>&1 | tee "$log_file"
+          grep -q 'BUILDING CATALOG AND FLAT TERRAIN TESTS PASSED' "$log_file"
+
+      - name: Upload 80-building visual and runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiger-city-building-catalogue-80-evidence
+          if-no-files-found: warn
+          path: |
+            /tmp/tiger-city-building-catalogue-thumbnails-labelled.png
+            /tmp/tiger-city-building-catalogue-thumbnails.png
+            /tmp/tiger-city-building-catalogue-thumbnail-audit-report.json
+            /tmp/building-catalogue-render.log
+            /tmp/building-catalogue-placement.log
