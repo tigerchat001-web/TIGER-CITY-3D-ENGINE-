@@ -10,13 +10,13 @@ const CANDIDATES := [
 	{"name": "Luxury motor yacht", "slug": "luxury-motor-yacht", "path": "res://assets/models/external_candidates/maritime_mint/luxury-motor-yacht.glb"}
 ]
 
-const OUTPUT_DIR := "res://artifacts/mint-maritime-previews"
+const OUTPUT_DIR := "artifacts/mint-maritime-previews"
 
 func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	var absolute_dir := ProjectSettings.globalize_path(OUTPUT_DIR)
+	var absolute_dir := ProjectSettings.globalize_path("res://").path_join(OUTPUT_DIR)
 	var mkdir_error := DirAccess.make_dir_recursive_absolute(absolute_dir)
 	if mkdir_error != OK and mkdir_error != ERR_ALREADY_EXISTS:
 		push_error("Cannot create preview output directory: %s" % mkdir_error)
@@ -90,7 +90,7 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 
 		var screenshot := viewport.get_texture().get_image()
-		var output_path := "%s/%s.png" % [OUTPUT_DIR, candidate.slug]
+		var output_path := absolute_dir.path_join("%s.png" % candidate.slug)
 		var save_error := screenshot.save_png(output_path)
 		if save_error != OK or screenshot.is_empty():
 			failures.append("%s: screenshot save failed (%s)" % [candidate.name, save_error])
