@@ -2,6 +2,11 @@ name: Import PR10 Mint CC0 maritime candidates
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/pr10-production-gap-remediation
+    paths:
+      - .github/workflows/import-pr10-mint-maritime.yml
 
 permissions:
   contents: write
