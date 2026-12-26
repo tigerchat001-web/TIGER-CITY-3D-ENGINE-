@@ -1,0 +1,114 @@
+name: Import PR10 checksum-verified CC0 maritime candidates
+on:
+  push:
+    branches:
+      - feature/pr10-production-gap-remediation
+    paths:
+      - ".github/workflows/import-pr10-maritime-candidates.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pr10-maritime-candidate-import
+  cancel-in-progress: false
+jobs:
+  import-maritime-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR10 remediation branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pr10-production-gap-remediation
+          persist-credentials: true
+      - name: Download pinned CC0 watercraft and verify SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/OxyHQ/GoWay/4092a33b9ee3275d0e4823a4530152dc74310bbc/packages/frontend/public/models/library"
+          DEST="assets/models/external_candidates/maritime_kenney"
+          mkdir -p "$DEST" assets/model_licenses
+          fetch_model() {
+            local file="$1" expected="$2"
+            curl --fail --location --silent --show-error --retry 3 --retry-all-errors "$BASE/$file" -o "$DEST/$file"
+            echo "$expected  $DEST/$file" | sha256sum --check -
+          }
+          fetch_model vessel.cargo.glb f6a297c5c90c60cdc23a0e3bea7d0d7164891ecbdbebaf1503df44f2a5851c72
+          fetch_model vessel.liner.glb 45d1a0d2055bf16cc5064b7024f622d99c4ec3c36b8c8524974d43b4f3fef672
+          fetch_model vessel.tug.glb 70f567dc6d2c19cde859040c1ba4e6e0f075c73cc4b3fefa9005767d4d35376a
+          fetch_model vessel.fishing.glb 2bbb5fa24ee68f2a64d08b049b080526a5a8c17421fb6ee9543dc74c648d19e2
+          fetch_model vessel.sailboat.glb c22e6f9e003886d472df8ce7e3ef4322bc627f9831cf5ee1b6cae1ae8692a19a
+          fetch_model vessel.motorboat.glb c005ce0402150710b9dc1c56da4163f546ba7ff77b64f77cea7a670a102f1747
+          fetch_model vessel.tallship.glb 249d09dd27048cc86a8db73f9a13608f16681b0c37abedd3ea62c8a46aae81bf
+      - name: Validate GLB structure, uniqueness and repository size budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, pathlib, struct
+          root = pathlib.Path("assets/models/external_candidates/maritime_kenney")
+          files = sorted(root.glob("*.glb"))
+          assert len(files) == 7, f"Expected 7 candidates, found {len(files)}"
+          hashes = {}
+          total = 0
+          for path in files:
+              data = path.read_bytes()
+              assert len(data) >= 20, f"{path}: truncated GLB"
+              magic, version, declared = struct.unpack_from("<III", data, 0)
+              assert magic == 0x46546C67 and version == 2, f"{path}: invalid GLB v2 header"
+              assert declared == len(data), f"{path}: header size mismatch"
+              chunk_len, chunk_type = struct.unpack_from("<II", data, 12)
+              assert chunk_type == 0x4E4F534A and 20 + chunk_len <= len(data), f"{path}: missing JSON chunk"
+              doc = json.loads(data[20:20+chunk_len].decode("utf-8").rstrip(" \\0"))
+              assert doc.get("asset", {}).get("version") == "2.0", f"{path}: not glTF 2.0"
+              assert doc.get("meshes"), f"{path}: no mesh data"
+              digest = hashlib.sha256(data).hexdigest()
+              assert digest not in hashes, f"Duplicate GLB content: {path} and {hashes.get(digest)}"
+              hashes[digest] = path.name
+              total += len(data)
+              print(f"VALID {path.name} bytes={len(data)} sha256={digest} meshes={len(doc['meshes'])}")
+          assert total < 500 * 1024 * 1024, f"Candidate set exceeds 500 MiB: {total}"
+          print(f"TOTAL_CANDIDATES={len(files)} TOTAL_BYTES={total}")
+          PY
+      - name: Record source, licence and verification limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > assets/model_licenses/MARITIME-KENNEY-CANDIDATES.md <<'EOF'
+          # Maritime candidate asset provenance
+
+          These seven GLBs are copied unchanged from the GoWay model library at pinned commit
+          4092a33b9ee3275d0e4823a4530152dc74310bbc. Its source manifest identifies them as
+          Kenney Watercraft Kit 2.1, CC0-1.0.
+
+          | Candidate file | Original asset | SHA-256 |
+          |---|---|---|
+          | vessel.cargo.glb | ship-cargo-a.glb | f6a297c5c90c60cdc23a0e3bea7d0d7164891ecbdbebaf1503df44f2a5851c72 |
+          | vessel.liner.glb | ship-ocean-liner-small.glb | 45d1a0d2055bf16cc5064b7024f622d99c4ec3c36b8c8524974d43b4f3fef672 |
+          | vessel.tug.glb | boat-tug-a.glb | 70f567dc6d2c19cde859040c1ba4e6e0f075c73cc4b3fefa9005767d4d35376a |
+          | vessel.fishing.glb | boat-fishing-small.glb | 2bbb5fa24ee68f2a64d08b049b080526a5a8c17421fb6ee9543dc74c648d19e2 |
+          | vessel.sailboat.glb | boat-sail-a.glb | c22e6f9e003886d472df8ce7e3ef4322bc627f9831cf5ee1b6cae1ae8692a19a |
+          | vessel.motorboat.glb | boat-speed-a.glb | c005ce0402150710b9dc1c56da4163f546ba7ff77b64f77cea7a670a102f1747 |
+          | vessel.tallship.glb | ship-small.glb | 249d09dd27048cc86a8db73f9a13608f16681b0c37abedd3ea62c8a46aae81bf |
+
+          Source library: https://github.com/OxyHQ/GoWay/tree/4092a33b9ee3275d0e4823a4530152dc74310bbc/packages/frontend/public/models/library
+          Original pack: https://kenney.nl/assets/watercraft-kit
+          Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+          Status: downloaded candidates only. These files are intentionally kept outside the
+          production ship catalogue until visual identity, scale/orientation, Godot import and
+          runtime placement are reviewed. They are not claimed to be oil tankers, cruise ships,
+          passenger ferries, bulk carriers or luxury yachts.
+          EOF
+      - name: Commit candidate models and provenance to PR10 branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models/external_candidates/maritime_kenney assets/model_licenses/MARITIME-KENNEY-CANDIDATES.md
+          if git diff --cached --quiet; then
+            echo "No new maritime candidate files to commit."
+          else
+            git commit -m "Import checksum-verified CC0 maritime candidates for PR10"
+            git push origin HEAD:feature/pr10-production-gap-remediation
+          fi
