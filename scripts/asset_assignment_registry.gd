@@ -227,11 +227,12 @@ const ASSIGNMENTS := {
     "reason": "Dedicated CC0 landmark model candidate (United States Botanic Garden, Washington DC); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "park_fountain": {
-    "source_type": "scene",
-    "builder": "scene",
-    "source_path": "res://assets/scenes/park_fountain.tscn",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/production_gap/park_fountain.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing placement scene wrapper; procedural geometry until semantic GLB assignment is verified."
+    "reason": "Dedicated multi-part fountain GLB authored for TIGER CITY; semantic visual review and runtime evidence remain required."
   },
   "stadium": {
     "source_type": "glb",
@@ -284,12 +285,12 @@ const ASSIGNMENTS := {
     "reason": "CC0 hotel building candidate for the mountain resort role; mountain-specific identity and placement remain pending visual review."
   },
   "school": {
-    "source_type": "scene",
-    "builder": "scene",
-    "source_path": "res://assets/scenes/school.tscn",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/production_gap/school.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve the current placed scene visual until the candidate GLB is semantically inspected and approved.",
-    "candidate_model_path": "res://assets/models/real_city/civic/school.glb"
+    "reason": "Dedicated multi-part school GLB authored for TIGER CITY; semantic visual review and runtime evidence remain required."
   },
   "education_secondary": {
     "source_type": "glb",
@@ -406,12 +407,12 @@ const ASSIGNMENTS := {
     "reason": "CC0 freight terminal building candidate for the intermodal logistics hub role; in-game freight layout remains pending visual review."
   },
   "hospital": {
-    "source_type": "scene",
-    "builder": "scene",
-    "source_path": "res://assets/scenes/hospital.tscn",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/production_gap/hospital.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve the current placed scene visual until the candidate GLB is semantically inspected and approved.",
-    "candidate_model_path": "res://assets/models/real_city/civic/hospital.glb"
+    "reason": "Dedicated multi-part hospital GLB authored for TIGER CITY; semantic visual review and runtime evidence remain required."
   },
   "clinic": {
     "source_type": "glb",
@@ -429,12 +430,12 @@ const ASSIGNMENTS := {
     "reason": "Connected as the canonical police-station model: upstream civic source and MIT provenance are documented in assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md. Runtime catalogue/placement appearance remains pending visual verification."
   },
   "fire_station": {
-    "source_type": "scene",
-    "builder": "scene",
-    "source_path": "res://assets/scenes/fire_station.tscn",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/production_gap/fire_station.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve the current placed scene visual until the candidate GLB is semantically inspected and approved.",
-    "candidate_model_path": "res://assets/models/real_city/civic/fire_station.glb"
+    "reason": "Dedicated multi-part fire GLB authored for TIGER CITY; semantic visual review and runtime evidence remain required."
   },
   "public_ambulance": {
     "source_type": "glb",
@@ -497,11 +498,12 @@ const ASSIGNMENTS := {
     "reason": "Dedicated CC0 city-kit model candidate (Solar power plant); Godot import, scene load, visual match and catalogue placement remain pending verification."
   },
   "wind_turbine": {
-    "source_type": "scene",
-    "builder": "scene",
-    "source_path": "res://assets/scenes/wind_turbine.tscn",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/production_gap/wind_turbine.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing placement scene wrapper; procedural geometry until semantic GLB assignment is verified."
+    "reason": "Dedicated multi-part turbine GLB authored for TIGER CITY; semantic visual review and runtime evidence remain required."
   },
   "water": {
     "source_type": "glb",
@@ -512,19 +514,20 @@ const ASSIGNMENTS := {
     "reason": "Dedicated multi-part water GLB authored for this catalogue entry; Godot import, scene load, visual fit, placement and save/load evidence remain required."
   },
   "water_tower": {
-    "source_type": "scene",
-    "builder": "scene",
-    "source_path": "res://assets/scenes/water_tower.tscn",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/production_gap/water_tower.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Existing placement scene wrapper; procedural geometry until semantic GLB assignment is verified."
+    "reason": "Dedicated multi-part tower GLB authored for TIGER CITY; semantic visual review and runtime evidence remain required."
   },
   "sewage_plant": {
-    "source_type": "scene",
-    "builder": "scene",
-    "source_path": "res://assets/scenes/sewage_plant.tscn",
+    "source_type": "glb",
+    "builder": "glb",
+    "source_path": "res://assets/models/catalogue_authored/production_gap/sewage_plant.glb",
+    "license": "Original project-authored TIGER CITY asset",
     "verification_status": "NOT_VERIFIED",
-    "reason": "Preserve the current placed scene visual until the candidate GLB is semantically inspected and approved.",
-    "candidate_model_path": "res://assets/models/real_city/civic/sewage_plant.glb"
+    "reason": "Dedicated multi-part sewage GLB authored for TIGER CITY; semantic visual review and runtime evidence remain required."
   },
   "waste": {
     "source_type": "glb",
