@@ -2,6 +2,15 @@ name: Building catalogue 80 visual and placement evidence
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/pr10-production-gap-remediation
+    paths:
+      - '.github/workflows/building-catalogue-evidence.yml'
+      - 'scripts/building_catalog_thumbnail_audit.gd'
+      - 'scripts/tests/test_building_catalog.gd'
+      - 'scripts/asset_assignment_registry.gd'
+      - 'assets/models/**'
   pull_request:
     branches:
       - feature/tigress-mission-director
