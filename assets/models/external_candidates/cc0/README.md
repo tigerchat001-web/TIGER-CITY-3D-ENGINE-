@@ -46,3 +46,17 @@ These compact multi-part GLBs are original project-authored TIGER CITY candidate
 | port_marina | port_marina.glb | Pier, walkway, office and mooring posts | NOT_VERIFIED |
 | port_crane | port_container_crane.glb | Gantry legs, beam, boom and hook | NOT_VERIFIED |
 | port_container_yard | port_container_yard.glb | Warehouse and stacked cargo containers | NOT_VERIFIED |
+
+
+## Additional CC0 aircraft intake — 2026-12-26
+
+Four aircraft GLBs were copied unchanged from pinned commit `b125f785475b4f3acb85c01d11d1595c95335a36` of [chencheng666/great-powers-rts](https://github.com/chencheng666/great-powers-rts/tree/b125f785475b4f3acb85c01d11d1595c95335a36). Its third-party asset ledger identifies the original asset as Captain_Ahab_62's [Fighter Jets](https://opengameart.org/content/fighter-jets), licensed CC0 1.0 Universal. The original ZIP SHA256 recorded upstream is `d445e1fcd68e9771df5c646ccd737c2bd259f1f9c1cd584dc4a36a2e6ad42a67`.
+
+| Candidate file | Intended identity | Upstream Git blob SHA | Status |
+|---|---|---|---|
+| `aircraft_bomber.glb` | F-111-derived bomber candidate | `e335ed3111fed196c6a584b0f3f39acc0a6a5a8f` | CANDIDATE_ONLY / NOT_VERIFIED |
+| `aircraft_ew_plane.glb` | EA-6B-derived electronic-warfare aircraft candidate | `c39478241885cc68319acff6b512b9a2a9d7b821` | CANDIDATE_ONLY / NOT_VERIFIED |
+| `aircraft_carrier_fighter.glb` | F-14-derived carrier fighter candidate | `c128fb5440082088095dcd1a40c615fb17ccf4ef` | CANDIDATE_ONLY / NOT_VERIFIED |
+| `aircraft_carrier_strike.glb` | A-6E-derived carrier strike aircraft candidate | `2e626fdf2f49f36c9bc0912b792f2ec4560a1114` | CANDIDATE_ONLY / NOT_VERIFIED |
+
+These are unassigned candidates. No aircraft registry or catalogue mapping changed. Godot import, semantic visual review, scale/orientation, unique thumbnails and runtime placement are still required before assignment or verification.
