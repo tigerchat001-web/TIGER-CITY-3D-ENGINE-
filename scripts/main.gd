@@ -1719,7 +1719,9 @@ func _build_catalogue_thumbnail_model(root: Node3D, kind: String) -> bool:
 	if kind.begins_with("port_"):
 		# Port thumbnails must use the same GLB-first path as live placement,
 		# then layer role-specific maritime equipment over that exact source.
-		return _build_progression_building(root, kind, 1, true)
+		# Maritime thumbnails must show only the actual facility and equipment.
+		# The hue-coded rooftop identity marker rendered as a magenta pillar.
+		return _build_progression_building(root, kind, 1, false)
 	if source_type == "legacy_builder":
 		return false
 	if source_type == "glb":

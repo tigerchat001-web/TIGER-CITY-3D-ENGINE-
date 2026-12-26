@@ -22,6 +22,7 @@ func _initialize() -> void:
 	_test_category_coverage()
 	_test_maritime_catalogues()
 	_test_maritime_building_geometry()
+	_test_maritime_thumbnails_have_no_identity_marker()
 	_test_flat_terrain_across_world()
 	if _failures == 0:
 		print("BUILDING CATALOG AND FLAT TERRAIN TESTS PASSED")
@@ -492,4 +493,22 @@ func _test_flat_terrain_across_world() -> void:
 			_expect(is_zero_approx(world._terrain_slope(Vector3(x, 0.0, z))),
 				"Flat terrain must have zero grade at (%s, %s)" % [x, z])
 	_expect(world.LAND_LIMIT == 200.0, "Buildable land boundary must remain inside the expanded flat world")
+	world.free()
+
+
+func _test_maritime_thumbnails_have_no_identity_marker() -> void:
+	var world := MainScene.new()
+	for entry in BuildingCatalog.entries_for_category("Maritime"):
+		var kind := str(entry.get("kind", ""))
+		if kind == "harbor":
+			continue
+		var preview := Node3D.new()
+		var built := world._build_catalogue_thumbnail_model(preview, kind)
+		_expect(built, "Maritime thumbnail must build from its assigned source: " + kind)
+		_expect(preview.find_child("CatalogueIdentity_" + kind, true, false) == null,
+			"Maritime thumbnail must not contain the synthetic colour identity marker: " + kind)
+		var assignment := AssetAssignmentRegistry.get_assignment(kind)
+		_expect(_find_asset_source(preview) == str(assignment.get("source_path", "")),
+			"Maritime thumbnail must retain its exact assigned GLB source: " + kind)
+		preview.free()
 	world.free()
