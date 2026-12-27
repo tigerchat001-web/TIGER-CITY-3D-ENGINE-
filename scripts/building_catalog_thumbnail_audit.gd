@@ -231,7 +231,7 @@ func _capture_catalogue_thumbnails() -> void:
 	var report_file := FileAccess.open(batch_report_path, FileAccess.WRITE)
 	if report_file == null:
 		await _cleanup(ui_root, preview_builder)
-		 _fail("Could not write asset identity report: " + batch_report_path)
+		_fail("Could not write asset identity report: " + batch_report_path)
 		return
 	report_file.store_string(JSON.stringify(report, "\t"))
 	report_file.close()
