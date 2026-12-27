@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/verify-pr10-semantic-building-candidates.yml'
       - 'scripts/tests/render_semantic_building_candidate_previews.gd'
+      - 'scripts/building_catalog_thumbnail_audit.gd'
       - 'assets/models/external_candidates/semantic_buildings_mint/**'
 
 permissions:
