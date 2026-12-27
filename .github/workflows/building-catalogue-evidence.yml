@@ -64,16 +64,19 @@ jobs:
       - name: Import all project resources
         run: godot --headless --editor --path . --quit
 
-      - name: Render all 80 catalogue previews and source identity report
-        id: render
-        continue-on-error: true
+      - name: Render catalogue previews in resumable batches of eight
         run: |
-          set +e
-          godot --headless --path . --script res://scripts/building_catalog_thumbnail_audit.gd 2>&1 | tee /tmp/building-catalogue-render.log
-          status=${PIPESTATUS[0]}
-          echo "GODOT_THUMBNAIL_AUDIT_EXIT=${status}" | tee -a "$GITHUB_STEP_SUMMARY"
-          test -s /tmp/tiger-city-building-catalogue-thumbnails.png
-          test -s /tmp/tiger-city-building-catalogue-thumbnail-audit-report.json
+          set -euo pipefail
+          : > /tmp/building-catalogue-render.log
+          for batch in $(seq 0 9); do
+            echo "=== BUILDING CATALOGUE BATCH ${batch}/9 ===" | tee -a /tmp/building-catalogue-render.log
+            godot --headless --path . --script res://scripts/building_catalog_thumbnail_audit.gd -- --batch-index=${batch} 2>&1 | tee -a /tmp/building-catalogue-render.log
+            test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").png"
+            test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").json"
+          done
+
+      - name: Assemble completed batch checkpoints into the 80-building report
+        run: python scripts/assemble_building_catalogue_batches.py
 
       - name: Add catalogue kind and model filename labels
         if: always()
