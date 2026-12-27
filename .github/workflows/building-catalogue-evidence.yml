@@ -22,6 +22,7 @@ on:
       - 'scripts/building_catalog_thumbnail_audit.gd'
       - 'scripts/tests/test_building_catalog.gd'
       - 'scripts/label_building_catalogue_montage.py'
+      - 'scripts/assemble_building_catalogue_batches.py'
       - '.github/workflows/building-catalogue-evidence.yml'
 
 permissions:
@@ -70,7 +71,7 @@ jobs:
           : > /tmp/building-catalogue-render.log
           for batch in $(seq 0 9); do
             echo "=== BUILDING CATALOGUE BATCH ${batch}/9 ===" | tee -a /tmp/building-catalogue-render.log
-            godot --headless --path . --script res://scripts/building_catalog_thumbnail_audit.gd -- --batch-index=${batch} 2>&1 | tee -a /tmp/building-catalogue-render.log
+            timeout --signal=TERM --kill-after=15s 480s godot --headless --path . --script res://scripts/building_catalog_thumbnail_audit.gd -- --batch-index=${batch} 2>&1 | tee -a /tmp/building-catalogue-render.log
             test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").png"
             test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").json"
           done
