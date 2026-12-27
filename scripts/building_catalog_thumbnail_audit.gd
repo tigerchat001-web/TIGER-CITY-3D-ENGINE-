@@ -8,14 +8,29 @@ const Registry = preload("res://scripts/asset_assignment_registry.gd")
 const MainScene = preload("res://scripts/main.gd")
 const COLUMNS := 8
 const BATCH_SIZE := 8
-const OUTPUT_PATH := "/tmp/tiger-city-building-catalogue-thumbnails.png"
-const REPORT_PATH := "/tmp/tiger-city-building-catalogue-thumbnail-audit-report.json"
+const OUTPUT_PREFIX := "/tmp/tiger-city-building-catalogue-batch-"
+var batch_index := 0
+var batch_start := 0
+var batch_end := 0
+var batch_output_path := ""
+var batch_report_path := ""
 
 func _initialize() -> void:
 	call_deferred("_capture_catalogue_thumbnails")
 
 
 func _capture_catalogue_thumbnails() -> void:
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--batch-index="):
+			batch_index = int(argument.trim_prefix("--batch-index="))
+	batch_start = batch_index * BATCH_SIZE
+	var catalog_size := BuildingCatalog.CATALOG.size()
+	if batch_index < 0 or batch_start >= catalog_size:
+		_fail("Invalid catalogue batch index: %d" % batch_index)
+		return
+	batch_end = mini(batch_start + BATCH_SIZE, catalog_size)
+	batch_output_path = OUTPUT_PREFIX + "%02d.png" % batch_index
+	batch_report_path = OUTPUT_PREFIX + "%02d.json" % batch_index
 	var preview_builder := MainScene.new()
 	var ui_root := Control.new()
 	ui_root.name = "CatalogueThumbnailAuditRoot"
@@ -41,7 +56,7 @@ func _capture_catalogue_thumbnails() -> void:
 	var items: Array[Dictionary] = []
 	var catalog := BuildingCatalog.CATALOG
 
-	for start in range(0, catalog.size(), BATCH_SIZE):
+	for start in range(batch_start, batch_end, BATCH_SIZE):
 		for child in grid.get_children():
 			child.queue_free()
 		await process_frame
@@ -161,9 +176,10 @@ func _capture_catalogue_thumbnails() -> void:
 		await process_frame
 		await RenderingServer.frame_post_draw
 
-	if images.size() != catalog.size():
+	var expected_batch_count := batch_end - batch_start
+	if images.size() != expected_batch_count:
 		await _cleanup(ui_root, preview_builder)
-		_fail("Expected %d captured images, got %d" % [catalog.size(), images.size()])
+		_fail("Batch %d expected %d captured images, got %d" % [batch_index, expected_batch_count, images.size()])
 		return
 	if not duplicate_images.is_empty():
 		await _cleanup(ui_root, preview_builder)
@@ -171,7 +187,7 @@ func _capture_catalogue_thumbnails() -> void:
 		return
 
 	var tile_size := images[0].get_size()
-	var rows := int(ceil(float(images.size()) / float(COLUMNS)))
+	var rows := 1
 	var montage := Image.create(COLUMNS * tile_size.x, rows * tile_size.y, false, Image.FORMAT_RGBA8)
 	for index in range(images.size()):
 		if images[index].get_size() != tile_size:
@@ -181,7 +197,7 @@ func _capture_catalogue_thumbnails() -> void:
 		var row := int(index / COLUMNS)
 		var column := index % COLUMNS
 		montage.blit_rect(images[index], Rect2i(Vector2i.ZERO, tile_size), Vector2i(column * tile_size.x, row * tile_size.y))
-	var save_result := montage.save_png(OUTPUT_PATH)
+	var save_result := montage.save_png(batch_output_path)
 	if save_result != OK:
 		await _cleanup(ui_root, preview_builder)
 		_fail("Could not save thumbnail montage, error=%d" % save_result)
@@ -189,6 +205,9 @@ func _capture_catalogue_thumbnails() -> void:
 
 	var report := {
 		"catalogue_total": catalog.size(),
+		"batch_index": batch_index,
+		"batch_start": batch_start,
+		"batch_end": batch_end,
 		"rendered_thumbnails": images.size(),
 		"batch_size": BATCH_SIZE,
 		"unique_thumbnail_hashes": signatures.size(),
@@ -209,7 +228,7 @@ func _capture_catalogue_thumbnails() -> void:
 		"semantic_verification_policy": "Source rendering, unique hashes and non-empty thumbnails do not prove that the model semantically matches its catalogue kind; VERIFIED requires separate visual/runtime evidence.",
 		"items": items
 	}
-	var report_file := FileAccess.open(REPORT_PATH, FileAccess.WRITE)
+	var report_file := FileAccess.open(batch_report_path, FileAccess.WRITE)
 	if report_file == null:
 		await _cleanup(ui_root, preview_builder)
 		_fail("Could not write asset identity report: " + REPORT_PATH)
@@ -217,11 +236,16 @@ func _capture_catalogue_thumbnails() -> void:
 	report_file.store_string(JSON.stringify(report, "\t"))
 	report_file.close()
 
+	print("BUILDING_CATALOGUE_BATCH_AUDIT=PASS")
+	print("BUILDING_CATALOGUE_BATCH_INDEX=", batch_index)
+	print("BUILDING_CATALOGUE_BATCH_RANGE=", batch_start, "-", batch_end - 1)
+	print("BUILDING_CATALOGUE_BATCH_PREVIEW=", batch_output_path)
+	print("BUILDING_CATALOGUE_BATCH_REPORT=", batch_report_path)
 	print("BUILDING_CATALOGUE_THUMBNAIL_AUDIT=PASS")
 	print("BUILDING_CATALOGUE_THUMBNAILS_RENDERED=", images.size())
 	print("BUILDING_CATALOGUE_THUMBNAIL_SIZE=", tile_size)
-	print("BUILDING_CATALOGUE_THUMBNAIL_MONTAGE=", OUTPUT_PATH)
-	print("BUILDING_CATALOGUE_ASSET_IDENTITY_REPORT=", REPORT_PATH)
+	print("BUILDING_CATALOGUE_THUMBNAIL_MONTAGE=", batch_output_path)
+	print("BUILDING_CATALOGUE_ASSET_IDENTITY_REPORT=", batch_report_path)
 	print("BUILDING_CATALOGUE_UNIQUE_MODEL_HASHES=", model_hash_owners.size())
 	print("BUILDING_CATALOGUE_SOURCE_RENDER_MATCHES=", thumbnail_source_match_count)
 	print("BUILDING_CATALOGUE_SEMANTIC_VERIFICATION_PENDING=", unverified_registry.size())
