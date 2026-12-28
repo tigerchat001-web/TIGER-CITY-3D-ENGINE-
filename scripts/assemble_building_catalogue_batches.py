@@ -19,13 +19,22 @@ def main():
         with Image.open(ip) as im: images.append(im.convert("RGBA").copy())
     items = [item for report in reports for item in report["items"]]
     if len(items) != 80 or len({item["kind"] for item in items}) != 80: raise SystemExit(f"Expected 80 unique kinds, got {len(items)}")
-    tile_w, tile_h = images[0].size
-    if any(im.size != (tile_w * len(reports[index]["items"]), tile_h) for index, im in enumerate(images)):
-        raise SystemExit("Batch image dimensions do not match batch reports")
+    batch_image_w, tile_h = images[0].size
+    if batch_image_w % 8:
+        raise SystemExit(f"Batch image width {batch_image_w} is not divisible by 8 columns")
+    tile_w = batch_image_w // 8
+    for index, im in enumerate(images):
+        expected_width = tile_w * len(reports[index]["items"])
+        if im.size != (expected_width, tile_h):
+            raise SystemExit(
+                f"Batch {index} image dimensions {im.size} do not match "
+                f"{len(reports[index]['items'])} reported items"
+            )
+        if int(reports[index]["batch_start"]) != index * 8:
+            raise SystemExit(f"Batch {index} has an unexpected start offset")
     sheet = Image.new("RGBA", (tile_w * 8, tile_h * 10))
     for batch_index, im in enumerate(images):
-        start = int(reports[batch_index]["batch_start"])
-        sheet.paste(im, ((start % 8) * tile_w, (start // 8) * tile_h))
+        sheet.paste(im, (0, batch_index * tile_h))
     sheet.save(OUT_IMAGE)
     def unique_and_duplicates(key):
         owners, dup = {}, []
