@@ -46,7 +46,7 @@ This is the remediation branch building on the PR #9 integration layer, now merg
 - [ ] Capture final visual evidence for track alignment, signals, switches, station stops and train spacing.
 
 ### 5. Catalogue-wide 3D asset audit
-- Audit all 76 building catalogue entries, recording catalogue ID, intended model, source/license, scene/resource path, unique thumbnail and 3D preview.
+- Audit all 80 current building catalogue entries, recording catalogue ID, intended model, source/license, scene/resource path, unique thumbnail and 3D preview. Reconcile this count against `BuildingCatalog.CATALOG` and the assignment registry in final validation.
 - Identify duplicates, generic fallbacks, missing assets and failed imports; replace only confirmed unsuitable/missing assets.
 - Implement resumable per-asset import checkpoints so a failed batch resumes from failed/pending items only.
 - Never mark an item available until import, PackedScene/Node3D resource loading and visual inspection succeed.
@@ -78,7 +78,7 @@ For each item above, update the table below as work progresses. Allowed statuses
 | Aviation catalogue and flight lifecycle | implemented_unverified | 11 distinct aircraft GLB paths, flight phase service, save/load and treasury settlement code; 3D/UI integration and final import/runtime validation deferred |
 | Utility capacity/outage simulation | implemented_unverified | New utility simulation accounts for active power/water/sewage facility capacity, persisted outage timers, expiry/recovery and service coverage limits; integrated in main.gd and covered by a focused test script. Must pass Godot final validation and runtime outage scenario. |
 | Rail edge cases and freight operations | implemented_unverified | Live freight consist now loads food/electronics/metal from industry inventory, respects an 80-unit capacity, unloads at a subsequent station, credits treasury and persists cargo/last-station state. Dedicated freight rules test is wired into gameplay CI. Explicit freight contracts and adversarial block/deadlock tests remain. |
-| 76-entry asset catalogue | implementing | Registry has 76 entries and 76 non-empty source paths (69 GLB assignments and 7 scene assignments); all 76 remain NOT_VERIFIED pending semantic/runtime evidence. The audit reports missing source files and non-GLB assignments separately, alongside duplicate hashes, source-render mismatches and pending semantic sign-off. |
+| 80-entry asset catalogue | implementing | Current workflow enumerates 80 entries in ten batches of eight. Latest run reports 80 thumbnails rendered, 80 assigned-source render matches, zero missing previews/source files, zero non-GLB assignments and zero duplicate source hashes; 8 entries still require semantic sign-off. All entries remain NOT_VERIFIED until per-kind provenance, import/resource-load and visual evidence is approved. |
 | Android release readiness | not_started | APK artifact, landscape QA, device evidence or explicit external blocker |
 | CI authorization | blocked_external_dependency | Successful workflow dispatch on final head SHA |
 
@@ -96,7 +96,7 @@ For each item above, update the table below as work progresses. Allowed statuses
 - Hardened three focused regression harnesses so assertion failures are accumulated, emitted as explicit errors, and cause a non-zero SceneTree exit instead of relying on a trailing PASS marker: `scripts/tests/test_aviation_industry.gd`, `scripts/tests/test_aviation_flight_operations.gd`, and `scripts/tests/test_rail_operations.gd`.
 - This is a test-harness reliability change only; no test suite has been run manually during the implementation phase. The final consolidated pass remains deferred as specified above.
 - Latest implementation commits: `bc58c89156888bb00369d25001a9d55d142eeae9`, `fb2a2e3c13a573cec88ef7334021bd089ae41d86`, and `9bc922559f71795021b8bce602be95ae2362e877`.
-- Still blocked: canonical TIGRESS reference, true airport scene/UI/aircraft integration, utility capacity/outage simulation, rail freight settlement, the remaining 33 catalogue source assignments, visual/import evidence for all 76 entries, and Android/device QA.
+- Still blocked: canonical TIGRESS reference, true airport scene/UI/aircraft integration, utility capacity/outage simulation, rail freight settlement, the remaining 33 catalogue source assignments, visual/import evidence for all 80 entries, and Android/device QA.
 
 
 ## Gameplay validation failure remediation — 2026-12-19
