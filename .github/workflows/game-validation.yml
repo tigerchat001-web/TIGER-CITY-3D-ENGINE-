@@ -461,12 +461,19 @@ jobs:
           # BuildingCard_<kind> diagnostic impossible to investigate later.
           log_file="/tmp/tiger-city-building-catalogue-thumbnail-audit.log"
           rm -f "$log_file" /tmp/tiger-city-building-catalogue-thumbnails.png /tmp/tiger-city-building-catalogue-failure-*.png
-          timeout --signal=TERM --kill-after=15s 600s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/building_catalog_thumbnail_audit.gd 2>&1 | tee "$log_file"
+          : > "$log_file"
+          for batch in $(seq 0 9); do
+            echo "=== BUILDING CATALOGUE BATCH ${batch}/9 ===" | tee -a "$log_file"
+            timeout --signal=TERM --kill-after=15s 600s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/building_catalog_thumbnail_audit.gd -- --batch-index=${batch} 2>&1 | tee -a "$log_file"
+            test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").png"
+            test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").json"
+          done
           if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:|Compile Error:|Failed to load script|Condition "!is_inside_tree\\(\\)"|BUILDING_CATALOGUE_THUMBNAIL_AUDIT_FAILED' "$log_file"; then
             echo "Catalogue thumbnail renderer reported an error."
             exit 1
           fi
           grep -q 'BUILDING_CATALOGUE_THUMBNAIL_AUDIT=PASS' "$log_file" || { echo "Catalogue thumbnail audit did not report success."; exit 1; }
+          python scripts/assemble_building_catalogue_batches.py
           test -s /tmp/tiger-city-building-catalogue-thumbnails.png || { echo "Catalogue thumbnail montage was not created."; exit 1; }
 
       - name: Capture and verify landscape dashboard UI and licensed SVG icons
