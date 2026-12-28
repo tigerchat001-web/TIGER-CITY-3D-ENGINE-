@@ -71,7 +71,7 @@ jobs:
           : > /tmp/building-catalogue-render.log
           for batch in $(seq 0 9); do
             echo "=== BUILDING CATALOGUE BATCH ${batch}/9 ===" | tee -a /tmp/building-catalogue-render.log
-            timeout --signal=TERM --kill-after=15s 480s godot --headless --path . --script res://scripts/building_catalog_thumbnail_audit.gd -- --batch-index=${batch} 2>&1 | tee -a /tmp/building-catalogue-render.log
+            timeout --signal=TERM --kill-after=15s 600s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/building_catalog_thumbnail_audit.gd -- --batch-index=${batch} 2>&1 | tee -a /tmp/building-catalogue-render.log
             test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").png"
             test -s "/tmp/tiger-city-building-catalogue-batch-$(printf '%02d' "$batch").json"
           done
