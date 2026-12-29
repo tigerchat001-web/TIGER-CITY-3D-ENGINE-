@@ -29,10 +29,10 @@ jobs:
         with:
           ref: feature/pr10-production-gap-remediation
 
-      - name: Install Godot 4.4.1
+      - name: Install Godot 4.5.1 (supports the GLB extension set used by cinema_l1_2x2_a)
         uses: chickensoft-games/setup-godot@v1
         with:
-          version: 4.4.1
+          version: 4.5.1
           use-dotnet: false
           include-templates: false
 
