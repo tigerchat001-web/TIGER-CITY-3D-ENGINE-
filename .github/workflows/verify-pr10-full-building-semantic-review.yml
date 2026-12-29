@@ -1,6 +1,7 @@
 name: PR10 full 80-building high-resolution semantic review
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/pr10-production-gap-remediation
