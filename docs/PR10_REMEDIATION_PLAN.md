@@ -241,3 +241,9 @@ These fixes are implementation changes only; the new head must pass the complete
 - Hardened `scripts/building_catalog_thumbnail_audit.gd` to report missing source files and non-GLB assignments as separate blocking conditions. The report includes both lists and counts, and final sign-off fails on either condition.
 - Kept all semantic verification statuses unchanged (`NOT_VERIFIED`). File existence, GLB uniqueness and thumbnail rendering are not proof that a building represents its catalogue role.
 - No tests are claimed by this implementation commit; consolidated Godot validation remains deferred to the final validation stage defined above.
+
+## Current catalogue acceptance baseline — 2026-12-29
+
+- The current branch contains 80 building catalogue entries. The earlier 76-entry statement in the 2026-12-25 historical note above describes the older registry snapshot and is superseded for current acceptance.
+- Current-head visual/placement workflow must report 80 entries. A successful render/source audit does not clear semantic sign-off: each entry remains NOT_VERIFIED until its intended identity, provenance/license, Godot import, scene/resource load and visual evidence are reviewed.
+- On head `1c3bc056480e7949e2e653aa650113b8613e3a4f`, run [52493606207](https://github.com/tigerchat001-web/TIGER-CITY-3D-ENGINE-/actions/runs/52493606207) rendered 80/80, with 80 unique thumbnail hashes, 80 unique model source hashes, 80 assigned-source render matches, zero missing previews/source files, zero non-GLB assignments and zero duplicate hashes. All 80 remained NOT_VERIFIED; semantic sign-off is still blocked.
