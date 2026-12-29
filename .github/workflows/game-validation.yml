@@ -473,6 +473,10 @@ jobs:
             exit 1
           fi
           grep -q 'BUILDING_CATALOGUE_THUMBNAIL_AUDIT=PASS' "$log_file" || { echo "Catalogue thumbnail audit did not report success."; exit 1; }
+          # The batch assembler and montage labeller both import PIL. Install
+          # it in this workflow too; dependencies from the separate catalogue
+          # evidence workflow are not shared between GitHub Actions jobs.
+          python -m pip install --disable-pip-version-check Pillow
           python scripts/assemble_building_catalogue_batches.py
           test -s /tmp/tiger-city-building-catalogue-thumbnails.png || { echo "Catalogue thumbnail montage was not created."; exit 1; }
 
