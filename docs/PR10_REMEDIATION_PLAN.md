@@ -276,3 +276,11 @@ These fixes are implementation changes only; the new head must pass the complete
 - Corrected `.github/workflows/android-build.yml` on the authorized remediation branch: added those three candidate directories to the existing temporary `gltf-transform copy` + `dequantize` loop; installed Xvfb; replaced the dummy-renderer headless editor import with Xvfb + software OpenGL Compatibility `--import`; and added a hard log gate for null texture, unsupported meshopt/quantization and maritime Kenney load errors. The Android export itself remains headless after the real-renderer import has populated Godot's import cache.
 - Workflow-only commit: `35d67fcfed48a081a306ffef873e671bca8a2755`. This changes only the CI working copy during normalization; original GLBs, registry assignments, model geometry, thumbnails and verification statuses are untouched.
 - Validation is pending: do not mark the renderer or candidate import issue resolved until the new exact-head Android run passes the Compatibility pre-import gate and uploads the APK. This CI fix does not itself constitute Android physical-device QA.
+
+
+## 2026-12-30 — 80-entry evidence review checkpoint
+
+- Inspected the labelled 80-entry artifact `18244377640` from run `52756388189`: 80/80 previews rendered, 80 unique source hashes, 80 unique thumbnail hashes, 80/80 assigned-source render matches, zero missing previews/source files, zero non-GLB assignments, zero duplicate source hashes and zero source/thumbnail mismatches.
+- The contact sheet is only a screening aid. At 112×96 per tile it cannot establish detailed semantic fit or licensing. All 80 registry statuses remain `NOT_VERIFIED`; no model was replaced or promoted.
+- Registry cross-check: 53 explicit license fields, 25 license-record fields and 25 source URLs; 27 entries have no explicit license field in the registry and need provenance reconciliation. Do not interpret missing registry metadata alone as proof of an invalid license.
+- Complete per-entry sign-off still requires full-resolution identity review, provenance/license verification, Godot import and scene/resource loading, plus visual evidence. Replace only a specifically demonstrated unsuitable or broken model; preserve all satisfactory assignments.
