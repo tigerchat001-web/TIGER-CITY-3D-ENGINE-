@@ -107,6 +107,30 @@ jobs:
             git reset
           fi
 
+      # Import before any --headless --script test. Those tests can trigger an
+      # implicit project import using Godot's dummy renderer, causing texture_2d_get(null).
+      - name: Install virtual display before first Godot test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+
+      - name: Pre-import normalized project resources with Compatibility renderer
+        timeout-minutes: 165
+        run: |
+          set -euo pipefail
+          log_file="${RUNNER_TEMP}/godot-preimport.log"
+          if timeout --signal=TERM --kill-after=30s 9600s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"; then
+            :
+          else
+            status=$?
+            echo "Godot Compatibility pre-import failed (status=$status)."
+            exit "$status"
+          fi
+          if grep -E 'Parameter "t" is null|required extension "EXT_meshopt_compression" is not supported|required extension "KHR_mesh_quantization" is not supported' "$log_file"; then
+            echo "Pre-import reported unresolved renderer or glTF extension errors."
+            exit 1
+          fi
+
       - name: Restore incremental Godot import cache
         id: import-cache
         uses: actions/cache@v4
