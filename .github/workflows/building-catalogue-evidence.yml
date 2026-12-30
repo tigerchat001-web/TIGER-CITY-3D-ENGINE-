@@ -52,7 +52,7 @@ jobs:
         run: |
           npm install --global @gltf-transform/cli
           set -euo pipefail
-          for pattern in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb assets/models/external_candidates/semantic_buildings_mint/*.glb; do
+          for pattern in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb assets/models/external_candidates/semantic_buildings_mint/*.glb assets/models/external_candidates/maritime_kenney/*.glb; do
             [ -f "$pattern" ] || continue
             decoded="${pattern%.glb}.decoded.glb"
             normalized="${pattern%.glb}.godot-ready.glb"
@@ -62,8 +62,20 @@ jobs:
             rm -f "$decoded"
           done
 
-      - name: Import all project resources
-        run: godot --headless --editor --path . --quit
+      - name: Install virtual display for real renderer import
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+
+      - name: Import all project resources with Compatibility renderer
+        run: |
+          set -euo pipefail
+          log_file=/tmp/catalogue-godot-import.log
+          env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"
+          if grep -E "Parameter \\"t\\" is null|Failed loading resource: res://assets/models/external_candidates/maritime_kenney/|required extension 'EXT_meshopt_compression' is not supported|required extension 'KHR_mesh_quantization' is not supported" "$log_file"; then
+            echo "Godot import reported a renderer texture failure or an unnormalized maritime candidate."
+            exit 1
+          fi
 
       - name: Render catalogue previews in resumable batches of eight
         run: |
