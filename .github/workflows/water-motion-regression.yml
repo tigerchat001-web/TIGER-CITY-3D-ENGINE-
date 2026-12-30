@@ -27,7 +27,7 @@ jobs:
   water-motion:
     name: Verify multi-frame ocean waves and vessel rocking
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,7 +37,38 @@ jobs:
           version: 4.4.1
           use-dotnet: false
           include-templates: false
-      - name: Import project resources
-        run: godot --headless --editor --path . --quit
+      - name: Normalize compressed glTF assets for Godot
+        run: |
+          npm install --global @gltf-transform/cli
+          set -e
+          for file in assets/models/transit_real/*.glb assets/models/vehicles_real/*.glb assets/models/military/vehicles/*.glb assets/models/military/naval/*.glb assets/models/maritime/*.glb assets/models/external_candidates/maritime_kenney/*.glb assets/models/external_candidates/maritime_mint/*.glb assets/models/external_candidates/semantic_buildings_mint/*.glb assets/models/supplemental_cc0/*.glb assets/models/transit_cc_by/*.glb; do
+            [ -f "$file" ] || continue
+            decoded="${file%.glb}.decoded.glb"
+            temp="${file%.glb}.godot-ready.glb"
+            gltf-transform copy "$file" "$decoded"
+            gltf-transform dequantize "$decoded" "$temp"
+            mv "$temp" "$file"
+            rm -f "$decoded"
+          done
+      - name: Install virtual display before first Godot import
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+      - name: Import project resources with Compatibility renderer
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          log_file="${RUNNER_TEMP}/godot-water-preimport.log"
+          if timeout --signal=TERM --kill-after=30s 2400s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"; then
+            :
+          else
+            status=$?
+            echo "Godot Compatibility import failed (status=$status)."
+            exit "$status"
+          fi
+          if grep -E 'Parameter "t" is null|required extension "EXT_meshopt_compression" is not supported|required extension "KHR_mesh_quantization" is not supported|Failed loading resource: res://assets/models/external_candidates/maritime_kenney/' "$log_file"; then
+            echo "Water pre-import reported unresolved renderer or glTF asset errors."
+            exit 1
+          fi
       - name: Compare vessel poses across five wave times
         run: godot --headless --path . --script tests/water_motion_regression.gd
