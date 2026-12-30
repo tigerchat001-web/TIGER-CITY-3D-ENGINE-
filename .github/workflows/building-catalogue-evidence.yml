@@ -72,7 +72,7 @@ jobs:
           set -euo pipefail
           log_file=/tmp/catalogue-godot-import.log
           env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee "$log_file"
-          if grep -E "Parameter \\"t\\" is null|Failed loading resource: res://assets/models/external_candidates/maritime_kenney/|required extension 'EXT_meshopt_compression' is not supported|required extension 'KHR_mesh_quantization' is not supported" "$log_file"; then
+          if grep -E 'Parameter "t" is null|Failed loading resource: res://assets/models/external_candidates/maritime_kenney/|required extension "EXT_meshopt_compression" is not supported|required extension "KHR_mesh_quantization" is not supported' "$log_file"; then
             echo "Godot import reported a renderer texture failure or an unnormalized maritime candidate."
             exit 1
           fi
