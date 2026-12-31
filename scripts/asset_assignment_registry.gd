@@ -6,6 +6,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/houses/house_bungalow.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -13,6 +17,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/houses/house_modern.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -20,6 +28,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/houses/house_cottage.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -27,6 +39,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/houses/house_hip_brick.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -34,6 +50,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/apartments/townhouse_row.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -41,6 +61,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/apartments/modern_midrise.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -48,6 +72,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/apartments/walkup_brick.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -55,6 +83,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/towers/tower_slab.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -62,6 +94,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/towers/tower_glass_balcony.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -69,6 +105,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/towers/tower_twin.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -76,6 +116,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/commercial/corner_store.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -83,6 +127,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/commercial/shop_row.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -90,6 +138,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/commercial/mini_mart.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -97,6 +149,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/commercial/office_loft.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -114,6 +170,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/commercial/bank.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -131,6 +191,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/skyscrapers/sky_deco.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -154,6 +218,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/industrial/factory_brick.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -161,6 +229,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/industrial/warehouse_steel.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -168,6 +240,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/industrial/plant_food.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -175,6 +251,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/industrial/workshop_sawtooth.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -182,6 +262,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/industrial/factory_modern.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -189,6 +273,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/industrial/factory_steel.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -306,6 +394,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/civic/school.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Dedicated civic school GLB candidate; visual identity and runtime manifestation still require validation."
   },
@@ -323,6 +415,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/civic/university.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Existing catalogue GLB candidate; semantic identity and runtime manifestation still require validation."
   },
@@ -378,6 +474,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/aviation/buildings/bld-002.glb",
+
+    "license": "CC0-1.0",
+    "license_record": "assets/aviation/licenses/bld-002.json",
+    "source_url": "https://cdn.mint.gg/owned-artifacts/7424fc83c6c2f0f10ad9250665c6c1dd2797565d843cf607911b509be5740722",
     "verification_status": "NOT_VERIFIED",
     "reason": "International passenger terminal asset; CC0-1.0 provenance is recorded in assets/aviation/manifest.json. Import and in-game fit remain unverified."
   },
@@ -385,6 +485,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/aviation/buildings/bld-001.glb",
+
+    "license": "CC0-1.0",
+    "license_record": "assets/aviation/licenses/bld-001.json",
+    "source_url": "https://cdn.mint.gg/owned-artifacts/3ff748b22f7e8c63afecdd97421bcf81c8d9490cd3100fcbd8b06037a730db85",
     "verification_status": "NOT_VERIFIED",
     "reason": "Domestic passenger terminal asset; CC0-1.0 provenance is recorded in assets/aviation/manifest.json. Import and in-game fit remain unverified."
   },
@@ -436,6 +540,10 @@ const ASSIGNMENTS := {
     "source_type": "glb",
     "builder": "glb",
     "source_path": "res://assets/models/real_city/civic/police_station.glb",
+
+    "license": "MIT",
+    "license_record": "assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md",
+    "source_url": "https://github.com/KunalSiyag/gridfall/tree/97a546079c6368b6bc4623ac7fd2c331dbd39ec3/models/real",
     "verification_status": "NOT_VERIFIED",
     "reason": "Connected as the canonical police-station model: upstream civic source and MIT provenance are documented in assets/model_licenses/GRIDFALL-ZONES-CIVIC-SOURCES.md. Runtime catalogue/placement appearance remains pending visual verification."
   },
