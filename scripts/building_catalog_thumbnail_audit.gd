@@ -81,6 +81,10 @@ func _capture_catalogue_thumbnails() -> void:
 				await _cleanup(ui_root, preview_builder)
 				_fail("Missing thumbnail viewport for " + str(card.name))
 				return
+			# SubViewportContainer.stretch otherwise resizes the audit viewport to the compact 112x96 in-game tile.
+			# Disable stretching for evidence capture so the authored 320x240 viewport is retained.
+			frame.stretch = false
+			viewport.size = Vector2i(320, 240)
 			viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 		await process_frame
 		await RenderingServer.frame_post_draw
