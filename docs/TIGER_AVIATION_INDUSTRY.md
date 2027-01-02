@@ -9,7 +9,9 @@ Use a hybrid progression: begin with a curated catalogue of passenger, cargo and
 - The current construction catalogue already contains regional and international airport building kinds.
 - The project has a separate maritime catalogue and deterministic ship navigation/berth service, which are useful architectural precedents for aircraft operations.
 - The city economy, save store, transport catalogue and Android Compatibility renderer are existing systems to preserve.
-- This audit found no dedicated aircraft flight service or aircraft GLB catalogue wired into gameplay. The nine model paths introduced in scripts/aviation_catalog.gd are planned asset locations only. model_is_available() checks the actual project resource; a missing GLB must remain unavailable and must never be replaced by a generic building or fake aircraft preview.
+- The repository contains passenger, cargo and military aircraft GLBs with provenance, thumbnails and preview metadata. The catalogue now points to 11 existing aircraft assets; this is repository-presence evidence only, not Godot import/runtime proof.
+- `aviation_flight_operations.gd` now provides a saveable airport-to-airport taxi/takeoff/cruise/approach/landing/taxi-in lifecycle with aircraft availability, passenger/cargo capacity and range checks.
+- `city_economy_integration.gd` now stores flight-operation state with airport finance, debits operating costs at dispatch and credits flight revenue once on completion. Main-scene UI and world-geometry integration still need completion.
 
 ## System boundaries
 
@@ -25,7 +27,7 @@ Use a hybrid progression: begin with a curated catalogue of passenger, cargo and
 
 - Passenger: regional turboprop, regional jet, single-aisle jet, widebody airliner.
 - Cargo: regional cargo turboprop, heavy cargo jet.
-- Military: transport aircraft, maritime patrol aircraft, trainer.
+- Military: transport aircraft, maritime patrol aircraft, trainer, fighter and attack helicopter (the flight-service API currently excludes military aircraft; integrate them through military logistics rather than civilian airline scheduling).
 - Every aircraft has a unique model path. The path is not treated as an imported model until resource loading and visual QA pass.
 
 ## Manufacturing simulation
@@ -34,11 +36,11 @@ Factories require metal, electronics and engines. Each order validates factory c
 
 ## Delivery phases
 
-- A0 — Catalogue and factory simulation foundation (this change).
-- A1 — Aircraft model sourcing/import, licensing, GLB validation, unique thumbnails and 3D previews.
-- A2 — Airport infrastructure and placement/footprint/connection validation.
-- A3 — Flight route graph and safe aircraft movement/takeoff/landing/parking.
-- A4 — Passenger airline and freight logistics/economy.
+- A0 — Catalogue and factory simulation foundation (implemented; runtime validation pending).
+- A1 — Aircraft model provenance, GLB import validation, unique thumbnails and 3D previews (assets and metadata exist; import/visual audit pending).
+- A2 — Airport infrastructure and placement/footprint/connection validation (catalogue assets exist; scene wiring and placement checks pending).
+- A3 — Flight lifecycle service implemented; route-network graph, runway/taxiway scene integration and live aircraft movement pending.
+- A4 — Treasury hooks and one-time flight settlement implemented; passenger/cargo demand, contracts, UI and full operational loop pending.
 - A5 — Aircraft manufacturing buildings, supply chain and factory UI.
 - A6 — Military airbases and non-combat aviation roles.
 - A7 — Modular Aircraft Designer and advanced airline/industry management.

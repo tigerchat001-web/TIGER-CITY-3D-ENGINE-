@@ -1,0 +1,73 @@
+name: PR10 semantic building candidate visual review
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/pr10-production-gap-remediation
+    paths:
+      - '.github/workflows/verify-pr10-semantic-building-candidates.yml'
+      - 'scripts/tests/render_semantic_building_candidate_previews.gd'
+      - 'scripts/building_catalog_thumbnail_audit.gd'
+      - 'assets/models/external_candidates/semantic_buildings_mint/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr10-semantic-building-candidate-previews
+  cancel-in-progress: false
+
+jobs:
+  render-semantic-candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout PR10 branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pr10-production-gap-remediation
+
+      - name: Install Godot 4.4.1
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: false
+
+      - name: Install software OpenGL display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+
+      - name: Import all eight semantic candidate models in Godot
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 1800s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --editor --path . --import 2>&1 | tee /tmp/semantic-candidate-import.log
+          for file in \
+            modern-school-building school-campus-diorama city-park-diorama low-poly-park \
+            airport-terminal-building low-poly-airport-terminal airport-with-runway hobby-garden-greenhouse; do
+            test -s "assets/models/external_candidates/semantic_buildings_mint/$file.glb.import"
+          done
+          echo "SEMANTIC_CANDIDATE_GODOT_IMPORT: PASS count=8"
+
+      - name: Render all eight candidates at 800x600 and record geometry
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 600s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --audio-driver Dummy --path . --script res://scripts/tests/render_semantic_building_candidate_previews.gd 2>&1 | tee /tmp/semantic-candidate-preview.log
+          grep -q 'SEMANTIC_BUILDING_PREVIEW_AUDIT: PASS candidates=8 resolution=800x600' /tmp/semantic-candidate-preview.log
+          test "$(find artifacts/semantic-building-previews -maxdepth 1 -name '*.png' | wc -l)" -eq 8
+          test -s artifacts/semantic-building-previews/semantic-building-preview-report.json
+
+      - name: Upload Godot candidate previews and import evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr10-semantic-building-candidate-previews
+          path: |
+            artifacts/semantic-building-previews/*.png
+            artifacts/semantic-building-previews/semantic-building-preview-report.json
+            /tmp/semantic-candidate-import.log
+            /tmp/semantic-candidate-preview.log
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "license": "CC-BY-1.0",
+  "attribution": "metro-station.glb by loafbrr (Modular Underground Metro, itch.io)",
+  "source_url": "https://loafbrr.itch.io/modular-underground-metro",
+  "copied_from_repository": "DiegoVSouza/diego-portfolio-ai",
+  "copied_from_commit": "9e514504476ece4d059fa643f6cf80b1771d2794",
+  "copied_from_path": "assets/game/models/metro-station.glb",
+  "git_blob_sha": "d02c3b0ba249b8c79514fb5035fe2022ac396703",
+  "target_path": "assets/models/transit_cc_by/metro-station.glb",
+  "verification_status": "NOT_VERIFIED"
+}

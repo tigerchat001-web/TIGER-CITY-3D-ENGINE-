@@ -76,7 +76,11 @@ const CATALOG := [
 	{"kind":"port_customs","name":"Port customs house","category":"Maritime","level":10,"cost":9800,"floors":3,"style":"civic","color":Color(0.62,0.58,0.48),"capacity":70},
 	{"kind":"port_lighthouse","name":"Coastal lighthouse","category":"Maritime","level":6,"cost":7200,"floors":5,"style":"civic","color":Color(0.82,0.82,0.72),"capacity":0},
 	{"kind":"port_fish_market","name":"Fish market and cold store","category":"Maritime","level":4,"cost":8500,"floors":2,"style":"factory","color":Color(0.48,0.58,0.62),"capacity":55},
-	{"kind":"port_coast_guard","name":"Coast guard station","category":"Maritime","level":12,"cost":14500,"floors":3,"style":"civic","color":Color(0.32,0.48,0.58),"capacity":45}
+	{"kind":"port_coast_guard","name":"Coast guard station","category":"Maritime","level":12,"cost":14500,"floors":3,"style":"civic","color":Color(0.32,0.48,0.58),"capacity":45},
+	{"kind":"port_fuel_depot","name":"Marine fuel depot","category":"Maritime","level":13,"cost":16500,"floors":2,"style":"factory","color":Color(0.48,0.54,0.58),"capacity":80},
+	{"kind":"port_marina","name":"Marina and pleasure craft pier","category":"Maritime","level":9,"cost":11800,"floors":1,"style":"civic","color":Color(0.32,0.55,0.68),"capacity":65},
+	{"kind":"port_crane","name":"Container gantry crane","category":"Maritime","level":11,"cost":19500,"floors":3,"style":"factory","color":Color(0.78,0.48,0.18),"capacity":110},
+	{"kind":"port_container_yard","name":"Container storage yard","category":"Maritime","level":7,"cost":15200,"floors":2,"style":"factory","color":Color(0.42,0.54,0.60),"capacity":130}
 ]
 
 static func get_entry(kind: String) -> Dictionary:

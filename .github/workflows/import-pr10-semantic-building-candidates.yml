@@ -1,0 +1,122 @@
+name: Import PR10 semantic building candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/pr10-production-gap-remediation
+    paths:
+      - .github/workflows/import-pr10-semantic-building-candidates.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pr10-semantic-building-candidates
+  cancel-in-progress: false
+
+jobs:
+  import-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR10 branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download candidate models for known semantic gaps
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=assets/models/external_candidates/semantic_buildings_mint
+          mkdir -p "$out"
+          cd "$out"
+          declare -A urls=(
+            [modern-school-building.glb]="https://mint.gg/free-3d-models/download/modern-school-building.glb?ref=github-free-3d-models"
+            [school-campus-diorama.glb]="https://mint.gg/free-3d-models/download/school-campus-diorama.glb?ref=github-free-3d-models"
+            [city-park-diorama.glb]="https://mint.gg/free-3d-models/download/city-park-diorama.glb?ref=github-free-3d-models"
+            [low-poly-park.glb]="https://mint.gg/free-3d-models/download/low-poly-park.glb?ref=github-free-3d-models"
+            [airport-terminal-building.glb]="https://mint.gg/free-3d-models/download/airport-terminal-building.glb?ref=github-free-3d-models"
+            [low-poly-airport-terminal.glb]="https://mint.gg/free-3d-models/download/low-poly-airport-terminal.glb?ref=github-free-3d-models"
+            [airport-with-runway.glb]="https://mint.gg/free-3d-models/download/airport-with-runway.glb?ref=github-free-3d-models"
+            [hobby-garden-greenhouse.glb]="https://mint.gg/free-3d-models/download/hobby-garden-greenhouse.glb?ref=github-free-3d-models"
+          )
+          for file in "${!urls[@]}"; do
+            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 180 "${urls[$file]}" -o "$file"
+            test "$(stat -c%s "$file")" -gt 20
+          done
+
+      - name: Validate GLB structure, meshes, unique hashes and size budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, struct
+          root=pathlib.Path("assets/models/external_candidates/semantic_buildings_mint")
+          files=sorted(root.glob("*.glb"))
+          assert len(files)==8, f"Expected 8 candidates, got {len(files)}"
+          seen=set(); total=0
+          for p in files:
+              b=p.read_bytes(); total+=len(b)
+              assert len(b)>=20, f"{p}: too small"
+              magic,version,length=struct.unpack_from("<III",b)
+              assert magic==0x46546C67 and version==2 and length==len(b), f"{p}: invalid GLB v2"
+              jlen,jtype=struct.unpack_from("<II",b,12)
+              assert jtype==0x4E4F534A and 20+jlen<=len(b), f"{p}: missing JSON chunk"
+              doc=json.loads(b[20:20+jlen].decode("utf-8").rstrip(" \\t\\r\\n\\0"))
+              assert doc.get("meshes"), f"{p}: no meshes"
+              digest=hashlib.sha256(b).hexdigest()
+              assert digest not in seen, f"{p}: duplicate candidate content"
+              seen.add(digest)
+              print(f"{p.name}: bytes={len(b)} meshes={len(doc['meshes'])} sha256={digest}")
+          assert total <= 40*1024*1024, f"Candidate batch exceeds 40 MiB budget: {total}"
+          print(f"SEMANTIC_BUILDING_CANDIDATES_PASS count={len(files)} bytes={total}")
+          PY
+
+      - name: Record CC0 provenance and candidate-only status
+        shell: bash
+        run: |
+          mkdir -p assets/model_licenses
+          cat > assets/model_licenses/MINT-SEMANTIC-BUILDING-CANDIDATES.md <<'EOF'
+          # Mint semantic building candidates
+
+          Source library: https://github.com/mintdotgg/free-3d-models/tree/eb5fd7e6017228683ab1e2c8499e71567c10c5ed
+          Licence: CC0-1.0 as stated by the pinned Mint source library.
+
+          Imported candidates:
+          - Modern School Building
+          - School Campus Diorama
+          - City Park Diorama
+          - Low Poly Park
+          - Airport Terminal Building
+          - Low Poly Airport Terminal
+          - Airport with Runway
+          - Hobby Garden Greenhouse
+
+          Source pages:
+          https://mint.gg/free-3d-models/modern-school-building
+          https://mint.gg/free-3d-models/school-campus-diorama
+          https://mint.gg/free-3d-models/city-park-diorama
+          https://mint.gg/free-3d-models/low-poly-park
+          https://mint.gg/free-3d-models/airport-terminal-building
+          https://mint.gg/free-3d-models/low-poly-airport-terminal
+          https://mint.gg/free-3d-models/airport-with-runway
+          https://mint.gg/free-3d-models/hobby-garden-greenhouse
+
+          All files are candidates only. They are not production assignments and
+          must not be substituted into the building registry until labelled
+          visual comparison, Godot import/instantiation, scale, footprint,
+          placement and runtime evidence pass. The greenhouse is only a partial
+          botanical-garden candidate, not a complete botanical garden scene.
+          EOF
+
+      - name: Commit candidate-only assets to PR10 branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models/external_candidates/semantic_buildings_mint assets/model_licenses/MINT-SEMANTIC-BUILDING-CANDIDATES.md
+          git commit -m "Import CC0 candidates for semantic building review"
+          git push origin HEAD:${{ github.ref_name }}
